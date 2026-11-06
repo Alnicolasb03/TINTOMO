@@ -4,9 +4,10 @@ import { StatusBar } from 'expo-status-bar';
 import type { ComponentProps } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { TabLabel } from '@/components/ui/tab-label';
 import { strings } from '@/i18n/es';
 import { DemoSessionProvider } from '@/state/demo-session';
-import { colors, fonts } from '@/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -41,7 +42,7 @@ export default function RootLayout() {
           tabBarActiveTintColor: colors.yellow,
           tabBarInactiveTintColor: colors.paperMuted,
           tabBarStyle: { backgroundColor: colors.ink, borderTopColor: colors.rule },
-          tabBarLabelStyle: { fontFamily: fonts.body, fontSize: 11 },
+          tabBarLabel: ({ color, children }) => <TabLabel color={String(color)}>{children}</TabLabel>,
           sceneStyle: { backgroundColor: colors.ink },
         }}>
         {TAB_ROUTES.map(({ name, title, icon }) => (

@@ -4,7 +4,7 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 
 ## Sesión 2026-11-06 — UX-01
 
-**GATE UX-01: SUPERADO como prototipo local.** Sin commit: los cambios están en el árbol de trabajo.
+**GATE UX-01: SUPERADO como prototipo local.** Guardado en el commit `43a8564`.
 
 ### Hecho
 
@@ -29,7 +29,27 @@ En emulador Pixel_7, Android 16, con Expo Go: cinco pestañas; Mis lecturas y Mi
 
 ### Siguiente paso sugerido
 
-Revisar UX-01 con producto y autorizar su commit. No empezar otra fase sin autorización.
+Véase la revisión final de la barra inferior, más abajo.
+
+### Revisión final: barra inferior
+
+Corregido el recorte de «Biblioteca» y «Comunidad» en 360 dp con texto al 130 %.
+
+- `components/ui/tab-label.tsx`: etiqueta común, con tope de aumento de 115 % y ajuste automático como red de seguridad.
+- El relleno de 5 dp está en el botón interior y `tabBarItemStyle` no lo alcanza. Por eso la etiqueta usa margen negativo para ocupar los 72 dp. Si Expo Router cambia ese relleno, hay que revisarlo.
+- Solo con `adjustsFontSizeToFit`, cada etiqueta quedaba de un tamaño y a una altura distintos.
+
+Comprobado: TypeScript y lint sin errores, 49 de 49 pruebas, `expo-doctor` 20 de 20. En emulador, barra a 360 dp con texto al 100 %, 130 % y 200 %. Recorrido de las cinco pestañas, Editar perfil y Atrás a 360 dp con 100 % y 130 %, y a 411 dp con 100 %.
+
+Sin comprobar: pantallas de menos de 360 dp, dispositivo físico, iOS y compilación nativa.
+
+Capturas: `barra-*.png`, `biblioteca-mis-lecturas.png` y `comunidad-siguiendo.png` en `docs/capturas/ux-01/`.
+
+Las fichas de creadores de cómic (dibujantes, guionistas) son independientes de los perfiles de usuario y se abordarán con el catálogo.
+
+### Siguiente paso sugerido
+
+Aprobar UX-01. No empezar otra fase sin autorización.
 
 ## Sesión 2026-11-05 — Arranque
 

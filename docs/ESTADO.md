@@ -4,7 +4,7 @@ Actualizado: 2026-11-06.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
-- [x] Repositorio Git local en `main`. Primer hito guardado en el commit `eab63ab`. UX-01 sigue sin commit.
+- [x] Repositorio Git local en `main`. Primer hito en el commit `eab63ab`; UX-01 en `43a8564`.
 - [x] Expo TypeScript creado y ejecutado en emulador Android mediante Expo Go.
 - [ ] Compilación nativa Android (APK o `expo run:android`): no probada, no hay JDK actual.
 - [ ] Prueba en dispositivo físico o en iOS: no realizada.
@@ -19,7 +19,7 @@ Actualizado: 2026-11-06.
 - **BOOTSTRAP: SUPERADO.** App ejecutada en emulador Android, cinco pestañas probadas y comprobaciones en verde. Salvedad: Expo Go, sin compilación nativa.
 - **CAT-01: PARCIAL.** Obra 85,5 % (71/83; objetivo 90 %), edición española 68,7 % (57/83; objetivo 75 %), 83 de 100 referencias, y DILVE, Metron y Google Books sin medir. En obras distintas: 57 de 68 (83,8 %).
 
-- **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`.
+- **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`. Pendiente de la aprobación definitiva de producto tras la revisión de la barra inferior.
 
 ## Última comprobación
 
@@ -27,7 +27,7 @@ Actualizado: 2026-11-06.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 48 de 48 |
+| `mobile/` | `npm test` | 49 de 49 |
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | `npm run android` en emulador Pixel_7, Android 16 | Flujos de UX-01 comprobados; véase `HANDOFF.md` |
@@ -47,5 +47,6 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `npm audit` en `tools/catalog-audit/`: 0 avisos.
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono, pantalla de inicio y nombre de la app son provisionales. TINTOMO es el nombre comercial provisional: carpetas, paquetes e identificadores conservan el nombre técnico.
-- Con texto al 130 %, las etiquetas Biblioteca y Comunidad de la barra se recortan en pantallas de 360 dp.
+- Las etiquetas de la barra inferior crecen como máximo un 115 %, aunque el sistema pida más texto, para no recortarse en 360 dp.
+- Con texto al 130 %, los títulos de las cubiertas generadas de Inicio pueden tocar la trama de puntos.
 - `tsc` depende de los tipos de rutas de `.expo/types`, que genera `expo start`. Tras crear rutas o en un clon limpio, ejecuta Expo una vez antes de `npm run typecheck`.

@@ -36,7 +36,8 @@ Técnicas:
 - Las estadísticas de un perfil ajeno solo cuentan datos visibles para quien mira.
 - Las pantallas leen `SocialSource` mediante `useDemoSession`; los datos ficticios entran solo por `data/demo.ts`. Un servicio real deberá entregar esa forma, aunque tendrá que añadir carga asíncrona y errores.
 - El estado de sesión vive en memoria y se pierde al cerrar la app: no se simula persistencia.
-- "Perfiles de autores" se interpretó como perfiles de quienes publican reseñas y listas, no fichas de creadores de cómic.
+- Los perfiles de UX-01 son de quienes publican reseñas y listas. Producto confirma que las fichas de creadores de cómic (dibujantes, guionistas) son independientes y se abordarán dentro del catálogo.
+- Las etiquetas de la barra inferior crecen como máximo un 115 %, para que las cinco midan lo mismo y quepan en 360 dp. El texto del resto de la app sigue el tamaño del sistema. Los iconos y los nombres para lectores de pantalla no cambian.
 - Detalles fuera de las pestañas como rutas ocultas de `Tabs`, con `tabBarItemStyle: display none`. `href: null` redirige a la primera pestaña en Expo Router 58. Una `Stack` raíz con grupo `(tabs)` sería más limpia, pero exige mover archivos.
 - Avatar generado por iniciales y color: no se añadió selector de fotos para no incorporar dependencias ni almacenamiento.
 

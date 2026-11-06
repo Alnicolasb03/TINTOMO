@@ -21,6 +21,18 @@ describe('navegación principal', () => {
     }
   });
 
+  it('las etiquetas de la barra se ajustan sin desactivar el texto ampliado', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+
+    for (const label of Object.values(strings.tabs)) {
+      const { props } = screen.getAllByText(label).at(-1)!;
+      expect(props.adjustsFontSizeToFit).toBe(true);
+      expect(props.numberOfLines).toBe(1);
+      expect(props.allowFontScaling).not.toBe(false);
+      expect(props.maxFontSizeMultiplier).toBeGreaterThan(1);
+    }
+  });
+
   it('las pantallas de detalle no aparecen como pestañas', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen.queryByRole('button', { name: /obra|usuario|lista|coleccion|editar/ })).toBeNull();
