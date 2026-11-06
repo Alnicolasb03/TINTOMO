@@ -20,6 +20,26 @@ Pendientes: nombre y registro de marca, fuentes/licencias del catálogo, MVP det
 - Las cifras del gate cuentan referencias verificadas. Las obras distintas se informan aparte (`npm run review`) para no confundir tomos o ediciones con obras.
 - Una coincidencia por contención de título exige contener todas las palabras del título corto.
 
+## Decisiones de UX-01 (2026-11-06)
+
+Aprobadas por producto:
+
+- Nombre comercial provisional TINTOMO, sin renombrar carpetas, paquetes ni identificadores técnicos.
+- Biblioteca dividida en Mis lecturas y Mi colección. Estados de lectura: leído, leyendo, pendiente de leer, en pausa y abandonado.
+- Modelo social de seguir, sin amistad recíproca, con vistas Siguiendo y Explorar.
+- Visibilidad: Público, Solo seguidores autorizados y Solo yo. Las lecturas y colecciones privadas no se publican solas.
+
+Técnicas:
+
+- "Deseado adquirir" es una entidad propia (`WishlistEntry`), no un estado de lectura. Se muestra dentro de Mi colección, pero no cuenta como ejemplar.
+- Solo seguidores autorizados está diseñado, pero se comporta como oculto: `canView` falla cerrado hasta que existan permisos. Véase `UX_01_MODELO_SOCIAL.md`.
+- Las estadísticas de un perfil ajeno solo cuentan datos visibles para quien mira.
+- Las pantallas leen `SocialSource` mediante `useDemoSession`; los datos ficticios entran solo por `data/demo.ts`. Un servicio real deberá entregar esa forma, aunque tendrá que añadir carga asíncrona y errores.
+- El estado de sesión vive en memoria y se pierde al cerrar la app: no se simula persistencia.
+- "Perfiles de autores" se interpretó como perfiles de quienes publican reseñas y listas, no fichas de creadores de cómic.
+- Detalles fuera de las pestañas como rutas ocultas de `Tabs`, con `tabBarItemStyle: display none`. `href: null` redirige a la primera pestaña en Expo Router 58. Una `Stack` raíz con grupo `(tabs)` sería más limpia, pero exige mover archivos.
+- Avatar generado por iniciales y color: no se añadió selector de fotos para no incorporar dependencias ni almacenamiento.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
@@ -29,5 +49,5 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 3. Autorizar consultas a Open Library y GCD.
 4. Decidir si se miden Metron y Google Books.
 5. Definir contacto para el User-Agent.
-6. Identidad de Git y primer commit.
+6. Hecho el 2026-11-06: primer commit `eab63ab`.
 7. Instalar un JDK actual para compilar de forma nativa.

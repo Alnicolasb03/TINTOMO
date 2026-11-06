@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 export const colors = {
   ink: '#10141F',
   panel: '#1A2030',
+  panelRaised: '#232B40',
   rule: '#2E3650',
   paper: '#EFE7D6',
   paperMuted: '#A7ADBD',
@@ -13,6 +14,14 @@ export const colors = {
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
+
+export const radius = { sm: 4, md: 8, pill: 999 } as const;
+
+/** Mínimo táctil recomendado en Android. */
+export const TOUCH_TARGET = 48;
+
+/** Ancho máximo del contenido en pantallas grandes. */
+export const CONTENT_MAX_WIDTH = 720;
 
 export const fonts = {
   display: Platform.select({ android: 'serif', ios: 'Georgia', default: 'Georgia, serif' }),

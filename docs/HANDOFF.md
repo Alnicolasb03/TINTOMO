@@ -2,13 +2,42 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-06 — UX-01
+
+**GATE UX-01: SUPERADO como prototipo local.** Sin commit: los cambios están en el árbol de trabajo.
+
+### Hecho
+
+- Primer hito guardado en `eab63ab`, con el índice ya revisado y la identidad configurada en `.git/config`.
+- `mobile/src/domain/`: `catalog`, `library`, `social`, `visibility`. `data/`: `demo.ts` y `demo-catalog`, `demo-library`, `demo-social`. `state/demo-session.tsx`: sesión en memoria.
+- `components/`: `ui/`, `library/`, `community/`, `profile/`.
+- Biblioteca, Comunidad y Perfil renovadas. Nuevas rutas: `obra/[id]`, `usuario/[handle]`, `lista/[id]`, `coleccion/[handle]`, `editar-perfil`.
+- `docs/UX_01_MODELO_SOCIAL.md` y capturas en `docs/capturas/ux-01/`.
+- No se tocó `tools/catalog-audit/`.
+
+### Comprobado
+
+Automático: TypeScript y lint sin errores, 48 de 48 pruebas.
+
+En emulador Pixel_7, Android 16, con Expo Go: cinco pestañas; Mis lecturas y Mi colección; filtros de estado, formato y Deseado; Siguiendo y Explorar; spoiler; perfil ajeno con botón Seguir y sin Editar; Solo yo retira una reseña de Explorar y Público la devuelve; editar perfil, reordenar y quitar favoritos. También se revisó 360 dp con texto al 130 %.
+
+### Cuidado
+
+- Si Expo Go ya estaba abierto, puede mostrar el bundle anterior: ciérralo y vuelve a lanzar.
+- `href: null` y `tabBarButton: () => null` rompen las rutas ocultas o la barra. Las pruebas no detectaron la barra rota; se vio en el emulador.
+- Las capturas muestran el botón de ajustes de Expo Go. No es parte de la app.
+
+### Siguiente paso sugerido
+
+Revisar UX-01 con producto y autorizar su commit. No empezar otra fase sin autorización.
+
 ## Sesión 2026-11-05 — Arranque
 
 **BOOTSTRAP: SUPERADO. CAT-01: PARCIAL.** Detalle y comprobaciones en `docs/ESTADO.md`.
 
 ### Hecho
 
-- Git local inicializado en `main`. El primer commit queda en el índice, con el mensaje en `.git/HITO_COMMIT_MSG.txt`. No se ha creado porque el equipo no tiene `user.name` ni `user.email`.
+- Git local inicializado en `main`.
 - `mobile/`: Expo SDK 58 con el generador oficial, Expo Router, cinco pestañas (`src/app/`), tokens de diseño, componentes, textos en `src/i18n/es.ts`, datos DEMO y pruebas.
 - `tools/catalog-audit/`: cliente HTTP con ritmo, reintentos y presupuesto; conectores; comparación; métricas; CLI; comando `review`; 53 pruebas; `sample/sample.json` y `results/`.
 - Documentos: `CAT_01_FUENTES`, `CAT_01_MODELO_DATOS`, `CAT_01_RESULTADOS`, `CAT_01_RECOMENDACIONES`, `ESTADO`, `DECISIONES`, `HANDOFF`. Se amplió `.env.example` sin secretos.

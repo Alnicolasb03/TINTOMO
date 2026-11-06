@@ -1,37 +1,158 @@
-import type { InkName } from '@/theme/tokens';
+import type { Edition, FormatKey, Work } from '@/domain/catalog';
+import { byId } from '@/domain/catalog';
+import type { Visibility } from '@/domain/visibility';
 
 /**
- * Tipos de presentación de la demo. El modelo completo está en docs/CAT_01_MODELO_DATOS.md.
- * Lectura y propiedad son independientes: una obra puede estar leída sin poseerse y al revés.
+ * Tres registros independientes de un mismo usuario:
+ * - ReadingLog: qué pasa con la lectura de una obra.
+ * - Copy: un ejemplar que posee, siempre de una edición concreta.
+ * - WishlistEntry: algo que quiere adquirir. No implica que quiera leerlo ni que lo tenga.
+ * "Pendiente de leer" es un estado de lectura; "deseado" es un deseo de compra.
  */
-export type FormatKey = 'manga' | 'us' | 'eu' | 'graphicNovel';
-export type ReadingStatus = 'reading' | 'finished' | 'pending';
+export type ReadingStatus = 'finished' | 'reading' | 'pending' | 'paused' | 'abandoned';
 
-export interface DemoWork {
-  id: string;
-  title: string;
-  creator: string;
-  format: FormatKey;
-  ink: InkName;
+export const READING_STATUSES: readonly ReadingStatus[] = [
+  'reading',
+  'finished',
+  'pending',
+  'paused',
+  'abandoned',
+];
+
+export interface ReadingProgress {
+  current: number;
+  total: number;
+  unit: 'volumes' | 'pages';
 }
 
-export interface DemoReadingEntry {
+export interface ReadingLog {
+  id: string;
+  userId: string;
   workId: string;
   status: ReadingStatus;
+  progress: ReadingProgress | null;
+  /** Privado por defecto: un registro de lectura no es una publicación. */
+  visibility: Visibility;
 }
 
-export interface DemoOwnedCopy {
-  workId: string;
-  editionLabel: string;
-}
+export type CopyMedium = 'physical' | 'digital';
 
-export interface DemoActivity {
+export interface Copy {
   id: string;
-  reader: string;
-  action: string;
-  workId: string;
+  userId: string;
+  editionId: string;
+  medium: CopyMedium;
+  note: string | null;
 }
 
-export function worksById(works: readonly DemoWork[]): Map<string, DemoWork> {
-  return new Map(works.map((work) => [work.id, work]));
+export interface WishlistEntry {
+  id: string;
+  userId: string;
+  workId: string;
+  /** null si quiere la obra en cualquier edición. */
+  editionId: string | null;
+}
+
+export type StatusFilter = ReadingStatus | 'all';
+export type FormatFilter = FormatKey | 'all';
+export type CollectionFilter = 'all' | CopyMedium | 'wanted';
+
+export interface LibrarySource {
+  works: readonly Work[];
+  editions: readonly Edition[];
+  readingLogs: readonly ReadingLog[];
+  copies: readonly Copy[];
+  wishlist: readonly WishlistEntry[];
+}
+
+export function readingLogsOf(source: LibrarySource, userId: string): ReadingLog[] {
+  return source.readingLogs.filter((log) => log.userId === userId);
+}
+
+export function copiesOf(source: LibrarySource, userId: string): Copy[] {
+  return source.copies.filter((copy) => copy.userId === userId);
+}
+
+export function wishlistOf(source: LibrarySource, userId: string): WishlistEntry[] {
+  return source.wishlist.filter((entry) => entry.userId === userId);
+}
+
+export function filterReadings(
+  logs: readonly ReadingLog[],
+  works: readonly Work[],
+  status: StatusFilter,
+  format: FormatFilter,
+): ReadingLog[] {
+  const index = byId(works);
+  return logs.filter(
+    (log) =>
+      (status === 'all' || log.status === status) &&
+      (format === 'all' || index.get(log.workId)?.format === format),
+  );
+}
+
+export function countByStatus(logs: readonly ReadingLog[]): Record<StatusFilter, number> {
+  const counts: Record<StatusFilter, number> = {
+    all: logs.length,
+    finished: 0,
+    reading: 0,
+    pending: 0,
+    paused: 0,
+    abandoned: 0,
+  };
+  for (const log of logs) counts[log.status] += 1;
+  return counts;
+}
+
+/** Obras de un ejemplar. Un recopilatorio devuelve varias. */
+export function worksOfCopy(source: LibrarySource, copy: Copy): Work[] {
+  const works = byId(source.works);
+  const edition = source.editions.find((item) => item.id === copy.editionId);
+  return (edition?.workIds ?? []).flatMap((id) => {
+    const work = works.get(id);
+    return work ? [work] : [];
+  });
+}
+
+export function filterCopies(
+  source: LibrarySource,
+  copies: readonly Copy[],
+  medium: CopyMedium | 'all',
+  format: FormatFilter,
+): Copy[] {
+  return copies.filter(
+    (copy) =>
+      (medium === 'all' || copy.medium === medium) &&
+      (format === 'all' || worksOfCopy(source, copy).some((work) => work.format === format)),
+  );
+}
+
+export function filterWishlist(
+  entries: readonly WishlistEntry[],
+  works: readonly Work[],
+  format: FormatFilter,
+): WishlistEntry[] {
+  const index = byId(works);
+  return entries.filter((entry) => format === 'all' || index.get(entry.workId)?.format === format);
+}
+
+export function ownsWork(source: LibrarySource, userId: string, workId: string): boolean {
+  return copiesOf(source, userId).some((copy) =>
+    worksOfCopy(source, copy).some((work) => work.id === workId),
+  );
+}
+
+export function wantsWork(source: LibrarySource, userId: string, workId: string): boolean {
+  return wishlistOf(source, userId).some((entry) => entry.workId === workId);
+}
+
+export function readingOf(source: LibrarySource, userId: string, workId: string): ReadingLog | null {
+  return source.readingLogs.find((log) => log.userId === userId && log.workId === workId) ?? null;
+}
+
+/** Fracción de 0 a 1; null si no hay progreso que mostrar. */
+export function progressRatio(log: ReadingLog): number | null {
+  if (log.status === 'finished') return 1;
+  if (!log.progress || log.progress.total <= 0) return null;
+  return Math.min(1, log.progress.current / log.progress.total);
 }

@@ -4,14 +4,16 @@ import { GeneratedCover } from '@/components/generated-cover';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { WorkRow } from '@/components/work-row';
-import { demoReadings, demoWorks } from '@/data/demo';
-import { worksById } from '@/domain/library';
+import { byId } from '@/domain/catalog';
+import { readingLogsOf } from '@/domain/library';
 import { strings } from '@/i18n/es';
+import { useDemoSession } from '@/state/demo-session';
 import { spacing } from '@/theme/tokens';
 
 export default function HomeScreen() {
-  const works = worksById(demoWorks);
-  const current = demoReadings.filter((entry) => entry.status === 'reading');
+  const { data, viewerId } = useDemoSession();
+  const works = byId(data.works);
+  const current = readingLogsOf(data, viewerId).filter((entry) => entry.status === 'reading');
 
   return (
     <Screen title={strings.home.title}>
@@ -28,7 +30,7 @@ export default function HomeScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.covers}>
-          {demoWorks.map((work) => (
+          {data.works.map((work) => (
             <GeneratedCover key={work.id} title={work.title} ink={work.ink} />
           ))}
         </ScrollView>

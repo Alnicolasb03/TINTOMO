@@ -1,0 +1,34 @@
+import type { Edition, Work } from '@/domain/catalog';
+
+/** Obras, autorías y editoriales inventadas. Ningún dato corresponde a una publicación real. */
+export const demoWorks: readonly Work[] = [
+  { id: 'd1', title: 'La cartógrafa de tinta', creators: ['Nerea Prados'], format: 'graphicNovel', ink: 'cyan', volumes: null },
+  { id: 'd2', title: 'Mareas de óxido', creators: ['Iván Lorca'], format: 'eu', ink: 'magenta', volumes: 3 },
+  { id: 'd3', title: 'El último tranvía de Kōfu', creators: ['Aoi Hanamura'], format: 'manga', ink: 'yellow', volumes: 12 },
+  { id: 'd4', title: 'Capitana Vértigo', creators: ['Dana Whitlock'], format: 'us', ink: 'magenta', volumes: 6 },
+  { id: 'd5', title: 'Faro de papel', creators: ['Marta Bellver'], format: 'eu', ink: 'yellow', volumes: null },
+  { id: 'd6', title: 'Jardín de ceniza', creators: ['Ren Tachibana'], format: 'manga', ink: 'cyan', volumes: 9 },
+  { id: 'd7', title: 'Ciudad sin eco', creators: ['Lucía Ferrer', 'Pol Andreu'], format: 'graphicNovel', ink: 'magenta', volumes: null },
+  { id: 'd8', title: 'Noche de grúas', creators: ['Sam Okafor'], format: 'us', ink: 'cyan', volumes: 4 },
+  { id: 'd9', title: 'El herbario mudo', creators: ['Clara Sanz'], format: 'graphicNovel', ink: 'yellow', volumes: null },
+  { id: 'd10', title: 'Hijas del monzón', creators: ['Mei Takara'], format: 'manga', ink: 'magenta', volumes: 7 },
+  { id: 'd11', title: 'Los relojes de sal', creators: ['Hugo Vidal'], format: 'eu', ink: 'cyan', volumes: 2 },
+  { id: 'd12', title: 'Sótano azul', creators: ['Ada Lindqvist'], format: 'us', ink: 'yellow', volumes: null },
+];
+
+const PUBLISHER_A = 'Ediciones Albor (ficticia)';
+const PUBLISHER_B = 'Sello Trama (ficticio)';
+
+export const demoEditions: readonly Edition[] = [
+  { id: 'e1', workIds: ['d1'], title: 'La cartógrafa de tinta', publisher: PUBLISHER_A, year: 2023, binding: 'hardcover', isbn: null },
+  { id: 'e2', workIds: ['d2'], title: 'Mareas de óxido, tomo 1', publisher: PUBLISHER_B, year: 2021, binding: 'paperback', isbn: null },
+  // Recopilatorio: una edición, dos obras.
+  { id: 'e3', workIds: ['d2', 'd5'], title: 'Costa Norte. Recopilatorio', publisher: PUBLISHER_A, year: 2024, binding: 'hardcover', isbn: null },
+  { id: 'e4', workIds: ['d3'], title: 'El último tranvía de Kōfu, tomo 1', publisher: PUBLISHER_B, year: 2022, binding: 'paperback', isbn: null },
+  { id: 'e5', workIds: ['d4'], title: 'Capitana Vértigo. Integral', publisher: PUBLISHER_A, year: 2020, binding: 'hardcover', isbn: null },
+  { id: 'e6', workIds: ['d4'], title: 'Capitana Vértigo, edición digital', publisher: PUBLISHER_A, year: 2022, binding: 'digital', isbn: null },
+  { id: 'e7', workIds: ['d6'], title: 'Jardín de ceniza, tomo 1', publisher: PUBLISHER_B, year: 2024, binding: 'digital', isbn: null },
+  { id: 'e8', workIds: ['d7'], title: 'Ciudad sin eco', publisher: PUBLISHER_B, year: 2025, binding: 'hardcover', isbn: null },
+  { id: 'e9', workIds: ['d9'], title: 'El herbario mudo', publisher: PUBLISHER_A, year: 2019, binding: 'paperback', isbn: null },
+  { id: 'e10', workIds: ['d10'], title: 'Hijas del monzón, tomo 1', publisher: PUBLISHER_B, year: 2023, binding: 'paperback', isbn: null },
+];

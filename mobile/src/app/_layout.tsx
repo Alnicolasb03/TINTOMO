@@ -2,8 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ComponentProps } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { strings } from '@/i18n/es';
+import { DemoSessionProvider } from '@/state/demo-session';
 import { colors, fonts } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -16,11 +18,24 @@ const TAB_ROUTES: readonly { name: string; title: string; icon: IconName }[] = [
   { name: 'perfil', title: strings.tabs.profile, icon: 'person-outline' },
 ];
 
+/**
+ * Pantallas de detalle: conservan la barra de pestañas, pero no aparecen en ella.
+ * No usar `href: null`: en esta versión de Expo Router oculta la ruta y redirige a la primera pestaña.
+ */
+const DETAIL_ROUTES: readonly string[] = [
+  'obra/[id]',
+  'usuario/[handle]',
+  'lista/[id]',
+  'coleccion/[handle]',
+  'editar-perfil',
+];
+
 export default function RootLayout() {
   return (
-    <>
+    <DemoSessionProvider>
       <StatusBar style="light" />
       <Tabs
+        backBehavior="history"
         screenOptions={{
           headerShown: false,
           tabBarActiveTintColor: colors.yellow,
@@ -41,7 +56,12 @@ export default function RootLayout() {
             }}
           />
         ))}
+        {DETAIL_ROUTES.map((name) => (
+          <Tabs.Screen key={name} name={name} options={{ tabBarItemStyle: styles.hiddenTab }} />
+        ))}
       </Tabs>
-    </>
+    </DemoSessionProvider>
   );
 }
+
+const styles = StyleSheet.create({ hiddenTab: { display: 'none' } });
