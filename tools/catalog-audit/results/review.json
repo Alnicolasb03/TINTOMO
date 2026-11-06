@@ -1,0 +1,786 @@
+{
+  "sample": {
+    "references": 96,
+    "verified": 83,
+    "partial": 13,
+    "distinctIsbnsVerified": 83,
+    "distinctWorksVerified": 68
+  },
+  "providers": {
+    "metron": {
+      "outcomes": 83,
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "distinctWorks": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEditions": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "notEvaluableEditions": 0,
+      "foundByIsbn": 0,
+      "foundByTitle": 0,
+      "distinctRecords": 0,
+      "recordsSharedByReferences": {},
+      "worksSplitAcrossRecords": {},
+      "rejectedCandidates": 0,
+      "conflicts": 0,
+      "referencesWithConflicts": 0,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        }
+      }
+    },
+    "googlebooks": {
+      "outcomes": 83,
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "distinctWorks": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEditions": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "notEvaluableEditions": 0,
+      "foundByIsbn": 0,
+      "foundByTitle": 0,
+      "distinctRecords": 0,
+      "recordsSharedByReferences": {},
+      "worksSplitAcrossRecords": {},
+      "rejectedCandidates": 0,
+      "conflicts": 0,
+      "referencesWithConflicts": 0,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        }
+      }
+    },
+    "dilve": {
+      "outcomes": 83,
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "distinctWorks": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEditions": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "notEvaluableEditions": 0,
+      "foundByIsbn": 0,
+      "foundByTitle": 0,
+      "distinctRecords": 0,
+      "recordsSharedByReferences": {},
+      "worksSplitAcrossRecords": {},
+      "rejectedCandidates": 0,
+      "conflicts": 0,
+      "referencesWithConflicts": 0,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        }
+      }
+    },
+    "gcd": {
+      "outcomes": 83,
+      "evaluated": 20,
+      "skipped": 63,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 3,
+        "total": 20,
+        "percent": 15
+      },
+      "distinctWorks": {
+        "hits": 3,
+        "total": 19,
+        "percent": 15.8
+      },
+      "exactEditions": {
+        "hits": 0,
+        "total": 20,
+        "percent": 0
+      },
+      "notEvaluableEditions": 7,
+      "foundByIsbn": 0,
+      "foundByTitle": 3,
+      "distinctRecords": 3,
+      "recordsSharedByReferences": {},
+      "worksSplitAcrossRecords": {},
+      "rejectedCandidates": 0,
+      "conflicts": 0,
+      "referencesWithConflicts": 0,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 1,
+            "total": 5,
+            "percent": 20
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "work": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "work": {
+            "hits": 2,
+            "total": 5,
+            "percent": 40
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        }
+      }
+    },
+    "openlibrary": {
+      "outcomes": 83,
+      "evaluated": 83,
+      "skipped": 0,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 67,
+        "total": 83,
+        "percent": 80.7
+      },
+      "distinctWorks": {
+        "hits": 56,
+        "total": 68,
+        "percent": 82.4
+      },
+      "exactEditions": {
+        "hits": 57,
+        "total": 83,
+        "percent": 68.7
+      },
+      "notEvaluableEditions": 0,
+      "foundByIsbn": 56,
+      "foundByTitle": 11,
+      "distinctRecords": 67,
+      "recordsSharedByReferences": {},
+      "worksSplitAcrossRecords": {
+        "akira": [
+          "/books/OL32214837M",
+          "/works/OL8463012W"
+        ],
+        "berserk": [
+          "/books/OL47102642M",
+          "/books/OL47102644M"
+        ],
+        "chainsaw man": [
+          "/books/OL62666160M",
+          "/works/OL22142129W"
+        ],
+        "saga": [
+          "/books/OL47353351M",
+          "/books/OL47353512M"
+        ],
+        "blankets": [
+          "/books/OL9313809M",
+          "/books/OL26381234M"
+        ],
+        "paracuellos": [
+          "/works/OL17368458W",
+          "/books/OL32256912M"
+        ],
+        "trazo de tiza": [
+          "/works/OL34772802W",
+          "/books/OL25380027M",
+          "/books/OL47123275M"
+        ],
+        "rides": [
+          "/works/OL20097742W",
+          "/books/OL44618079M"
+        ],
+        "maus": [
+          "/books/OL26246455M",
+          "/books/OL23978516M"
+        ],
+        "persepolis": [
+          "/books/OL22999046M",
+          "/books/OL33207574M"
+        ]
+      },
+      "rejectedCandidates": 16,
+      "conflicts": 19,
+      "referencesWithConflicts": 18,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 19,
+            "total": 21,
+            "percent": 90.5
+          },
+          "exactEdition": {
+            "hits": 16,
+            "total": 21,
+            "percent": 76.2
+          },
+          "rejectedCandidates": 7,
+          "conflicts": 4
+        },
+        "us": {
+          "work": {
+            "hits": 12,
+            "total": 17,
+            "percent": 70.6
+          },
+          "exactEdition": {
+            "hits": 11,
+            "total": 17,
+            "percent": 64.7
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 15,
+            "total": 21,
+            "percent": 71.4
+          },
+          "exactEdition": {
+            "hits": 11,
+            "total": 21,
+            "percent": 52.4
+          },
+          "rejectedCandidates": 3,
+          "conflicts": 5
+        },
+        "gn": {
+          "work": {
+            "hits": 21,
+            "total": 24,
+            "percent": 87.5
+          },
+          "exactEdition": {
+            "hits": 19,
+            "total": 24,
+            "percent": 79.2
+          },
+          "rejectedCandidates": 6,
+          "conflicts": 10
+        }
+      }
+    },
+    "wikidata": {
+      "outcomes": 83,
+      "evaluated": 83,
+      "skipped": 0,
+      "errors": 0,
+      "referencesWithWork": {
+        "hits": 54,
+        "total": 83,
+        "percent": 65.1
+      },
+      "distinctWorks": {
+        "hits": 41,
+        "total": 68,
+        "percent": 60.3
+      },
+      "exactEditions": {
+        "hits": 3,
+        "total": 83,
+        "percent": 3.6
+      },
+      "notEvaluableEditions": 0,
+      "foundByIsbn": 3,
+      "foundByTitle": 51,
+      "distinctRecords": 42,
+      "recordsSharedByReferences": {
+        "Q1643098": [
+          "MAN-009",
+          "MAN-010"
+        ],
+        "Q91486": [
+          "MAN-012",
+          "MAN-013"
+        ],
+        "Q18558978": [
+          "MAN-014",
+          "MAN-015"
+        ],
+        "Q65240543": [
+          "MAN-016",
+          "MAN-017"
+        ],
+        "Q881642": [
+          "USA-012",
+          "NGR-013"
+        ],
+        "Q29626": [
+          "EUR-004",
+          "EUR-005"
+        ],
+        "Q3363218": [
+          "EUR-012",
+          "NGR-019",
+          "NGR-020"
+        ],
+        "Q127431673": [
+          "EUR-013",
+          "EUR-014"
+        ],
+        "Q3431724": [
+          "NGR-001",
+          "NGR-002"
+        ],
+        "Q59696": [
+          "NGR-003",
+          "NGR-004"
+        ],
+        "Q756604": [
+          "NGR-005",
+          "NGR-006"
+        ]
+      },
+      "worksSplitAcrossRecords": {
+        "trazo de tiza": [
+          "Q127431673",
+          "Q127431780"
+        ]
+      },
+      "rejectedCandidates": 0,
+      "conflicts": 0,
+      "referencesWithConflicts": 0,
+      "bySegment": {
+        "manga": {
+          "work": {
+            "hits": 19,
+            "total": 21,
+            "percent": 90.5
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 21,
+            "percent": 0
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "work": {
+            "hits": 8,
+            "total": 17,
+            "percent": 47.1
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 17,
+            "percent": 5.9
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "work": {
+            "hits": 10,
+            "total": 21,
+            "percent": 47.6
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 21,
+            "percent": 4.8
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "work": {
+            "hits": 17,
+            "total": 24,
+            "percent": 70.8
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 24,
+            "percent": 4.2
+          },
+          "rejectedCandidates": 0,
+          "conflicts": 0
+        }
+      }
+    }
+  },
+  "combined": {
+    "referencesWithWork": {
+      "hits": 71,
+      "total": 83,
+      "percent": 85.5
+    },
+    "distinctWorks": {
+      "hits": 57,
+      "total": 68,
+      "percent": 83.8
+    },
+    "exactEditions": {
+      "hits": 57,
+      "total": 83,
+      "percent": 68.7
+    },
+    "referencesWithoutWork": [
+      "USA-008",
+      "EUR-003",
+      "EUR-011",
+      "EUR-021",
+      "USA-013",
+      "USA-021",
+      "USA-022",
+      "USA-023",
+      "EUR-022",
+      "EUR-024",
+      "NGR-010",
+      "NGR-011"
+    ],
+    "workWithoutEdition": [
+      "NGR-009",
+      "MAN-007",
+      "MAN-010",
+      "MAN-013",
+      "MAN-017",
+      "MAN-025",
+      "USA-011",
+      "EUR-005",
+      "EUR-012",
+      "EUR-013",
+      "EUR-019",
+      "EUR-025",
+      "NGR-020",
+      "NGR-024"
+    ]
+  },
+  "integrityIssues": [],
+  "openLibraryWorks": {
+    "fetchedAt": "2026-11-05T16:02:28.392Z",
+    "references": 67,
+    "referencesWithoutWorkKey": [],
+    "distinctWorkKeys": 63,
+    "sampleWorksFound": 56,
+    "sampleWorksSplit": {
+      "chainsaw man": [
+        "/works/OL46086125W",
+        "/works/OL22142129W"
+      ],
+      "saga": [
+        "/works/OL34989465W",
+        "/works/OL34989613W"
+      ],
+      "blankets": [
+        "/works/OL5754211W",
+        "/works/OL17791945W"
+      ],
+      "trazo de tiza": [
+        "/works/OL2206759W",
+        "/works/OL34772802W"
+      ],
+      "rides": [
+        "/works/OL32794814W",
+        "/works/OL20097742W"
+      ],
+      "persepolis": [
+        "/works/OL5735174W",
+        "/works/OL5735175W"
+      ],
+      "paracuellos": [
+        "/works/OL6360365W",
+        "/works/OL17368458W"
+      ]
+    },
+    "workByReference": {
+      "MAN-001": "/works/OL8215661W",
+      "MAN-002": "/works/OL35241167W",
+      "MAN-004": "/works/OL19623418W",
+      "MAN-005": "/works/OL35052150W",
+      "MAN-006": "/works/OL46086138W",
+      "MAN-009": "/works/OL5855147W",
+      "MAN-012": "/works/OL8463012W",
+      "MAN-014": "/works/OL34753292W",
+      "MAN-015": "/works/OL34753292W",
+      "MAN-016": "/works/OL46086125W",
+      "MAN-018": "/works/OL46086053W",
+      "MAN-020": "/works/OL34754251W",
+      "MAN-021": "/works/OL29395497W",
+      "MAN-022": "/works/OL5855275W",
+      "MAN-023": "/works/OL8782377W",
+      "MAN-024": "/works/OL27731347W",
+      "USA-001": "/works/OL34989465W",
+      "USA-002": "/works/OL34989613W",
+      "USA-007": "/works/OL24071704W",
+      "USA-009": "/works/OL2897798W",
+      "USA-012": "/works/OL5754211W",
+      "USA-014": "/works/OL253476W",
+      "USA-016": "/works/OL34966784W",
+      "USA-017": "/works/OL29282847W",
+      "USA-018": "/works/OL19485974W",
+      "USA-019": "/works/OL35078266W",
+      "USA-020": "/works/OL35013994W",
+      "EUR-004": "/works/OL17279038W",
+      "EUR-006": "/works/OL21194930W",
+      "EUR-007": "/works/OL34772953W",
+      "EUR-008": "/works/OL151050W",
+      "EUR-009": "/works/OL34930814W",
+      "EUR-010": "/works/OL17801057W",
+      "EUR-014": "/works/OL2206759W",
+      "EUR-015": "/works/OL34772802W",
+      "EUR-016": "/works/OL17907792W",
+      "EUR-020": "/works/OL34824112W",
+      "EUR-023": "/works/OL35111065W",
+      "NGR-002": "/works/OL32794814W",
+      "NGR-003": "/works/OL2056818W",
+      "NGR-004": "/works/OL2056818W",
+      "NGR-005": "/works/OL5735174W",
+      "NGR-006": "/works/OL5735175W",
+      "NGR-007": "/works/OL26201895W",
+      "NGR-008": "/works/OL37917356W",
+      "NGR-012": "/works/OL27691449W",
+      "NGR-013": "/works/OL17791945W",
+      "NGR-014": "/works/OL16026699W",
+      "NGR-015": "/works/OL16799804W",
+      "NGR-016": "/works/OL16807716W",
+      "NGR-017": "/works/OL27024558W",
+      "NGR-018": "/works/OL17885295W",
+      "NGR-019": "/works/OL6360365W",
+      "NGR-022": "/works/OL34773083W",
+      "NGR-023": "/works/OL24336990W",
+      "NGR-025": "/works/OL35166558W",
+      "MAN-013": "/works/OL8463012W",
+      "MAN-017": "/works/OL22142129W",
+      "MAN-025": "/works/OL34358883W",
+      "USA-011": "/works/OL34930158W",
+      "EUR-012": "/works/OL17368458W",
+      "EUR-013": "/works/OL34772802W",
+      "EUR-019": "/works/OL34824351W",
+      "EUR-025": "/works/OL46004495W",
+      "NGR-001": "/works/OL20097742W",
+      "NGR-009": "/works/OL24797730W",
+      "NGR-024": "/works/OL21985508W"
+    }
+  }
+}

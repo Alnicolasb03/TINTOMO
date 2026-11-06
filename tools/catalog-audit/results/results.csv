@@ -1,0 +1,499 @@
+referenceId,segment,provider,status,workFound,exactEdition,matchedBy,creatorsMatch,publisherMatch,yearMatch,falsePositives,duplicates,candidateCount,recordTitle,recordUrl,conflicts,note,fetchedAt
+MAN-001,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-002,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-004,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-005,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-006,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-007,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-009,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-010,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-012,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-013,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-014,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-015,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-016,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-017,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-018,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-020,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-021,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-022,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-023,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-024,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-025,manga,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-001,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-002,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-007,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-008,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-009,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-011,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-012,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-013,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-014,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-016,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-017,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-018,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-019,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-020,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-021,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-022,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+USA-023,us,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-003,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-004,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-005,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-006,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-007,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-008,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-009,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-010,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-011,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-012,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-013,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-014,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-015,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-016,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-019,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-020,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-021,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-022,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-023,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-024,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+EUR-025,eu,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-001,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-002,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-003,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-004,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-005,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-006,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-007,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-008,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-009,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-010,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-011,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-012,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-013,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-014,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-015,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-016,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-017,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-018,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-019,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-020,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-022,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-023,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-024,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+NGR-025,gn,metron,skipped,,,,,,,,,0,,,,Requiere cuenta Metron (METRON_USERNAME y METRON_PASSWORD); no hay acceso anónimo,2026-11-05T12:01:30.197Z
+MAN-001,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-002,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-004,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-005,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-006,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-007,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-009,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-010,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-012,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-013,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-014,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-015,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-016,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-017,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-018,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-020,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-021,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-022,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-023,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-024,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-025,manga,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-001,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-002,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-007,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-008,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-009,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-011,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-012,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-013,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-014,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-016,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-017,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-018,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-019,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-020,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-021,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-022,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+USA-023,us,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-003,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-004,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-005,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-006,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-007,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-008,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-009,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-010,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-011,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-012,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-013,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-014,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-015,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-016,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-019,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-020,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-021,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-022,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-023,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-024,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+EUR-025,eu,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-001,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-002,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-003,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-004,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-005,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-006,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-007,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-008,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-009,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-010,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-011,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-012,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-013,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-014,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-015,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-016,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-017,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-018,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-019,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-020,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-022,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-023,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-024,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+NGR-025,gn,googlebooks,skipped,,,,,,,,,0,,,,Requiere clave de API (GOOGLE_BOOKS_API_KEY),2026-11-05T12:01:30.197Z
+MAN-001,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-002,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-004,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-005,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-006,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-007,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-009,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-010,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-012,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-013,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-014,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-015,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-016,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-017,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-018,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-020,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-021,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-022,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-023,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-024,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-025,manga,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-001,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-002,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-007,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-008,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-009,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-011,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-012,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-013,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-014,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-016,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-017,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-018,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-019,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-020,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-021,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-022,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+USA-023,us,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-003,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-004,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-005,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-006,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-007,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-008,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-009,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-010,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-011,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-012,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-013,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-014,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-015,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-016,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-019,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-020,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-021,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-022,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-023,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-024,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+EUR-025,eu,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-001,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-002,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-003,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-004,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-005,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-006,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-007,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-008,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-009,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-010,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-011,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-012,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-013,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-014,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-015,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-016,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-017,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-018,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-019,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-020,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-022,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-023,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-024,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+NGR-025,gn,dilve,skipped,,,,,,,,,0,,,,Sin credenciales ni condiciones contractuales; pendiente de respuesta de la FGEE,2026-11-05T12:01:30.197Z
+MAN-001,manga,gcd,evaluated,true,,title,,,,0,0,2,One Piece,https://www.comics.org/api/series/58945/?format=json,,,2026-11-05T13:04:13.474Z
+MAN-002,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:13.474Z
+MAN-004,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:13.474Z
+MAN-005,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:13.474Z
+MAN-006,manga,gcd,evaluated,false,,,,,,0,0,2,,,,,2026-11-05T13:04:22.413Z
+MAN-007,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:22.413Z
+MAN-009,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:22.413Z
+MAN-010,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:22.413Z
+MAN-012,manga,gcd,evaluated,false,,,,,,0,0,2,,,,,2026-11-05T13:04:28.441Z
+MAN-013,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:28.441Z
+MAN-014,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:28.441Z
+MAN-015,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:28.441Z
+MAN-016,manga,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:32.296Z
+MAN-017,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:32.297Z
+MAN-018,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:32.297Z
+MAN-020,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:32.297Z
+MAN-021,manga,gcd,evaluated,false,,,,,,0,0,1,,,,,2026-11-05T13:04:35.472Z
+MAN-022,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:35.472Z
+MAN-023,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:35.472Z
+MAN-024,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:35.472Z
+MAN-025,manga,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:35.472Z
+USA-001,us,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:37.723Z
+USA-002,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:37.723Z
+USA-007,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:37.723Z
+USA-008,us,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:40.732Z
+USA-009,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:40.732Z
+USA-011,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:40.732Z
+USA-012,us,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:44.280Z
+USA-013,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:44.280Z
+USA-014,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:44.280Z
+USA-016,us,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:46.811Z
+USA-017,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:46.811Z
+USA-018,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:46.811Z
+USA-019,us,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:49.758Z
+USA-020,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:49.758Z
+USA-021,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:49.758Z
+USA-022,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:49.758Z
+USA-023,us,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:49.758Z
+EUR-003,eu,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:52.779Z
+EUR-004,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:52.780Z
+EUR-005,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:52.780Z
+EUR-006,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:52.780Z
+EUR-007,eu,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:55.781Z
+EUR-008,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:55.781Z
+EUR-009,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:55.781Z
+EUR-010,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:55.781Z
+EUR-011,eu,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:04:58.803Z
+EUR-012,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:58.803Z
+EUR-013,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:58.803Z
+EUR-014,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:04:58.803Z
+EUR-015,eu,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:05:01.793Z
+EUR-016,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:01.793Z
+EUR-019,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:01.793Z
+EUR-020,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:01.793Z
+EUR-021,eu,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:05:04.845Z
+EUR-022,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:04.845Z
+EUR-023,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:04.845Z
+EUR-024,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:04.845Z
+EUR-025,eu,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:04.845Z
+NGR-001,gn,gcd,evaluated,true,,title,,,,0,0,1,Arrugas,https://www.comics.org/api/series/38009/?format=json,,,2026-11-05T13:05:10.553Z
+NGR-002,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:10.553Z
+NGR-003,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:10.553Z
+NGR-004,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:10.553Z
+NGR-005,gn,gcd,evaluated,true,,title,,,,0,0,1,Persépolis,https://www.comics.org/api/series/226040/?format=json,,,2026-11-05T13:05:16.568Z
+NGR-006,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:16.568Z
+NGR-007,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:16.568Z
+NGR-008,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:16.568Z
+NGR-009,gn,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:05:20.600Z
+NGR-010,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:20.600Z
+NGR-011,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:20.600Z
+NGR-012,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:20.600Z
+NGR-013,gn,gcd,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T13:05:23.423Z
+NGR-014,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:23.423Z
+NGR-015,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:23.423Z
+NGR-016,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:23.423Z
+NGR-017,gn,gcd,evaluated,false,,,,,,0,0,2,,,,,2026-11-05T13:05:28.598Z
+NGR-018,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-019,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-020,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-022,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-023,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-024,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+NGR-025,gn,gcd,skipped,,,,,,,,,0,,,,Fuera del subconjunto permitido por el presupuesto de consultas,2026-11-05T13:05:28.607Z
+MAN-001,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,One Piece nº 01,http://openlibrary.org/books/OL25415719M/One_Piece_nº_01,,,2026-11-05T15:41:32.064Z
+MAN-002,manga,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Dragon Ball Serie roja nº 212,http://openlibrary.org/books/OL47643113M/Dragon_Ball_Serie_roja_nº_212,,,2026-11-05T15:41:32.065Z
+MAN-004,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Monster Kanzenban nº 01/09,http://openlibrary.org/books/OL47106624M/Monster_Kanzenban_nº_01_09,,,2026-11-05T15:41:32.065Z
+MAN-005,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Adolf,http://openlibrary.org/books/OL47422927M/Adolf,,,2026-11-05T15:41:32.065Z
+MAN-006,manga,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Nana nº 01/07,http://openlibrary.org/books/OL62666174M/Nana_nº_01_07,,,2026-11-05T15:41:32.065Z
+MAN-007,manga,openlibrary,evaluated,false,false,,,,,4,0,5,,,,,2026-11-05T15:41:33.374Z
+MAN-009,manga,openlibrary,evaluated,true,true,isbn,,true,false,0,0,1,"Pretty Guardian Sailor Moon, Vol. 1",http://openlibrary.org/books/OL37742550M/Pretty_Guardian_Sailor_Moon_Vol._1,Año distinto: 2021,,2026-11-05T15:41:33.374Z
+MAN-010,manga,openlibrary,evaluated,false,false,,,,,3,0,5,,,,,2026-11-05T15:41:34.316Z
+MAN-012,manga,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Akira. 1,http://openlibrary.org/books/OL32214837M/Akira._1,Año distinto: 2018,,2026-11-05T15:41:34.317Z
+MAN-013,manga,openlibrary,evaluated,true,false,title,true,,,0,0,5,"Akira, Vol. 1",https://openlibrary.org/works/OL8463012W,,,2026-11-05T15:41:35.403Z
+MAN-014,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,MAXIMUM BERSERK 1,http://openlibrary.org/books/OL47102642M/MAXIMUM_BERSERK_1,,,2026-11-05T15:41:35.403Z
+MAN-015,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Reedición maximum berserk n.1,http://openlibrary.org/books/OL47102644M/Reedición_maximum_berserk_n.1,,,2026-11-05T15:41:35.404Z
+MAN-016,manga,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Chainsaw Man 1,http://openlibrary.org/books/OL62666160M/Chainsaw_Man_1,,,2026-11-05T15:41:35.404Z
+MAN-017,manga,openlibrary,evaluated,true,false,title,true,,,0,0,5,"Chainsaw Man, Vol. 1",https://openlibrary.org/works/OL22142129W,,,2026-11-05T15:41:36.558Z
+MAN-018,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Guardianes de la noche 01,http://openlibrary.org/books/OL62666085M/Guardianes_de_la_noche_01,,,2026-11-05T15:41:36.558Z
+MAN-020,manga,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Dorohedoro núm. 23,http://openlibrary.org/books/OL47103699M/Dorohedoro_núm._23,,,2026-11-05T15:41:36.558Z
+MAN-021,manga,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Slam Dunk Integral 1,http://openlibrary.org/books/OL40428984M/Slam_Dunk_Integral_1,,,2026-11-05T15:41:36.558Z
+MAN-022,manga,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Fruits Basket Edición coleccionista 1,http://openlibrary.org/books/OL47293429M/Fruits_Basket_Edición_coleccionista_1,,,2026-11-05T15:41:36.558Z
+MAN-023,manga,openlibrary,evaluated,true,true,isbn,true,false,true,0,0,1,Ayashi No Ceres 01,http://openlibrary.org/books/OL13325007M/Ayashi_No_Ceres_01,Editorial distinta: Pujol & Amado S.L.L.,,2026-11-05T15:41:36.558Z
+MAN-024,manga,openlibrary,evaluated,true,true,isbn,true,false,true,0,0,1,"Given, 1",http://openlibrary.org/books/OL37851417M/Given_1,Editorial distinta: MiklyWay,,2026-11-05T15:41:36.558Z
+MAN-025,manga,openlibrary,evaluated,true,false,title,true,,,0,0,5,Wind Breaker 1,https://openlibrary.org/works/OL34358883W,,,2026-11-05T15:41:37.606Z
+USA-001,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Saga nº 09,http://openlibrary.org/books/OL47353351M/Saga_nº_09,,,2026-11-05T15:41:37.606Z
+USA-002,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Saga Integral nº 01,http://openlibrary.org/books/OL47353512M/Saga_Integral_nº_01,,,2026-11-05T15:41:37.607Z
+USA-007,us,openlibrary,evaluated,true,true,isbn,,true,true,0,0,1,Batman año uno,http://openlibrary.org/books/OL31768965M/Batman_año_uno,,,2026-11-05T15:41:37.607Z
+USA-008,us,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:38.746Z
+USA-009,us,openlibrary,evaluated,true,true,isbn,true,,,0,0,1,Watchmen,http://openlibrary.org/books/OL47302200M/Watchmen,,,2026-11-05T15:41:38.747Z
+USA-011,us,openlibrary,evaluated,true,false,title,true,,,0,0,2,HELLBOY. EDICIÓN INTEGRAL VOL. 3,https://openlibrary.org/works/OL34930158W,,,2026-11-05T15:41:39.811Z
+USA-012,us,openlibrary,evaluated,true,true,isbn,true,,,0,0,1,Blankets,http://openlibrary.org/books/OL9313809M/Blankets,,,2026-11-05T15:41:39.811Z
+USA-013,us,openlibrary,evaluated,false,false,,,,,0,0,4,,,,,2026-11-05T15:41:40.925Z
+USA-014,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Sin City,http://openlibrary.org/books/OL9682972M/Sin_City,,,2026-11-05T15:41:40.925Z
+USA-016,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Predicador,http://openlibrary.org/books/OL47328833M/Predicador,,,2026-11-05T15:41:40.925Z
+USA-017,us,openlibrary,evaluated,true,true,isbn,,,,0,0,1,"Jimmy Corrigan, el chico más listo del mundo",http://openlibrary.org/books/OL40264643M/Jimmy_Corrigan_el_chico_más_listo_del_mundo,,,2026-11-05T15:41:40.925Z
+USA-018,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Sabrina,http://openlibrary.org/books/OL26829288M/Sabrina,,,2026-11-05T15:41:40.926Z
+USA-019,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,MONSTRESS EDICION DE LUJO 1,http://openlibrary.org/books/OL47452023M/MONSTRESS_EDICION_DE_LUJO_1,,,2026-11-05T15:41:40.926Z
+USA-020,us,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,"Invencible 6, El primero de la clase",http://openlibrary.org/books/OL47380800M/Invencible_6_El_primero_de_la_clase,,,2026-11-05T15:41:40.926Z
+USA-021,us,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:42.017Z
+USA-022,us,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:43.130Z
+USA-023,us,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:44.424Z
+EUR-003,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:45.339Z
+EUR-004,eu,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Blacksad: Un lugar entre las sombras,http://openlibrary.org/books/OL25851882M/Blacksad_Un_lugar_entre_las_sombras,Año distinto: 2015,,2026-11-05T15:41:45.340Z
+EUR-005,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:46.491Z
+EUR-006,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Thorgal. Integral 1,http://openlibrary.org/books/OL28703410M/Thorgal._Integral_1,,,2026-11-05T15:41:46.491Z
+EUR-007,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Corto Maltés,http://openlibrary.org/books/OL47289567M/Corto_Maltés,,,2026-11-05T15:41:46.491Z
+EUR-008,eu,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,La isla negra,http://openlibrary.org/books/OL26481523M/La_isla_negra,Año distinto: 2005,,2026-11-05T15:41:46.492Z
+EUR-009,eu,openlibrary,evaluated,true,true,isbn,true,true,,0,0,1,COLECCIÓN MANARA 1. EL CLIC. EDICIÓN INTEGRAL,http://openlibrary.org/books/OL47289703M/COLECCIÓN_MANARA_1._EL_CLIC._EDICIÓN_INTEGRAL,,,2026-11-05T15:41:46.492Z
+EUR-010,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,El Incal,http://openlibrary.org/books/OL26390599M/El_Incal,,,2026-11-05T15:41:46.492Z
+EUR-011,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:47.550Z
+EUR-012,eu,openlibrary,evaluated,true,false,title,true,,,3,0,5,Todo Paracuellos,https://openlibrary.org/works/OL17368458W,,,2026-11-05T15:41:48.642Z
+EUR-013,eu,openlibrary,evaluated,true,false,title,true,,,0,0,2,TRAZO DE TIZA. EDICIÓN 30 ANIVERSARIO,https://openlibrary.org/works/OL34772802W,,,2026-11-05T15:41:49.766Z
+EUR-014,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Trazo de Tiza,http://openlibrary.org/books/OL25380027M/Trazo_de_Tiza,,,2026-11-05T15:41:49.766Z
+EUR-015,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,TRAZO DE TIZA. EDICIÓN 30 ANIVERSARIO,http://openlibrary.org/books/OL47123275M/TRAZO_DE_TIZA._EDICIÓN_30_ANIVERSARIO,,,2026-11-05T15:41:49.766Z
+EUR-016,eu,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Las aventuras de Super López,http://openlibrary.org/books/OL26483399M/Las_aventuras_de_Super_López,Año distinto: 2018,,2026-11-05T15:41:49.766Z
+EUR-019,eu,openlibrary,evaluated,true,false,title,true,,,0,0,3,Mortadelo y Filemón. El sulfato atómico,https://openlibrary.org/works/OL34824351W,,,2026-11-05T15:41:51.048Z
+EUR-020,eu,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Zipi y Zape. El tonel del tiempo,http://openlibrary.org/books/OL47177850M/Zipi_y_Zape._El_tonel_del_tiempo,,,2026-11-05T15:41:51.048Z
+EUR-021,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:51.982Z
+EUR-022,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:53.232Z
+EUR-023,eu,openlibrary,evaluated,true,true,isbn,true,false,false,0,0,1,1.BERNARD PRINCE INTEGRAL,http://openlibrary.org/books/OL47489210M/1.BERNARD_PRINCE_INTEGRAL,Editorial distinta: CICERON EDITORES SAS | Año distinto: 2013,,2026-11-05T15:41:53.232Z
+EUR-024,eu,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:54.259Z
+EUR-025,eu,openlibrary,evaluated,true,false,title,true,,,0,0,3,Astérix el galo,https://openlibrary.org/works/OL46004495W,,,2026-11-05T15:41:55.289Z
+NGR-001,gn,openlibrary,evaluated,true,true,title,true,,,3,0,6,Arrugas (Spanish Edition),https://openlibrary.org/works/OL20097742W,Registro del ISBN sin título,,2026-11-05T15:41:56.460Z
+NGR-002,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Arrugas,http://openlibrary.org/books/OL44618079M/Arrugas,,,2026-11-05T15:41:56.460Z
+NGR-003,gn,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Maus : relato de un superviviente,http://openlibrary.org/books/OL26246455M/Maus_relato_de_un_superviviente,Año distinto: 2002,,2026-11-05T15:41:56.460Z
+NGR-004,gn,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Maus,http://openlibrary.org/books/OL23978516M/Maus,Año distinto: 2008,,2026-11-05T15:41:56.460Z
+NGR-005,gn,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Persépolis.,http://openlibrary.org/books/OL22999046M/Persépolis.,Año distinto: 2004,,2026-11-05T15:41:56.460Z
+NGR-006,gn,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,Persépolis,http://openlibrary.org/books/OL33207574M/Persépolis,Año distinto: 2021,,2026-11-05T15:41:56.460Z
+NGR-007,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Palestina,http://openlibrary.org/books/OL35356202M/Palestina,,,2026-11-05T15:41:56.460Z
+NGR-008,gn,openlibrary,evaluated,true,true,isbn,true,true,false,0,0,1,El Cuerpo de Cristo,http://openlibrary.org/books/OL51268102M/El_Cuerpo_de_Cristo,Año distinto: 2024,,2026-11-05T15:41:56.460Z
+NGR-009,gn,openlibrary,evaluated,true,false,title,true,,,0,0,5,SOLO LEVELING 02,https://openlibrary.org/works/OL24797730W,,,2026-11-05T15:41:57.523Z
+NGR-010,gn,openlibrary,evaluated,false,false,,,,,3,0,5,,,,,2026-11-05T15:41:58.634Z
+NGR-011,gn,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:41:59.746Z
+NGR-012,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Hierba / Grass,http://openlibrary.org/books/OL37765764M/Hierba_Grass,,,2026-11-05T15:41:59.746Z
+NGR-013,gn,openlibrary,evaluated,true,true,isbn,,true,false,0,0,1,Blankets : una novela gráfica de Craig Thompson - 6. edición.,http://openlibrary.org/books/OL26381234M/Blankets_una_novela_gráfica_de_Craig_Thompson_-_6._edición.,Año distinto: 2015,,2026-11-05T15:41:59.746Z
+NGR-014,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Pyongyang,http://openlibrary.org/books/OL25380026M/Pyongyang,,,2026-11-05T15:41:59.746Z
+NGR-015,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,María y yo,http://openlibrary.org/books/OL25421820M/María_y_yo,,,2026-11-05T15:41:59.746Z
+NGR-016,gn,openlibrary,evaluated,true,true,isbn,,false,true,0,0,1,Panorama,http://openlibrary.org/books/OL25431973M/Panorama,Editorial distinta: Asteberri,,2026-11-05T15:41:59.746Z
+NGR-017,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,666,http://openlibrary.org/books/OL36634704M/666,,,2026-11-05T15:41:59.746Z
+NGR-018,gn,openlibrary,evaluated,true,true,isbn,,false,true,0,0,1,Lo que más me gusta son los monstruos,http://openlibrary.org/books/OL26464355M/Lo_que_más_me_gusta_son_los_monstruos,Editorial distinta: Reservois Books,,2026-11-05T15:41:59.746Z
+NGR-019,gn,openlibrary,evaluated,true,true,isbn,true,false,true,0,0,1,Paracuellos 1,http://openlibrary.org/books/OL32256912M/Paracuellos_1,Editorial distinta: Editores de Tebeos,,2026-11-05T15:41:59.746Z
+NGR-020,gn,openlibrary,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:42:00.833Z
+NGR-022,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Las serpientes ciegas,http://openlibrary.org/books/OL47123570M/Las_serpientes_ciegas,,,2026-11-05T15:42:00.833Z
+NGR-023,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,Mamotreto,http://openlibrary.org/books/OL32210801M/Mamotreto,,,2026-11-05T15:42:00.833Z
+NGR-024,gn,openlibrary,evaluated,true,false,title,true,,,0,0,5,Agujero negro,https://openlibrary.org/works/OL21985508W,,,2026-11-05T15:42:02.039Z
+NGR-025,gn,openlibrary,evaluated,true,true,isbn,true,true,true,0,0,1,El árabe del futuro 6,http://openlibrary.org/books/OL47552794M/El_árabe_del_futuro_6,,,2026-11-05T15:42:02.039Z
+MAN-001,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,One Piece,https://www.wikidata.org/wiki/Q28667972,,,2026-11-05T15:42:23.017Z
+MAN-002,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Dragon Ball,https://www.wikidata.org/wiki/Q2020,,,2026-11-05T15:42:40.920Z
+MAN-004,manga,wikidata,evaluated,true,false,title,true,,,0,0,2,Monster,https://www.wikidata.org/wiki/Q858384,,,2026-11-05T15:42:58.964Z
+MAN-005,manga,wikidata,evaluated,true,false,title,true,,,0,0,1,Adolf ni Tsugu,https://www.wikidata.org/wiki/Q360684,,,2026-11-05T15:43:16.983Z
+MAN-006,manga,wikidata,evaluated,true,false,title,true,,,0,0,4,Nana,https://www.wikidata.org/wiki/Q423658,,,2026-11-05T15:43:34.990Z
+MAN-007,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,X,https://www.wikidata.org/wiki/Q730229,,,2026-11-05T15:43:53.001Z
+MAN-009,manga,wikidata,evaluated,true,false,title,true,,,0,0,3,Sailor Moon,https://www.wikidata.org/wiki/Q1643098,,,2026-11-05T15:44:11.074Z
+MAN-010,manga,wikidata,evaluated,true,false,title,true,,,0,0,3,Sailor Moon,https://www.wikidata.org/wiki/Q1643098,,,2026-11-05T15:44:23.250Z
+MAN-012,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Akira,https://www.wikidata.org/wiki/Q91486,,,2026-11-05T15:44:41.105Z
+MAN-013,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Akira,https://www.wikidata.org/wiki/Q91486,,,2026-11-05T15:44:53.553Z
+MAN-014,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Berserk,https://www.wikidata.org/wiki/Q18558978,,,2026-11-05T15:45:11.118Z
+MAN-015,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Berserk,https://www.wikidata.org/wiki/Q18558978,,,2026-11-05T15:45:29.339Z
+MAN-016,manga,wikidata,evaluated,true,false,title,true,,,0,0,4,Chainsaw Man,https://www.wikidata.org/wiki/Q65240543,,,2026-11-05T15:45:47.116Z
+MAN-017,manga,wikidata,evaluated,true,false,title,true,,,0,0,4,Chainsaw Man,https://www.wikidata.org/wiki/Q65240543,,,2026-11-05T15:45:59.475Z
+MAN-018,manga,wikidata,evaluated,false,false,,,,,0,0,1,,,,,2026-11-05T15:46:17.216Z
+MAN-020,manga,wikidata,evaluated,true,false,title,true,,,0,0,1,Dorohedoro,https://www.wikidata.org/wiki/Q92554,,,2026-11-05T15:46:35.204Z
+MAN-021,manga,wikidata,evaluated,true,false,title,true,,,0,0,2,Slam Dunk,https://www.wikidata.org/wiki/Q714760,,,2026-11-05T15:46:53.228Z
+MAN-022,manga,wikidata,evaluated,true,false,title,true,,,0,0,5,Fruits Basket,https://www.wikidata.org/wiki/Q216204,,,2026-11-05T15:47:11.254Z
+MAN-023,manga,wikidata,evaluated,false,false,,,,,0,0,1,,,,,2026-11-05T15:47:29.278Z
+MAN-024,manga,wikidata,evaluated,true,false,title,true,,,0,0,1,Given,https://www.wikidata.org/wiki/Q62065509,,,2026-11-05T15:47:47.307Z
+MAN-025,manga,wikidata,evaluated,true,false,title,true,,,0,0,1,Wind Breaker,https://www.wikidata.org/wiki/Q107040899,,,2026-11-05T15:48:05.335Z
+USA-001,us,wikidata,evaluated,true,false,title,true,,,0,0,1,Saga,https://www.wikidata.org/wiki/Q3790673,,,2026-11-05T15:48:29.386Z
+USA-002,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:48:41.471Z
+USA-007,us,wikidata,evaluated,true,false,title,true,,,0,0,1,Batman: año uno,https://www.wikidata.org/wiki/Q383811,,,2026-11-05T15:48:59.424Z
+USA-008,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:49:11.477Z
+USA-009,us,wikidata,evaluated,true,false,title,true,,,0,0,5,Watchmen,https://www.wikidata.org/wiki/Q128444,,,2026-11-05T15:49:29.485Z
+USA-011,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:49:35.491Z
+USA-012,us,wikidata,evaluated,true,false,title,true,,,0,0,5,Blankets,https://www.wikidata.org/wiki/Q881642,,,2026-11-05T15:49:53.461Z
+USA-013,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:50:05.511Z
+USA-014,us,wikidata,evaluated,true,false,title,true,,,0,0,1,Hell and Back,https://www.wikidata.org/wiki/Q1281012,,,2026-11-05T15:50:17.491Z
+USA-016,us,wikidata,evaluated,true,false,title,true,,,0,0,2,Predicador,https://www.wikidata.org/wiki/Q653255,,,2026-11-05T15:50:35.517Z
+USA-017,us,wikidata,evaluated,true,false,title,true,,,0,0,1,"Jimmy Corrigan, el chico más listo del mundo",https://www.wikidata.org/wiki/Q3179029,,,2026-11-05T15:50:53.527Z
+USA-018,us,wikidata,evaluated,true,true,isbn,,true,,0,0,1,Sabrina,http://www.wikidata.org/entity/Q136436154,,,2026-11-05T15:50:53.527Z
+USA-019,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:50:59.611Z
+USA-020,us,wikidata,evaluated,false,false,,,,,0,0,2,,,,,2026-11-05T15:51:17.560Z
+USA-021,us,wikidata,evaluated,false,false,,,,,0,0,5,,,,,2026-11-05T15:51:35.601Z
+USA-022,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:51:47.605Z
+USA-023,us,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:51:59.677Z
+EUR-003,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:52:05.681Z
+EUR-004,eu,wikidata,evaluated,true,false,title,true,,,0,0,1,Blacksad,https://www.wikidata.org/wiki/Q29626,,,2026-11-05T15:52:23.637Z
+EUR-005,eu,wikidata,evaluated,true,false,title,true,,,0,0,1,Blacksad,https://www.wikidata.org/wiki/Q29626,,,2026-11-05T15:52:35.734Z
+EUR-006,eu,wikidata,evaluated,false,false,,,,,0,0,5,,,,,2026-11-05T15:52:53.704Z
+EUR-007,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:53:05.785Z
+EUR-008,eu,wikidata,evaluated,true,false,title,true,,,0,0,1,La isla negra,https://www.wikidata.org/wiki/Q912873,,,2026-11-05T15:53:23.738Z
+EUR-009,eu,wikidata,evaluated,true,false,title,true,,,0,0,1,El Clic,https://www.wikidata.org/wiki/Q2915264,,,2026-11-05T15:53:41.750Z
+EUR-010,eu,wikidata,evaluated,false,false,,,,,0,0,2,,,,,2026-11-05T15:53:53.884Z
+EUR-011,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:54:05.831Z
+EUR-012,eu,wikidata,evaluated,true,false,title,true,,,0,0,1,Paracuellos,https://www.wikidata.org/wiki/Q3363218,,,2026-11-05T15:54:23.860Z
+EUR-013,eu,wikidata,evaluated,true,false,title,true,,,0,0,4,Trazo de tiza,https://www.wikidata.org/wiki/Q127431673,,,2026-11-05T15:54:41.846Z
+EUR-014,eu,wikidata,evaluated,true,false,title,true,,,0,0,4,Trazo de tiza,https://www.wikidata.org/wiki/Q127431673,,,2026-11-05T15:54:54.068Z
+EUR-015,eu,wikidata,evaluated,true,true,isbn,true,,true,0,0,1,Trazo de tiza,http://www.wikidata.org/entity/Q127431780,,,2026-11-05T15:54:54.068Z
+EUR-016,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:54:59.929Z
+EUR-019,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:55:05.960Z
+EUR-020,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:55:11.938Z
+EUR-021,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:55:17.964Z
+EUR-022,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:55:29.952Z
+EUR-023,eu,wikidata,evaluated,true,false,title,true,,,0,0,2,Bernard Prince,https://www.wikidata.org/wiki/Q526821,,,2026-11-05T15:55:53.974Z
+EUR-024,eu,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:56:06.050Z
+EUR-025,eu,wikidata,evaluated,true,false,title,true,,,0,0,5,Astérix el Galo,https://www.wikidata.org/wiki/Q42490,,,2026-11-05T15:56:24.028Z
+NGR-001,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Arrugas,https://www.wikidata.org/wiki/Q3431724,,,2026-11-05T15:56:42.007Z
+NGR-002,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Arrugas,https://www.wikidata.org/wiki/Q3431724,,,2026-11-05T15:56:54.000Z
+NGR-003,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,Maus,https://www.wikidata.org/wiki/Q59696,,,2026-11-05T15:57:12.022Z
+NGR-004,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,Maus,https://www.wikidata.org/wiki/Q59696,,,2026-11-05T15:57:24.252Z
+NGR-005,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,Persépolis,https://www.wikidata.org/wiki/Q756604,,,2026-11-05T15:57:42.118Z
+NGR-006,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,Persépolis,https://www.wikidata.org/wiki/Q756604,,,2026-11-05T15:57:54.431Z
+NGR-007,gn,wikidata,evaluated,true,false,title,true,,,0,0,2,Palestina,https://www.wikidata.org/wiki/Q389083,,,2026-11-05T15:58:18.088Z
+NGR-008,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,El Cuerpo de Cristo,https://www.wikidata.org/wiki/Q130314784,,,2026-11-05T15:58:36.132Z
+NGR-009,gn,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:58:42.177Z
+NGR-010,gn,wikidata,evaluated,false,false,,,,,0,0,1,,,,,2026-11-05T15:59:00.161Z
+NGR-011,gn,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T15:59:12.219Z
+NGR-012,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Hierba,https://www.wikidata.org/wiki/Q108875589,,,2026-11-05T15:59:36.219Z
+NGR-013,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,Blankets,https://www.wikidata.org/wiki/Q881642,,,2026-11-05T15:59:48.307Z
+NGR-014,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Pyongyang,https://www.wikidata.org/wiki/Q1537190,,,2026-11-05T16:00:06.329Z
+NGR-015,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,María y yo,https://www.wikidata.org/wiki/Q16601597,,,2026-11-05T16:00:24.290Z
+NGR-016,gn,wikidata,evaluated,true,true,isbn,true,true,,0,0,1,Panorama. La novela gráfica española hoy,http://www.wikidata.org/entity/Q16615615,,,2026-11-05T16:00:24.291Z
+NGR-017,gn,wikidata,evaluated,false,false,,,,,0,0,5,,,,,2026-11-05T16:00:42.916Z
+NGR-018,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Lo que más me gusta son los monstruos,https://www.wikidata.org/wiki/Q47514925,,,2026-11-05T16:01:00.792Z
+NGR-019,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Paracuellos,https://www.wikidata.org/wiki/Q3363218,,,2026-11-05T16:01:12.787Z
+NGR-020,gn,wikidata,evaluated,true,false,title,true,,,0,0,1,Paracuellos,https://www.wikidata.org/wiki/Q3363218,,,2026-11-05T16:01:24.806Z
+NGR-022,gn,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T16:01:30.871Z
+NGR-023,gn,wikidata,evaluated,false,false,,,,,0,0,0,,,,,2026-11-05T16:01:36.891Z
+NGR-024,gn,wikidata,evaluated,false,false,,,,,0,0,5,,,,,2026-11-05T16:01:54.959Z
+NGR-025,gn,wikidata,evaluated,true,false,title,true,,,0,0,5,El árabe del futuro,https://www.wikidata.org/wiki/Q17631675,,,2026-11-05T16:02:12.928Z

@@ -1,0 +1,4407 @@
+[
+  {
+    "id": "MAN-001",
+    "segment": "manga",
+    "workTitle": "One Piece 1",
+    "workTitleEs": "One Piece",
+    "creators": [
+      "Eiichiro Oda"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 001",
+    "edition": {
+      "title": "One Piece nº 001",
+      "publisher": "Planeta Cómic",
+      "year": 2004,
+      "isbn": "9788468471525",
+      "format": "Rústica sin solapas con sobrecubierta",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-one-piece-n-001/56029",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), primer tomo, anterior a 2005, Planeta. La web fija 12 noviembre 2004; puede no ser la fecha del ISBN impreso actual. isReissue=false solo porque no se observó indicación de reedición."
+  },
+  {
+    "id": "MAN-002",
+    "segment": "manga",
+    "workTitle": "Dragon Ball",
+    "workTitleEs": "Dragon Ball Serie Roja",
+    "creators": [
+      "Akira Toriyama"
+    ],
+    "publicationKind": "numero",
+    "volumeLabel": "Nº 212",
+    "edition": {
+      "title": "Dragon Ball Serie Roja nº 212",
+      "publisher": "Planeta Cómic",
+      "year": 2019,
+      "isbn": "9788416889631",
+      "format": "Rústica sin solapas",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-dragon-ball-serie-roja-n-212/222158",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), número intermedio en formato de 32 páginas, autor clásico, Planeta. Fecha en web: 9 julio 2019. La ficha no aclara si es reedición."
+  },
+  {
+    "id": "MAN-003",
+    "segment": "manga",
+    "workTitle": "Dragon Ball",
+    "workTitleEs": "Dragon Ball",
+    "creators": [
+      "Akira Toriyama"
+    ],
+    "publicationKind": "numero",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "DRAGON BALL (1992, PLANETA-DEAGOSTINI) 1",
+      "publisher": "Planeta DeAgostini",
+      "year": 1992,
+      "isbn": null,
+      "format": "Cuaderno, grapa, 25 x 16 cm, 36 págs.",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/dragon_ball_1992_planeta-deagostini_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/colecciones/dragon_ball_1992_planeta-deagostini.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Cobertura: shōnen (orientativo), primer número, anterior a 2005, grapa sin ISBN. Sin ISBN en la ficha del número; figura Dep. Legal B-15568-92. La ficha de colección etiqueta como ISBN el valor 1132-161X, que tiene forma de ISSN y no se usa. Una sola fuente. Útil para medir publicaciones sin ISBN."
+  },
+  {
+    "id": "MAN-004",
+    "segment": "manga",
+    "workTitle": "Monster 1",
+    "workTitleEs": "Monster",
+    "creators": [
+      "Naoki Urasawa"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Nº 01/09",
+    "edition": {
+      "title": "Monster Kanzenban nº 01/09",
+      "publisher": "Planeta Cómic",
+      "year": 2009,
+      "isbn": "9788467476613",
+      "format": "Rústica sin solapas con sobrecubierta",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-monster-kanzenban-n-0109/57393",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), kanzenban, primer tomo, autor actual, Planeta. Fecha en web: 16 junio 2009; 424 páginas."
+  },
+  {
+    "id": "MAN-005",
+    "segment": "manga",
+    "workTitle": "Adolf ni Tsugu",
+    "workTitleEs": "Adolf",
+    "creators": [
+      "Osamu Tezuka"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Adolf (Tezuka)",
+      "publisher": "Planeta Cómic",
+      "year": 2023,
+      "isbn": "9788411403627",
+      "format": "Tapa dura sin sobrecubierta (cartoné)",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-adolf-tezuka/361332",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), integral de 1264 páginas, autor clásico, reciente, Planeta. Fecha: 22 febrero 2023. isReissue inferido: la misma web muestra Adolf Tankobon nº 01/05 (ISBN 9788413414058, 20 octubre 2020, https://www.planetadelibros.com/libro-adolf-tankobon-n-0105/321063). La ficha no usa la palabra reedición."
+  },
+  {
+    "id": "MAN-006",
+    "segment": "manga",
+    "workTitle": "Nana",
+    "workTitleEs": "Nana",
+    "creators": [
+      "Ai Yazawa"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 01/07",
+    "edition": {
+      "title": "Nana nº 01/07",
+      "publisher": "Planeta Cómic",
+      "year": 2025,
+      "isbn": "9788411618250",
+      "format": "Rústica sin solapas con sobrecubierta",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-nana-n-0107/409176",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), primer tomo, reciente, reedición en menos tomos (552 páginas), Planeta. Fecha: 2 abril 2025. isReissue inferido de la edición previa abierta: Nana nº 01/21, ISBN 9788491460084, 21 febrero 2017 (https://www.planetadelibros.com/libro-nana-n-0121/239086)."
+  },
+  {
+    "id": "MAN-007",
+    "segment": "manga",
+    "workTitle": "X",
+    "workTitleEs": "X",
+    "creators": [
+      "Clamp"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 01",
+    "edition": {
+      "title": "X nº 01",
+      "publisher": "Planeta Cómic",
+      "year": 2025,
+      "isbn": "9791387780739",
+      "format": "Rústica sin solapas con sobrecubierta",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-x-n-01/423773",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), primer tomo, reciente, Planeta. Fecha: 3 diciembre 2025. ISBN con prefijo 979, útil para probar normalización. La ficha no muestra título original."
+  },
+  {
+    "id": "MAN-008",
+    "segment": "manga",
+    "workTitle": "Sailor Moon",
+    "workTitleEs": "Sailor Moon",
+    "creators": [
+      "Naoko Takeuchi"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "SAILOR MOON (1996, GLENAT) 1",
+      "publisher": "Ediciones Glénat",
+      "year": 1996,
+      "isbn": "9788488574633",
+      "format": "Libro, rústica, 192 págs.",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/sailor_moon_1996_glenat_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/colecciones/sailor_moon_1996_glenat.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Cobertura: shōjo (orientativo), primer tomo, anterior a 2005, Glénat, caso de reedición con MAN-009 y MAN-010. Solo Tebeosfera; no se abrió segunda fuente válida. Número: 978-84-88574-63-3; colección: 84-88574-63-0. Fecha VIII-1996."
+  },
+  {
+    "id": "MAN-009",
+    "segment": "manga",
+    "workTitle": "Bishōjo Senshi Sailor Moon",
+    "workTitleEs": "Sailor Moon",
+    "creators": [
+      "Naoko Takeuchi"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 01",
+    "edition": {
+      "title": "SAILOR MOON 01",
+      "publisher": "Norma Editorial",
+      "year": 2012,
+      "isbn": "9788467908688",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/sailor-moon/sailor-moon/sailor-moon-01",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/sailor_moon_2012_norma_-pretty_guardian-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), reedición de la obra de MAN-008 en otra editorial, Norma. Año solo en Tebeosfera (VI-2012). isReissue inferido por existir MAN-008."
+  },
+  {
+    "id": "MAN-010",
+    "segment": "manga",
+    "workTitle": "Bishōjo Senshi Sailor Moon",
+    "workTitleEs": "Sailor Moon",
+    "creators": [
+      "Naoko Takeuchi"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "SAILOR MOON ETERNAL EDITION 1",
+      "publisher": "Norma Editorial",
+      "year": 2024,
+      "isbn": "9788467941074",
+      "format": "Cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/sailor-moon/sailor-moon-eternal-edition/sailor-moon-eternal-edition-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/sailor_moon_2024_norma_-eternal_edition-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), kanzenban en cartoné, reciente, reedición marcada como REEDICIÓN en Tebeosfera y enlazada a MAN-009. Fecha 5-XII-2024 solo en Tebeosfera."
+  },
+  {
+    "id": "MAN-011",
+    "segment": "manga",
+    "workTitle": "Akira",
+    "workTitleEs": "Akira",
+    "creators": [
+      "Katsuhiro Otomo"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "AKIRA (1992, B) 1",
+      "publisher": "Ediciones B",
+      "year": 1992,
+      "isbn": "8440625332",
+      "format": "Libro, cartoné, álbum, 182 págs.",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/akira_1992_b_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/colecciones/akira_1992_b.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Cobertura: seinen (orientativo), primer tomo, anterior a 2005, autor clásico, ISBN-10, caso de reedición con MAN-012 y MAN-013. Solo Tebeosfera. Un extracto de búsqueda de esa ficha indica que el ejemplar descrito es una segunda impresión de julio de 1996, no comprobado al abrir la página. Tebeosfera también registra AKIRA (1990, B) en 38 números, por eso isReissue=null."
+  },
+  {
+    "id": "MAN-012",
+    "segment": "manga",
+    "workTitle": "Akira",
+    "workTitleEs": "Akira",
+    "creators": [
+      "Katsuhiro Otomo"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "AKIRA 1. EDICIÓN ORIGINAL",
+      "publisher": "Norma Editorial",
+      "year": 2019,
+      "isbn": "9788467932560",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/katsuhiro-otomo/akira-edicion-original/akira-1-edicion-original",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/akira_2019_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), reedición de la obra de MAN-011 en otra editorial, Norma. Año solo en Tebeosfera (31-X-2019). Tebeosfera da 360 págs.; Norma, 350 BN + 10 color. isReissue inferido."
+  },
+  {
+    "id": "MAN-013",
+    "segment": "manga",
+    "workTitle": "Akira",
+    "workTitleEs": "Akira",
+    "creators": [
+      "Katsuhiro Otomo"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 01",
+    "edition": {
+      "title": "AKIRA 01",
+      "publisher": "Norma Editorial",
+      "year": null,
+      "isbn": "9788467968248",
+      "format": "Rústica con solapas",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/katsuhiro-otomo/akira/akira-01",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), edición en color de 360 páginas, tercera edición de la muestra para Akira, Norma. Año no visto en página abierta, por eso null. Casa del Libro muestra además AKIRA Nº 1 (4ª ED.), ISBN 9788498143591, lanzamiento 26/10/2005 (https://www.casadellibro.com/libro-akira-n-1-4-ed/9788498143591/1052927): edición distinta. isReissue inferido."
+  },
+  {
+    "id": "MAN-014",
+    "segment": "manga",
+    "workTitle": "Berserk",
+    "workTitleEs": "Berserk",
+    "creators": [
+      "Kentaro Miura"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "BERSERK (2017, PANINI MANGA) -MAXIMUM- 1",
+      "publisher": "Panini Manga",
+      "year": 2017,
+      "isbn": "9788491670155",
+      "format": "Rústica, 21 x 15 cm",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/berserk_2017_panini_manga_-maximum-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Kentarou-Miura/Berserk-Maximum-9788491670155-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), formato maximum, primer tomo, Panini, caso de reedición con MAN-015. panini.es no se pudo abrir (error de cabeceras). Agapea escribe Kentarou Miura y Panini Comics; 1ª ed. 06/2017. Tebeosfera: 28-VI-2017."
+  },
+  {
+    "id": "MAN-015",
+    "segment": "manga",
+    "workTitle": "Berserk",
+    "workTitleEs": "Berserk",
+    "creators": [
+      "Kentaro Miura"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "BERSERK (2022, PANINI MANGA) -MAXIMUM- 1",
+      "publisher": "Panini Manga",
+      "year": 2022,
+      "isbn": "9788411015035",
+      "format": "Rústica, kanzenban",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/berserk_2022_panini_manga_-maximum-_1.html/",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://agapea.com/Kentarou-Miura/Reedicion-maximum-berserk-n-1-9788411015035-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), reedición marcada en Tebeosfera, misma editorial que MAN-014 con ISBN distinto. Páginas: Tebeosfera 448, Agapea 456. Agapea: 2ª ed. 10/03/2022."
+  },
+  {
+    "id": "MAN-016",
+    "segment": "manga",
+    "workTitle": "Chainsaw Man",
+    "workTitleEs": "Chainsaw Man",
+    "creators": [
+      "Tatsuki Fujimoto"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "CHAINSAW MAN 1",
+      "publisher": "Norma Editorial",
+      "year": 2020,
+      "isbn": "9788467941159",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/chainsaw-man-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/chainsaw_man_2020_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), primer tomo, autor actual, Norma. Año solo en Tebeosfera (4-IX-2020)."
+  },
+  {
+    "id": "MAN-017",
+    "segment": "manga",
+    "workTitle": "Chainsaw Man",
+    "workTitleEs": "Chainsaw Man",
+    "creators": [
+      "Tatsuki Fujimoto"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 22",
+    "edition": {
+      "title": "CHAINSAW MAN 22",
+      "publisher": "Norma Editorial",
+      "year": 2026,
+      "isbn": "9788467982138",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/chainsaw-man-22",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/chainsaw_man_2020_norma_22.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), tomo intermedio o avanzado, reciente, Norma. Año solo en Tebeosfera (5-VI-2026, fecha de distribución)."
+  },
+  {
+    "id": "MAN-018",
+    "segment": "manga",
+    "workTitle": "Kimetsu no Yaiba",
+    "workTitleEs": "Guardianes de la noche",
+    "creators": [
+      "Koyoharu Gotouge"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "GUARDIANES DE LA NOCHE 1",
+      "publisher": "Norma Editorial",
+      "year": 2023,
+      "isbn": "9788467960969",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/guardianes-de-la-noche/guardianes-de-la-noche-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Koyoharu-Gotouge/GUARDIANES-DE-LA-NOCHE-01-CAMBIO-PVP--9788467960969-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/guardianes_de_la_noche_2019_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), primer tomo, reciente, Norma. Caso de dos ISBN: Norma y Agapea dan 978-84-679-6096-9 (Agapea: CAMBIO PVP, 18/02/2023); Tebeosfera da 978-84-679-3511-0 para 8-III-2019. El año 2023 corresponde al ISBN registrado y solo consta en Agapea. Un extracto de búsqueda atribuía 2019 a los metadatos de Norma, no confirmado al abrirla. Conviene aceptar ambos ISBN al medir."
+  },
+  {
+    "id": "MAN-019",
+    "segment": "manga",
+    "workTitle": "Kingdom",
+    "workTitleEs": "Kingdom",
+    "creators": [
+      "Yasuhisa Hara"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "Kingdom 01",
+      "publisher": "Editorial Ivrea",
+      "year": 2021,
+      "isbn": "9788419096098",
+      "format": "Tapa blanda",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.agapea.com/YASUHISA-HARA/KINGDOM-01-9788419096098-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.todostuslibros.com/libros/kingdom-01_978-84-19096-09-8",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-kingdom-1/9788419096098/12647190",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/kingdom_2021_ivrea_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.editorialivrea.com/ESP/titulo/kingdom/",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Cobertura: seinen según la ficha de Ivrea, primer tomo, Ivrea. Parcial por conflicto: tres librerías dan 978-84-19096-09-8 y Tebeosfera da 978-84-18776-04-5; la web de Ivrea no publica ISBN. Páginas: Agapea 192, Tebeosfera 200, Casa del Libro y Todostuslibros 360. Fechas de 01/11/2021 a 25-XI-2021."
+  },
+  {
+    "id": "MAN-020",
+    "segment": "manga",
+    "workTitle": "Dorohedoro",
+    "workTitleEs": "Dorohedoro",
+    "creators": [
+      "Q Hayashida"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Núm. 23",
+    "edition": {
+      "title": "Dorohedoro núm. 23",
+      "publisher": "ECC Ediciones",
+      "year": 2021,
+      "isbn": "9788418862243",
+      "format": "Tapa blanda",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.todostuslibros.com/libros/dorohedoro-num-23_978-84-18862-24-3",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Q-Hayashida-Q-Hayashida/Dorohedoro-num-23-9788418862243-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: seinen (orientativo), tomo avanzado, ECC. Dos librerías, posiblemente alimentadas por los mismos metadatos comerciales. Las fuentes repiten el nombre como Q Hayashida Q Hayashida. No se localizó ficha en eccediciones.com."
+  },
+  {
+    "id": "MAN-021",
+    "segment": "manga",
+    "workTitle": "Slam Dunk",
+    "workTitleEs": "Slam Dunk",
+    "creators": [
+      "Takehiko Inoue"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "SLAM DUNK (2010, IVREA) -KANZENBAN- 1",
+      "publisher": "Editorial Ivrea",
+      "year": 2010,
+      "isbn": "9788492905102",
+      "format": "Rústica, 21 x 15 cm",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/slam_dunk_2010_ivrea_-kanzenban-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/Slam-Dunk-Kanzenban-01-9788492905102-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen (orientativo), kanzenban, primer tomo, reedición marcada en Tebeosfera, Ivrea. Discrepancias: Tebeosfera I-2010 y 240 págs.; Agapea 10/06/2011 y 276 págs. Existe otro kanzenban: SLAM DUNK (2022, IVREA) 1, ISBN 978-84-19531-56-8."
+  },
+  {
+    "id": "MAN-022",
+    "segment": "manga",
+    "workTitle": "Fruits Basket",
+    "workTitleEs": "Fruits Basket",
+    "creators": [
+      "Natsuki Takaya"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "FRUITS BASKET ED. COLECCIONISTA 1",
+      "publisher": "Norma Editorial",
+      "year": 2017,
+      "isbn": "9788467928150",
+      "format": "Rústica con sobrecubierta",
+      "isReissue": null
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/fruits-basket/fruits-basket/fruits-basket-ed-coleccionista-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-fruits-basket-ed-coleccionista-1/9788467928150/5803431",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), edición coleccionista, primer tomo, Norma. Año solo en Casa del Libro (01/09/2017). Páginas: Norma 392 B/N + 8 color; Casa del Libro 202."
+  },
+  {
+    "id": "MAN-023",
+    "segment": "manga",
+    "workTitle": "Ayashi no Ceres",
+    "workTitleEs": "Ayashi no Ceres: La leyenda celestial",
+    "creators": [
+      "Yuu Watase"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "AYASHI NO CERES 1",
+      "publisher": "Ediciones Glénat",
+      "year": 2003,
+      "isbn": "9788484494416",
+      "format": "Rústica, 17 x 12 cm",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/ayashi_no_ceres_2003_glenat_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.puntoycomalibros.com/libro/ayashi-no-ceres-1_301956",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōjo (orientativo), primer tomo, anterior a 2005, Glénat. Tebeosfera escribe 84-8449-441-6, que no valida como ISBN-10; la librería da 978-84-8449-441-6, que sí valida como ISBN-13. Se usa este último. La librería escribe el autor como WATASE, YI."
+  },
+  {
+    "id": "MAN-024",
+    "segment": "manga",
+    "workTitle": "Given",
+    "workTitleEs": "Given",
+    "creators": [
+      "Natsuki Kizu"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 01",
+    "edition": {
+      "title": "GIVEN 01",
+      "publisher": "Milky Way Ediciones",
+      "year": 2019,
+      "isbn": "9788417820268",
+      "format": "Tapa blanda o Bolsillo",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.todostuslibros.com/libros/given-01_978-84-17820-26-8",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://agapea.com/NATSUKI-KIZU/GIVEN-01-9788417820268-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: boys love (orientativo, contado en shōjo), primer tomo, autor actual, Milky Way. La web de Milky Way devolvió HTTP 429 de forma repetida y no se forzó. Dos librerías, posiblemente con metadatos comerciales comunes."
+  },
+  {
+    "id": "MAN-025",
+    "segment": "manga",
+    "workTitle": "Wind Breaker",
+    "workTitleEs": "Wind Breaker",
+    "creators": [
+      "Satoru Nii"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Nº 1",
+    "edition": {
+      "title": "Wind Breaker 1 (Shônen)",
+      "publisher": "Distrito Manga",
+      "year": 2025,
+      "isbn": "9788410305731",
+      "format": "Tapa blanda con sobrecubierta o tapa blanda",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://penguinlibros.com/es/comic-juvenil/409858-libro-wind-breaker-1-universo-manga-9788410305731",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Satoru-Nii/Wind-Breaker-1-Universo-Manga--9788410305731-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/wind_breaker_2023_distrito_manga_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cobertura: shōnen según la ficha de Penguin, primer tomo, reciente, Distrito Manga. Fecha: noviembre 2025 (Agapea 13/11/2025, como Universo Manga). Tebeosfera registra una edición anterior, 16-III-2023, ISBN 9788419290878. isReissue inferido; las fuentes no lo dicen para 2025."
+  },
+  {
+    "id": "USA-001",
+    "segment": "us",
+    "workTitle": "Saga Vol. 9",
+    "workTitleEs": "Saga nº 09",
+    "creators": [
+      "Brian K. Vaughan",
+      "Fiona Staples"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "nº 09",
+    "edition": {
+      "title": "Saga nº 09",
+      "publisher": "Planeta Cómic",
+      "year": 2019,
+      "isbn": "9788491735724",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-saga-n-09/280049",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, Image, tomo."
+  },
+  {
+    "id": "USA-002",
+    "segment": "us",
+    "workTitle": "Saga # 1-18",
+    "workTitleEs": "Saga Integral nº 01",
+    "creators": [
+      "Brian K. Vaughan",
+      "Fiona Staples"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "nº 01",
+    "edition": {
+      "title": "Saga Integral nº 01",
+      "publisher": "Planeta Cómic",
+      "year": 2020,
+      "isbn": "9788413411446",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-saga-integral-n-01/305795",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, integral. isReissue deducido: reagrupa la misma serie que USA-001 (título original Saga # 1-18); la ficha no usa el término."
+  },
+  {
+    "id": "USA-003",
+    "segment": "us",
+    "workTitle": "Maus",
+    "workTitleEs": "Maus",
+    "creators": [
+      "Art Spiegelman"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Maus. El relato de un superviviente",
+      "publisher": "Norma Editorial / Muchnik Editores",
+      "year": 1989,
+      "isbn": "8476690932",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/maus_1989_norma_muchnik.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-maus/9788476690932/156368",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: no superhéroes, antigua (<2005), reedición Maus 1/3. Discrepancia de editorial: Tebeosfera da Norma/Muchnik y Casa del Libro da El Aleph para el mismo ISBN. Tebeosfera indica que solo cubre la primera parte de la obra. ISBN-10 como en Tebeosfera; Casa del Libro muestra 9788476690932."
+  },
+  {
+    "id": "USA-006",
+    "segment": "us",
+    "workTitle": "Batman: Year One",
+    "workTitleEs": "Batman: Año Uno",
+    "creators": [
+      "Frank Miller",
+      "David Mazzucchelli"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Batman. Año Uno",
+      "publisher": "ECC Ediciones",
+      "year": 2012,
+      "isbn": "9788415520351",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/batman_2012_ecc_-ano_uno-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.todostuslibros.com/libros/batman-ano-uno_978-84-15520-35-1",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: superhéroes DC, reedición Año Uno 1/3. Todostuslibros muestra este ISBN pero con título Edición Deluxe, fecha 2017 y 264 pp., en conflicto con Tebeosfera (152 pp., IV-2012). Agapea por este ISBN lleva a 9788415925491 (2ª ed., 2013). Tebeosfera clasifica la edición como NUEVA."
+  },
+  {
+    "id": "USA-007",
+    "segment": "us",
+    "workTitle": "Batman: Year One",
+    "workTitleEs": "Batman: Año Uno (Edición Deluxe)",
+    "creators": [
+      "Frank Miller",
+      "David Mazzucchelli"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Batman: Año Uno (Edición Deluxe)",
+      "publisher": "ECC Ediciones",
+      "year": 2017,
+      "isbn": "9788417176136",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/batman_2017_ecc_-ano_uno_deluxe-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-batman-ano-uno-edicion-deluxe/9788417176136/5752059",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788417176136-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes DC, reedición Año Uno 2/3. Año 2017 según Tebeosfera (8-VIII-2017); Casa del Libro da 01/03/2022 y Agapea Segunda edición 03/2022 con el mismo ISBN."
+  },
+  {
+    "id": "USA-008",
+    "segment": "us",
+    "workTitle": "Batman Vol 1 404-407 / Batman Year One: Deluxe",
+    "workTitleEs": "Batman: Año Uno (edición en blanco y negro)",
+    "creators": [
+      "Frank Miller",
+      "David Mazzucchelli"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Batman: Año uno - Edición en blanco y negro",
+      "publisher": "Panini España",
+      "year": 2026,
+      "isbn": "9791370580483",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://tebeosfera.com/numeros/batman_2026_panini_ano_uno_blanco_y_negro.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9791370580483-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes DC, reciente (>=2023), reedición Año Uno 3/3 con cambio de editorial. Fecha: Tebeosfera 24-IX-2026, Agapea 19/09/2026. Tebeosfera la cataloga nueva pero cita edición anterior en ECC."
+  },
+  {
+    "id": "USA-009",
+    "segment": "us",
+    "workTitle": "Watchmen",
+    "workTitleEs": "Watchmen",
+    "creators": [
+      "Alan Moore",
+      "Dave Gibbons"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Watchmen",
+      "publisher": "Norma Editorial",
+      "year": 2000,
+      "isbn": "9788484311393",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/colecciones/watchmen_2000_norma.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788484311393-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes DC, antigua (<2005), reedición Watchmen 1/2. Año dudoso: Tebeosfera VIII-2000 con interrogante; Agapea 03/2003. Autores vistos solo en Agapea."
+  },
+  {
+    "id": "USA-010",
+    "segment": "us",
+    "workTitle": "Watchmen",
+    "workTitleEs": "Watchmen (Edición Absolute)",
+    "creators": [
+      "Alan Moore",
+      "Dave Gibbons",
+      "John Higgins"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Watchmen",
+      "publisher": "Planeta DeAgostini",
+      "year": 2007,
+      "isbn": "8467433973",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/watchmen_2007_planeta-deagostini.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: superhéroes DC, formato absolute, reedición Watchmen 2/2. Una sola fuente no editorial; Agapea devolvió 404. Tebeosfera la marca NUEVA; isReissue porque USA-009 es edición anterior de la obra."
+  },
+  {
+    "id": "USA-011",
+    "segment": "us",
+    "workTitle": null,
+    "workTitleEs": "Hellboy. Edición integral",
+    "creators": [
+      "Mike Mignola"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Vol. 1",
+    "edition": {
+      "title": "Hellboy. Edición integral Vol. 1",
+      "publisher": "Norma Editorial",
+      "year": 2025,
+      "isbn": "9788467976069",
+      "format": "cartoné forrado con tela",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-americano/hellboy-2/hellboy-edicion-integral/hellboy-edicion-integral-vol-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788467976069-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/colecciones/hellboy_2010_norma_-integral-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes clásico, integral. Año 2025 = 9ª ed. (27/06/2025) según Agapea para este ISBN; Tebeosfera fecha el nº 1 en XII-2010 y una variante en 12-VII-2025. La web de Norma no da fecha."
+  },
+  {
+    "id": "USA-012",
+    "segment": "us",
+    "workTitle": null,
+    "workTitleEs": "Blankets",
+    "creators": [
+      "Craig Thompson"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Blankets",
+      "publisher": "Astiberri Ediciones",
+      "year": 2004,
+      "isbn": "8495825635",
+      "format": "cartoné con sobrecubierta",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/colecciones/blankets_2004_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788495825636-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: independiente, no superhéroes, novela gráfica, antigua (<2005). ISBN-10 como en Tebeosfera; Agapea muestra 9788495825636. Fecha: VI-2004 frente a 01/2004. La web de Astiberri muestra hoy otro ISBN (978-84-935229-5-7, 592 pp., sin año) en https://www.astiberri.com/products/blankets, no incluido como registro."
+  },
+  {
+    "id": "USA-013",
+    "segment": "us",
+    "workTitle": "Bone The Ultimate Edition",
+    "workTitleEs": "Bone. Integral",
+    "creators": [
+      "Jeff Smith"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Bone. Integral",
+      "publisher": "Astiberri Ediciones",
+      "year": 2020,
+      "isbn": "9788418215100",
+      "format": "rústica con solapas",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/bone_2021_astiberri_-integral-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788418215100-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: independiente, no superhéroes, integral. Tebeosfera rotula la colección 2021 pero fecha 16-VII-2020; Agapea 25/06/2020. Existe cartoné 2025 con otro ISBN (979-13-87927-20-2) en https://www.astiberri.com/products/bone-integral-cartone, no incluido como registro."
+  },
+  {
+    "id": "USA-014",
+    "segment": "us",
+    "workTitle": "Sin City: Hell And Back",
+    "workTitleEs": "Sin City. Ida y vuelta al infierno",
+    "creators": [
+      "Frank Miller",
+      "Lynn Varley"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Nº 2 de 3",
+    "edition": {
+      "title": "Sin City. Ida y vuelta al infierno 2",
+      "publisher": "Norma Editorial",
+      "year": 2001,
+      "isbn": "9788484312895",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/sin_city_2001_norma_-ida_y_vuelta_al_infierno-_2.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-sin-city-ida-y-vuelta-al-infierno-2/9788484312895/755309",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/SIN-CITY-IDA-Y-VUELTA-INFIERNO-2-3-9788484312895-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, Dark Horse, antigua (<2005), tomo. Tebeosfera da 84-8431-289-5 y 96 pp.; las librerías 120 pp. Discrepancia de páginas sin resolver."
+  },
+  {
+    "id": "USA-015",
+    "segment": "us",
+    "workTitle": "Preacher",
+    "workTitleEs": "Predicador, Libro Uno",
+    "creators": [
+      "Garth Ennis",
+      "Steve Dillon"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Libro Uno",
+    "edition": {
+      "title": "Predicador, Libro Uno",
+      "publisher": "Ediciones Zinco",
+      "year": 1996,
+      "isbn": "8446803909",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/predicador_1996_zinco_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: no superhéroes, antigua (<2005), tomo. Una sola fuente no editorial; Agapea devolvió 404 y no se halló segunda fuente."
+  },
+  {
+    "id": "USA-016",
+    "segment": "us",
+    "workTitle": "Preacher",
+    "workTitleEs": "Predicador vol. 02 (Edición deluxe)",
+    "creators": [
+      "Garth Ennis",
+      "Steve Dillon"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Vol. 02",
+    "edition": {
+      "title": "Predicador vol. 02 (Edición deluxe)",
+      "publisher": "ECC Ediciones",
+      "year": 2020,
+      "isbn": "9788418120237",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/predicador_2019_ecc_-deluxe-_2.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788418120237-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, integral de lujo, misma serie que USA-015 en otra editorial. Agapea titula (Segunda edición) pero fecha 1ª ed. 02/2020; isReissue no confirmado, se deja false."
+  },
+  {
+    "id": "USA-017",
+    "segment": "us",
+    "workTitle": "Jimmy Corrigan, the Smartest Kid on Earth",
+    "workTitleEs": "Jimmy Corrigan: el chico más listo del mundo",
+    "creators": [
+      "Chris Ware"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Jimmy Corrigan, el chico más listo del mundo",
+      "publisher": "Reservoir Books",
+      "year": 2016,
+      "isbn": "9788416195572",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/jimmy_corrigan_2016_reservoir.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-jimmy-corrigan-el-chico-mas-listo-del-mundo/9788416195572/2772975",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: independiente, no superhéroes. Tebeosfera cita edición anterior (2004, Planeta-DeAgostini). Vistas también 9788467403831 (Planeta, 2005, Casa del Libro) y 9788417910129 (Reservoir tapa blanda, 2019, Casa del Libro y Agapea). Páginas: 384 frente a 392."
+  },
+  {
+    "id": "USA-018",
+    "segment": "us",
+    "workTitle": null,
+    "workTitleEs": "Sabrina",
+    "creators": [
+      "Nick Drnaso"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Sabrina",
+      "publisher": "Salamandra Graphic",
+      "year": 2019,
+      "isbn": "9788416131433",
+      "format": "tapa dura",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.casadellibro.com/libro-sabrina-sgraphic/9788416131433/9026428",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Nick-Drnaso/Sabrina-9788416131433-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: independiente, no superhéroes, novela gráfica. Dos librerías: su independencia no está demostrada, pueden compartir proveedor de datos. Formato solo en Agapea."
+  },
+  {
+    "id": "USA-019",
+    "segment": "us",
+    "workTitle": null,
+    "workTitleEs": "Monstress. Edición de lujo",
+    "creators": [
+      "Marjorie Liu",
+      "Sana Takeda"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": "1",
+    "edition": {
+      "title": "Monstress. Edición de lujo 1",
+      "publisher": "Norma Editorial",
+      "year": 2021,
+      "isbn": "9788467946697",
+      "format": "cartoné con sobrecubierta",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-americano/monstress/monstress-edicion-de-lujo/monstress-edicion-de-lujo-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788467946697-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, recopilatorio (incluye vols. 1-3 de la rústica, según Norma). Año solo en Agapea (24/09/2021)."
+  },
+  {
+    "id": "USA-020",
+    "segment": "us",
+    "workTitle": "Invincible",
+    "workTitleEs": "Invencible 6: El primero de la clase",
+    "creators": [
+      "Robert Kirkman",
+      "Ryan Ottley"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "6",
+    "edition": {
+      "title": "Invencible 6: El primero de la clase",
+      "publisher": "Aleta Ediciones",
+      "year": 2007,
+      "isbn": "8496587460",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/invencible_2003_aleta_dolmen_ecc_6.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788496587465-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes independiente, Image, tomo. Año: Tebeosfera I-2007; Agapea 23/03/2013. ISBN-10 como en Tebeosfera; Agapea muestra 9788496587465."
+  },
+  {
+    "id": "USA-021",
+    "segment": "us",
+    "workTitle": "The Walking Dead Book 1",
+    "workTitleEs": "The Walking Dead nº 01/08",
+    "creators": [
+      "Robert Kirkman",
+      "Tony Moore",
+      "Charlie Adlard"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "nº 01/08",
+    "edition": {
+      "title": "The Walking Dead nº 01/08",
+      "publisher": "Planeta Cómic",
+      "year": 2025,
+      "isbn": "9788410471108",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-the-walking-dead-n-0108/415194",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: no superhéroes, reciente (>=2023), integral. isReissue inferido por analogía: la ficha Tebeosfera del nº 2 de Los muertos vivientes (2011) remite a The Walking Dead 2025 nº 2 (https://www.tebeosfera.com/numeros/muertos_vivientes_los_2011_planeta-deagostini_2.html). Título distinto entre ediciones."
+  },
+  {
+    "id": "USA-022",
+    "segment": "us",
+    "workTitle": "Astonishing Spider-Man & Wolverine",
+    "workTitleEs": "Marvel Essentials. Increíbles Spiderman y Lobezno",
+    "creators": [
+      "Jason Aaron",
+      "Adam Kubert"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": "34",
+    "edition": {
+      "title": "Marvel Essentials 34. Increíbles Spiderman y Lobezno",
+      "publisher": "Panini España",
+      "year": 2025,
+      "isbn": "9791370132446",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/marvel_essentials_2024_panini_34.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9791370132446-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes Marvel, reciente (>=2023), bolsillo. panini.es no se pudo abrir (error Header overflow)."
+  },
+  {
+    "id": "USA-023",
+    "segment": "us",
+    "workTitle": "Batman by Scott Snyder & Greg Capullo Omnibus Vol. 1 HC",
+    "workTitleEs": "Batman de Scott Snyder, la colección completa",
+    "creators": [
+      "Scott Snyder",
+      "Greg Capullo"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "1",
+    "edition": {
+      "title": "Batman de Scott Snyder 1",
+      "publisher": "Panini España",
+      "year": 2025,
+      "isbn": "9788410497528",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/batman_2025_panini_-scott_snyder-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/x-9788410497528-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: superhéroes DC, reciente (>=2023), omnibus. Discrepancia de páginas: Tebeosfera 512, Agapea 712. Tebeosfera lo marca NUEVA y cita antecedentes en ECC."
+  },
+  {
+    "id": "USA-024",
+    "segment": "us",
+    "workTitle": "Absolute Batman Vol 1 nº 1",
+    "workTitleEs": "Absolute Batman",
+    "creators": [
+      "Scott Snyder",
+      "Nick Dragotta"
+    ],
+    "publicationKind": "numero",
+    "volumeLabel": "1",
+    "edition": {
+      "title": "Absolute Batman 1",
+      "publisher": "Panini España",
+      "year": 2025,
+      "isbn": null,
+      "format": "grapa",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/batman_2025_panini_-absolute-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: superhéroes DC, reciente (>=2023), grapa. Tebeosfera pone 977308128600700001 en el campo ISBN, pero no tiene forma de ISBN (18 dígitos, prefijo 977), por eso isbn=null. panini.es no se pudo abrir."
+  },
+  {
+    "id": "USA-025",
+    "segment": "us",
+    "workTitle": null,
+    "workTitleEs": "Superman III",
+    "creators": [
+      "Cary Bates"
+    ],
+    "publicationKind": "numero",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Superman III",
+      "publisher": "Ediciones Zinco",
+      "year": 1983,
+      "isbn": "8485990293",
+      "format": "grapa",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/superman_1983_zinco_-iii-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: superhéroes, antigua (<2005), grapa con ISBN. Una sola fuente; la ficha de colección marca la fecha XI-1983 con interrogante. Dibujante no consta."
+  },
+  {
+    "id": "EUR-003",
+    "segment": "eu",
+    "workTitle": "Memorias de un dibujante en pijama",
+    "workTitleEs": "Memorias de un dibujante en pijama",
+    "creators": [
+      "Paco Roca"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Memorias de un dibujante en pijama. El integral",
+      "publisher": "Astiberri Ediciones",
+      "year": 2022,
+      "isbn": "9788418909344",
+      "format": "tapa dura",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://astiberri.com/international/products/memorias-de-un-dibujante-en-pijama-el-integral",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cómic español. Integral, 224 pp. Ficha de la editorial (formato \"Hardback\")."
+  },
+  {
+    "id": "EUR-004",
+    "segment": "eu",
+    "workTitle": "Blacksad",
+    "workTitleEs": "Blacksad. Un lugar entre las sombras",
+    "creators": [
+      "Juan Díaz Canales",
+      "Juanjo Guarnido"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Blacksad 1: Un lugar entre las sombras",
+      "publisher": "Norma Editorial",
+      "year": 2000,
+      "isbn": "9788484312451",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/blacksad_2000_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-blacksad-1-un-lugar-entre-las-sombras-8-ed/9788484312451/737784",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/BLACKSAD-01-UN-LUGAR-ENTRE-LAS-SOMBRAS-9788484312451-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga de autoría española (original Dargaud). Antigua (<2005). Reedición caso B (1/2). Tebeosfera da ISBN-10 84-8431-245-3 y XII-2000; las librerías dan su ISBN-13 con fecha 01/02/2004 de una tirada posterior (8.ª ed. en Casa del Libro; 1.ª ed., 6.ª imp. en Agapea). Equivalencia ISBN-10/13 comprobada por cálculo."
+  },
+  {
+    "id": "EUR-005",
+    "segment": "eu",
+    "workTitle": "Blacksad",
+    "workTitleEs": "Blacksad. Un lugar entre las sombras",
+    "creators": [
+      "Juan Díaz Canales",
+      "Juanjo Guarnido"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Blacksad 01: Un lugar entre las sombras",
+      "publisher": "Norma Editorial",
+      "year": 2023,
+      "isbn": "9788467961898",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/blacksad/blacksad/blacksad-01-un-lugar-entre-las-sombras",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-blacksad-1-un-lugar-entre-las-sombras/9788467961898/13691468",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Reedición caso B (2/2). Reciente (>=2023). Año solo en Casa del Libro (15/05/2023); la ficha de Norma no muestra fecha."
+  },
+  {
+    "id": "EUR-006",
+    "segment": "eu",
+    "workTitle": "Thorgal",
+    "workTitleEs": "Thorgal",
+    "creators": [
+      "Jean Van Hamme",
+      "Grzegorz Rosinski"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Integral 1",
+    "edition": {
+      "title": "Thorgal. Integral 1",
+      "publisher": "Norma Editorial",
+      "year": 2019,
+      "isbn": "9788467938180",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/thorgal/thorgal-integral/thorgal-integral-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/thorgal_2019_norma_-integral-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga. Integral que recopila cuatro álbumes (La Magicienne trahie, L'Île des Mers gelées, Les trois vieillards du pays d'Aran, La galère noire, según Tebeosfera). Distribución 23-VIII-2019. isReissue=false porque no se abrió ficha de una edición española anterior de esos álbumes."
+  },
+  {
+    "id": "EUR-007",
+    "segment": "eu",
+    "workTitle": "Una ballata del mare salato",
+    "workTitleEs": "Corto Maltés. La balada del mar salado",
+    "creators": [
+      "Hugo Pratt"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Corto Maltés 01: La balada del mar salado",
+      "publisher": "Norma Editorial",
+      "year": 2019,
+      "isbn": "9788467935820",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/corto-maltes-2/corto-maltes-nueva-etapa-edicion-blanco-y-negro/corto-maltes-01-la-balada-del-mar-salado-2",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-corto-maltes-la-balada-del-mar-salado-ed-blanco-y-negro/9788467935820/9207070",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Italiano. Edición en blanco y negro, 184 pp. Título original y edición anterior vistos en Tebeosfera (Norma 2007, ISBN 978-84-9847-088-8: https://tebeosfera.com/numeros/corto_maltes_2007_norma_-la_balada_del_mar_salado-.html), no incluida como entrada."
+  },
+  {
+    "id": "EUR-008",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "La isla Negra",
+    "creators": [
+      "Hergé"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": null,
+    "edition": {
+      "title": "La isla Negra",
+      "publisher": "Editorial Juventud",
+      "year": 1989,
+      "isbn": "9788426155276",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.editorialjuventud.es/la-isla-negra-9788426155276/",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-tintin-la-isla-negra-14-ed/9788426155276/269316",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga. Antigua (<2005) por fecha de ficha 05/10/1989, pero el ISBN sigue vivo: la editorial indica edición 31 y Casa del Libro \"14 ed.\", así que el año no identifica una tirada concreta. Título original no visto. isReissue=true por esas ediciones sucesivas."
+  },
+  {
+    "id": "EUR-009",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "El clic",
+    "creators": [
+      "Milo Manara"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Colección Milo Manara 1",
+    "edition": {
+      "title": "Colección Milo Manara 1. El clic. Edición integral",
+      "publisher": "Norma Editorial",
+      "year": null,
+      "isbn": "9788467919837",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/coleccion-manara/coleccion-milo-manara-1-el-clic-edicion-integral",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Italiano. Integral, 240 pp. Año y título original no vistos: null. isReissue=false porque no se vio ninguna edición anterior, no porque conste que no exista."
+  },
+  {
+    "id": "EUR-010",
+    "segment": "eu",
+    "workTitle": "L'Incal",
+    "workTitleEs": "El Incal",
+    "creators": [
+      "Alejandro Jodorowsky",
+      "Moebius"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "El Incal (Integral)",
+      "publisher": "Reservoir Books",
+      "year": 2017,
+      "isbn": "9788416709298",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/incal_el_2017_reservoir_-integral-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-el-incal-integral/9788416709298/4818235",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga. Integral, 432 pp. Hay edición previa en Norma (2007, ISBN 978-84-9847-211-0, vista en https://www.tebeosfera.com/numeros/incal_el_2007_norma.html), no incluida como entrada."
+  },
+  {
+    "id": "EUR-011",
+    "segment": "eu",
+    "workTitle": "Quando Muori Resta a Me",
+    "workTitleEs": "Será todo para mí",
+    "creators": [
+      "Zerocalcare"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": "Zerocalcare 7",
+    "edition": {
+      "title": "Será todo para mí",
+      "publisher": "Reservoir Books",
+      "year": 2025,
+      "isbn": "9788410352131",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/zerocalcare_2016_reservoir_7.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-sera-todo-para-mi/9788410352131/16611651",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Italiano. Reciente. Tebeosfera rotula la ficha \"Zerocalcare será todo para mí\"; 3-IV-2025 en ambas fuentes."
+  },
+  {
+    "id": "EUR-012",
+    "segment": "eu",
+    "workTitle": "Paracuellos",
+    "workTitleEs": "Paracuellos",
+    "creators": [
+      "Carlos Giménez"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Paracuellos (segunda edición corregida)",
+      "publisher": "Reservoir Books",
+      "year": 2025,
+      "isbn": "9791387740412",
+      "format": "tapa dura",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.penguinlibros.com/es/tematicas/398500-libro-paracuellos-edicion-total-9791387740412",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-paracuellos-segunda-edicion-corregida/9791387740412/17143877",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cómic español. Reciente. Prefijo 979-13, útil para probar catálogos. En Penguin el ISBN solo aparece en URL/enlaces; Casa del Libro lo da explícito. Primera tirada con otro ISBN: 9788410352681 (Casa del Libro, 19/06/2025, 604 pp.). Esta: 612 pp. en Casa del Libro."
+  },
+  {
+    "id": "EUR-013",
+    "segment": "eu",
+    "workTitle": "Trazo de tiza",
+    "workTitleEs": "Trazo de tiza",
+    "creators": [
+      "Miguelanxo Prado"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": "Miguelanxo Prado 1",
+    "edition": {
+      "title": "Trazo de tiza",
+      "publisher": "Norma Editorial",
+      "year": 1993,
+      "isbn": "9788479041991",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/miguelanxo_prado_1993_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-trazo-de-tiza/9788479041991/570637",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Cómic español. Antigua (<2005). Reedición caso C (1/3). Tebeosfera da ISBN-10 84-7904-199-4 y 92 pp.; Casa del Libro da ISBN-13 y 88 pp. Equivalencia ISBN-10/13 comprobada por cálculo."
+  },
+  {
+    "id": "EUR-014",
+    "segment": "eu",
+    "workTitle": "Trazo de tiza",
+    "workTitleEs": "Trazo de tiza",
+    "creators": [
+      "Miguelanxo Prado"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Trazo de tiza",
+      "publisher": "Norma Editorial",
+      "year": 2012,
+      "isbn": "9788467908053",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/trazo-de-tiza-2",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-trazo-de-tiza/9788467908053/1983937",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Reedición caso C (2/3). Año solo en Casa del Libro (20/04/2012)."
+  },
+  {
+    "id": "EUR-015",
+    "segment": "eu",
+    "workTitle": "Trazo de tiza",
+    "workTitleEs": "Trazo de tiza",
+    "creators": [
+      "Miguelanxo Prado"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Trazo de tiza. Edición 30.º aniversario",
+      "publisher": "Norma Editorial",
+      "year": 2022,
+      "isbn": "9788467959383",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/trazo-de-tiza-edicion-30-o-aniversario",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-trazo-de-tiza-edicion-30-aniversario/9788467959383/13325806",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Reedición caso C (3/3). Año solo en Casa del Libro (08/12/2022)."
+  },
+  {
+    "id": "EUR-016",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "Súper Humor Super López",
+    "creators": [
+      "Jan",
+      "Efepé"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Super Humor Super López 1",
+      "publisher": "Ediciones B",
+      "year": 1988,
+      "isbn": "9788440601568",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/superlopez_1987_b_bruguera_-super_humor-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-super-humor-n-1-super-lopez/9788440601568/302933",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Tebeo clásico español, colección Súper Humor. Antigua (<2005). Tebeosfera: ISBN-10 84-406-0156-5, IX-1988, con ediciones de 1990, 2004, 2007 y 2009; antes Bruguera 1982, ISBN 84-02-09053-2. Casa del Libro da 1993: discrepancia de año entre tiradas de un mismo ISBN. Casa del Libro acredita solo a Juan López Fernández."
+  },
+  {
+    "id": "EUR-017",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "El Capitán Trueno",
+    "creators": [
+      "Víctor Mora",
+      "Ambrós"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Capitán Trueno, El (1994, B) -Ambrós- 1",
+      "publisher": "Ediciones B",
+      "year": 1994,
+      "isbn": "8440646879",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/capitan_trueno_el_1994_b_-ambros-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Tebeo clásico español. Antigua (<2005). Una sola fuente, y no es editorial: no se halló segunda fuente para ISBN 84-406-4687-9. El título es el rótulo de la ficha de Tebeosfera. Se mantiene el ISBN-10 visto."
+  },
+  {
+    "id": "EUR-018",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "El Capitán Trueno. Facsímil",
+    "creators": [
+      "Víctor Mora",
+      "Ambrós"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 2",
+    "edition": {
+      "title": "El Capitán Trueno (Ed. facsímil nº 2)",
+      "publisher": "Ediciones B",
+      "year": 2013,
+      "isbn": "9788466654081",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/capitan_trueno_el_2013_b_-facsimilar-_2.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com.co/libro-el-capitan-trueno-ed-facsimil-n-2/9788466654081/2219996",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Tebeo clásico español, reedición facsímil. ISBN y año coinciden, pero la editorial no: Tebeosfera dice Ediciones B y Casa del Libro dice Bruguera. Se eligió el tomo 2 porque el tomo 1 tiene ISBN en conflicto: Tebeosfera 978-84-666-5407-4 frente a 9788402421784 en la serie de Casa del Libro."
+  },
+  {
+    "id": "EUR-019",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "Mortadelo y Filemón. El sulfato atómico",
+    "creators": [
+      "Francisco Ibáñez"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": "Magos del Humor 1",
+    "edition": {
+      "title": "Mortadelo y Filemón. El sulfato atómico (Magos del Humor 1)",
+      "publisher": "Bruguera",
+      "year": 2023,
+      "isbn": "9788402429308",
+      "format": "tapa dura",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.penguinlibros.com/es/libros-infantiles-a-partir-de-7-anos/333655-libro-mortadelo-y-filemon-el-sulfato-atomico-magos-del-humor-1-9788402429308",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Tebeo clásico español. Reciente. ISBN visto solo en URL y enlaces de compra de la ficha de la editorial, no como campo etiquetado. Fecha septiembre de 2023. isReissue=false porque no se abrió una edición anterior."
+  },
+  {
+    "id": "EUR-020",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "Zipi y Zape. El tonel del tiempo",
+    "creators": [
+      "Josep Escobar"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": "Magos del Humor 14",
+    "edition": {
+      "title": "Zipi y Zape. El tonel del tiempo (Magos del Humor 14)",
+      "publisher": "Bruguera",
+      "year": 2019,
+      "isbn": "9788402422514",
+      "format": "tapa dura",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.penguinlibros.com/es/libros-ninos-7-anos/10162-libro-zipi-y-zape-el-tonel-del-tiempo-magos-del-humor-14-9788402422514",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Tebeo clásico español. ISBN visto solo en URL y enlaces de la ficha de la editorial. Fecha abril de 2019; la ficha cita la historieta original de 1971."
+  },
+  {
+    "id": "EUR-021",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "Anacleto, agente secreto 1964-1971",
+    "creators": [
+      "Manuel Vázquez"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Edición coleccionista 1",
+    "edition": {
+      "title": "Anacleto, agente secreto 1964-1971",
+      "publisher": "Bruguera",
+      "year": 2025,
+      "isbn": "9788402444707",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/anacleto_agente_secreto_2025_bruguera_-edicion_coleccionista-_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-anacleto-agente-secreto-1964-1971/9788402444707/16906779",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Tebeo clásico español en integral reciente, 400 pp.; 30-IV-2025 en ambas fuentes."
+  },
+  {
+    "id": "EUR-022",
+    "segment": "eu",
+    "workTitle": "Judge Dredd: Dredd vs. Death",
+    "workTitleEs": "Juez Dredd: Dredd vs Muerte",
+    "creators": [
+      "John Wagner",
+      "Alan Grant",
+      "Brian Bolland",
+      "Brett Ewins",
+      "Cliff Robinson",
+      "Robin Smith",
+      "Andy Clarke",
+      "Bryan Talbot"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Juez Dredd: Dredd vs Muerte",
+      "publisher": "Dolmen Editorial",
+      "year": 2023,
+      "isbn": "9788419740885",
+      "format": "tapa dura",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://dolmeneditorial.com/tienda/juez-dredd-dredd-vs-muerte/",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/juez_dredd_2023_dolmen_-vs_muerte-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-juez-dredd-dredd-vs-muerte/9788419740885/14331571",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Británico (único de la muestra). Reciente. Casa del Libro figura como Plan B Publicaciones, S.L.; la editorial y Tebeosfera dicen Dolmen. Fecha 10/2023 (Dolmen) frente a 02/11/2023 (Casa del Libro)."
+  },
+  {
+    "id": "EUR-023",
+    "segment": "eu",
+    "workTitle": "Bernard Prince, Intégrale 1",
+    "workTitleEs": "Bernard Prince",
+    "creators": [
+      "Greg",
+      "Hermann"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": "Integral 1",
+    "edition": {
+      "title": "Bernard Prince Integral 1",
+      "publisher": "Ponent Mon",
+      "year": 2014,
+      "isbn": "9781908007650",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://tebeosfera.com/numeros/bernard_prince_2014_ponent_mon_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-bernard-prince-integral-1/9781908007650/2373270",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga. Edición española con ISBN de prefijo 978-1 (no español): caso útil. Encuadernación: cartoné en Tebeosfera, tapa blanda en Casa del Libro. La web de Ponent Mon falló por certificado TLS y no se sorteó."
+  },
+  {
+    "id": "EUR-024",
+    "segment": "eu",
+    "workTitle": "Frnck: Le baptême du feu",
+    "workTitleEs": "FRNCK. El bautismo de fuego",
+    "creators": [
+      "Olivier Bocquet",
+      "Brice Cossu"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": "Tomo 2",
+    "edition": {
+      "title": "FRNCK 2. El bautismo de fuego",
+      "publisher": "Dibbuks",
+      "year": 2018,
+      "isbn": "9788417294359",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://tebeosfera.com/numeros/frnck_2018_dibbuks_2.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-frnck-2/9788417294359/7128347",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga, álbum. Encuadernación: cartoné en Tebeosfera, tapa blanda en Casa del Libro. La web de Dibbuks no resolvió por DNS."
+  },
+  {
+    "id": "EUR-025",
+    "segment": "eu",
+    "workTitle": null,
+    "workTitleEs": "Astérix el galo",
+    "creators": [
+      "René Goscinny"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Astérix el galo (Edición 2024)",
+      "publisher": "Salvat",
+      "year": 2024,
+      "isbn": "9788469642863",
+      "format": "tapa dura",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.pasajeslibros.com/libros/asterix-el-galo/9788469642863/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.polifemo.com/libros/asterix-el-galo-edicion-2024-asterix-1/283137/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Franco-belga. Reciente. Dos librerías que podrían compartir fuente comercial: independencia débil. Ambas listan solo a Goscinny; Tebeosfera acredita también a Uderzo en otra edición (ISBN 978-84-696-0248-5, 6-X-2016: https://www.tebeosfera.com/numeros/asterix_2013_salvat_1.html). Polifemo dice cartoné; Pasajes, tapa dura."
+  },
+  {
+    "id": "NGR-001",
+    "segment": "gn",
+    "workTitle": "Rides",
+    "workTitleEs": "Arrugas",
+    "creators": [
+      "Paco Roca"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Arrugas",
+      "publisher": "Astiberri Ediciones",
+      "year": 2007,
+      "isbn": "9788496815391",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.astiberri.com/products/arrugas",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/arrugas_2007_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría española, premiada (Tebeosfera indica Premio Nacional de Cómic). Tebeosfera da como original Rides (Delcourt, 2007). Misma obra que NGR-002."
+  },
+  {
+    "id": "NGR-002",
+    "segment": "gn",
+    "workTitle": "Rides",
+    "workTitleEs": "Arrugas. Edición especial",
+    "creators": [
+      "Paco Roca"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Arrugas. Edición especial",
+      "publisher": "Astiberri Ediciones",
+      "year": 2013,
+      "isbn": "9788415685258",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/arrugas_2013_astiberri_-edicion_especial-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-arrugas-ed-especial/9788415685258/2101498",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: reedición (par con NGR-001), autoría española. 180 págs., 76 de ellas extras según Tebeosfera. Tebeosfera marca el tipo de edición como nueva; aquí se trata como reedición por ser la misma obra ampliada."
+  },
+  {
+    "id": "NGR-003",
+    "segment": "gn",
+    "workTitle": "Maus",
+    "workTitleEs": "Maus",
+    "creators": [
+      "Art Spiegelman"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Maus",
+      "publisher": "Planeta DeAgostini",
+      "year": 2001,
+      "isbn": "9788439591597",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/maus_2001_planeta-deagostini.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-maus-relato-de-un-superviviente/9788439591597/809399",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría extranjera, premiada (Pulitzer 1992 según Tebeosfera), anterior a 2005, reedición (par con NGR-004). Tebeosfera: segunda edición en España tras la incompleta de Muchnik/Norma. Discrepancias: Casa del Libro titula \"Maus: relato de un superviviente\", da tapa blanda frente al cartoné de Tebeosfera y rotula la editorial como Planeta Comic / Planeta de Agostini; año de edición 2001, lanzamiento 11/01/2002."
+  },
+  {
+    "id": "NGR-004",
+    "segment": "gn",
+    "workTitle": "Maus",
+    "workTitleEs": "Maus",
+    "creators": [
+      "Art Spiegelman"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Maus",
+      "publisher": "Reservoir Books",
+      "year": 2007,
+      "isbn": "9788439720713",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/maus_2007_reservoir.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.marcialpons.es/libros/maus/9788439720713/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: reedición (par con NGR-003), autoría extranjera. Tebeosfera registra el sello Reservoir Books de Random House Mondadori, volumen único, 296 págs."
+  },
+  {
+    "id": "NGR-005",
+    "segment": "gn",
+    "workTitle": "Persepolis",
+    "workTitleEs": "Persépolis",
+    "creators": [
+      "Marjane Satrapi"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 1 de 4",
+    "edition": {
+      "title": "Persépolis 1",
+      "publisher": "Norma Editorial",
+      "year": 2002,
+      "isbn": "9788484315612",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/persepolis_2002_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/libros/Persepolis-9788484315612-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría extranjera, premiada (Angulema 2002 según Tebeosfera), anterior a 2005, primera de dos ediciones de la muestra (par con NGR-006). Tebeosfera da ISBN-10 84-8431-561-4, equivalente al ISBN-13 de Agapea. Fecha: IX-2002 en Tebeosfera, 10/2002 en Agapea."
+  },
+  {
+    "id": "NGR-006",
+    "segment": "gn",
+    "workTitle": "Persepolis",
+    "workTitleEs": "Persépolis",
+    "creators": [
+      "Marjane Satrapi"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Persépolis",
+      "publisher": "Reservoir Books",
+      "year": 2020,
+      "isbn": "9788417910143",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/persepolis_2020_reservoir.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.marcialpons.es/libros/persepolis/9788417910143/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autobiográfico (Tebeosfera: relato autobiográfico, género Biográfico), reedición en volumen único y en otra editorial (par con NGR-005). Traducción de Carlos Mayor según Tebeosfera."
+  },
+  {
+    "id": "NGR-007",
+    "segment": "gn",
+    "workTitle": "Palestine Anniversary Edition",
+    "workTitleEs": "Palestina",
+    "creators": [
+      "Joe Sacco"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Palestina",
+      "publisher": "Planeta Cómic",
+      "year": 2015,
+      "isbn": "9788415480952",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/palestina_2015_planeta_comic.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.marcialpons.es/libros/palestina/9788415480952/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: cómic periodístico, autoría extranjera, reedición. Tebeosfera la clasifica como reedición, retraducida y rotulada de nuevo. Discrepancias: 336 págs. en Tebeosfera, 328 en Marcial Pons; Marcial Pons nombra la editorial como Editorial Planeta (colección Planeta Cómic). La edición de Planeta DeAgostini de 2002 no se abrió en ficha propia y no se incluye."
+  },
+  {
+    "id": "NGR-008",
+    "segment": "gn",
+    "workTitle": "El Cuerpo de Cristo",
+    "workTitleEs": "El Cuerpo de Cristo",
+    "creators": [
+      "Bea Lema"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "El Cuerpo de Cristo",
+      "publisher": "Astiberri Ediciones",
+      "year": 2023,
+      "isbn": "9788419670144",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.astiberri.com/products/el-cuerpo-de-cristo",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/cuerpo_de_cristo_el_2023_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría española, premiada (Premio Nacional de Cómics 2024 y otros según Tebeosfera), reciente."
+  },
+  {
+    "id": "NGR-009",
+    "segment": "gn",
+    "workTitle": "Solo Leveling",
+    "workTitleEs": "Solo Leveling",
+    "creators": [
+      "Chugong",
+      "Dubu"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Solo Leveling 1",
+      "publisher": "Norma Editorial",
+      "year": 2021,
+      "isbn": "9788467945850",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/solo-leveling/solo-leveling-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/solo_leveling_2021_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: manhwa/webtoon. Norma acredita solo a Dubu (Redice Studio); Tebeosfera a Chu-Gong y Dubu. Año solo visto en Tebeosfera (11-VII-2021). No confundir con la novela de Norma, de ISBN distinto. Título coreano no observado."
+  },
+  {
+    "id": "NGR-010",
+    "segment": "gn",
+    "workTitle": "스위트 홈 (Sweet Home)",
+    "workTitleEs": "Sweet Home",
+    "creators": [
+      "Carnby Kim",
+      "Youngchan Hwang"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Sweet Home 1",
+      "publisher": "Norma Editorial",
+      "year": 2025,
+      "isbn": "9788467978056",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/manga/sweet-home/sweet-home-1",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/sweet_home_2025_norma_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: webtoon (Naver Webtoon según Tebeosfera), reciente. Año solo visto en Tebeosfera (3-X-2025)."
+  },
+  {
+    "id": "NGR-011",
+    "segment": "gn",
+    "workTitle": "전지적 독자 시점 (Jeonjijeog Dogja Sijeom / Omniscient Readers Viewpoint)",
+    "workTitleEs": "Lector Omnisciente",
+    "creators": [
+      "SingNsong",
+      "Sleepy-C"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 1",
+    "edition": {
+      "title": "Lector Omnisciente nº 01",
+      "publisher": "Planeta Cómic",
+      "year": 2025,
+      "isbn": "9791387779436",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.planetadelibros.com/libro-lector-omnisciente-n-01/421331",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://tebeosfera.com/numeros/lector_omnisciente_2025_planeta_comic_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: webtoon, reciente, ISBN con prefijo 979-13. Fecha 12/11/2025 en ambas fuentes."
+  },
+  {
+    "id": "NGR-012",
+    "segment": "gn",
+    "workTitle": "풀 (Pul / Grass)",
+    "workTitleEs": "Hierba",
+    "creators": [
+      "Keum Suk Gendry-Kim"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Hierba",
+      "publisher": "Reservoir Books",
+      "year": 2022,
+      "isbn": "9788418052071",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/hierba_reservoir_2022.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-hierba/9788418052071/12662383",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: manhwa de autor, autoría extranjera, premiada (Harvey y otros según Tebeosfera)."
+  },
+  {
+    "id": "NGR-013",
+    "segment": "gn",
+    "workTitle": "Blankets",
+    "workTitleEs": "Blankets",
+    "creators": [
+      "Craig Thompson"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Blankets",
+      "publisher": "Astiberri Ediciones",
+      "year": 2004,
+      "isbn": "9788493522957",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.astiberri.com/products/blankets",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/blankets_2004_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría extranjera, anterior a 2005. Tebeosfera da ISBN-10 84-935229-5-3, equivalente al ISBN-13 de Astiberri. Año solo visto en Tebeosfera (VI-2004). Páginas: 592 en Astiberri, 600 en Tebeosfera."
+  },
+  {
+    "id": "NGR-014",
+    "segment": "gn",
+    "workTitle": "Pyongyang",
+    "workTitleEs": "Pyongyang",
+    "creators": [
+      "Guy Delisle"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Pyongyang",
+      "publisher": "Astiberri Ediciones",
+      "year": 2005,
+      "isbn": "9788496815056",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.astiberri.com/products/pyongyang",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/pyongyang_2005_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: crónica (Tebeosfera: Biográfico, Crónica, Denuncia), autoría extranjera. Astiberri da 978-84-96815-05-6; Tebeosfera escribe 84-96815-05-6 sin prefijo 978. Son equivalentes: en este caso el ISBN-10 y el ISBN-13 terminan en el mismo dígito de control."
+  },
+  {
+    "id": "NGR-015",
+    "segment": "gn",
+    "workTitle": "María y yo",
+    "workTitleEs": "María y yo",
+    "creators": [
+      "Miguel Gallardo",
+      "María Gallardo"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "María y yo",
+      "publisher": "Astiberri Ediciones",
+      "year": 2007,
+      "isbn": "9788496815407",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.astiberri.com/products/maria-y-yo",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/maria_y_yo_2007_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría española. ISBN de la editorial: 978-84-96815-40-7. Tebeosfera escribe 84-96815-40-7, que no valida como ISBN-10 (parece el ISBN-13 sin prefijo): usar el de 13 dígitos."
+  },
+  {
+    "id": "NGR-016",
+    "segment": "gn",
+    "workTitle": "Panorama. La novela gráfica española hoy",
+    "workTitleEs": "Panorama. La novela gráfica española hoy",
+    "creators": [
+      "Santiago García (coordinador)",
+      "Varios autores"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Panorama. La novela gráfica española hoy",
+      "publisher": "Astiberri Ediciones",
+      "year": 2013,
+      "isbn": "9788415685265",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://astiberri.com/international/products/panorama-la-novela-grafica-espanola-hoy",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/panorama_2013_astiberri.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: antología de historietas inéditas de autoría española. Lista completa de autores en Tebeosfera. Año solo visto en Tebeosfera (V-2013); el campo Published de Astiberri está vacío."
+  },
+  {
+    "id": "NGR-017",
+    "segment": "gn",
+    "workTitle": "666",
+    "workTitleEs": "666",
+    "creators": [
+      "Miguel B. Núñez"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": null,
+    "edition": {
+      "title": "666",
+      "publisher": "Sapristi",
+      "year": 2020,
+      "isbn": "9788412059014",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/666_2020_sapristi.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-666/9788412059014/11429402",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: editorial Sapristi (Grupo Roca Libros según Tebeosfera). Nacionalidad del autor no observada. La ficha de Roca redirige y no se siguió. Título numérico, útil para probar búsqueda."
+  },
+  {
+    "id": "NGR-018",
+    "segment": "gn",
+    "workTitle": null,
+    "workTitleEs": "Lo que más me gusta son los monstruos",
+    "creators": [
+      "Emil Ferris"
+    ],
+    "publicationKind": "novela_grafica",
+    "volumeLabel": "Libro 1",
+    "edition": {
+      "title": "Lo que más me gusta son los monstruos",
+      "publisher": "Reservoir Books",
+      "year": 2018,
+      "isbn": "9788417125639",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.penguinlibros.com/es/novela-grafica/37377-libro-lo-que-mas-me-gusta-son-los-monstruos-9788417125639",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-lo-que-mas-me-gusta-son-los-monstruos/9788417125639/6307418",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: autoría extranjera, premiada (Eisner, Ignatz y otros según Penguin). Título original no observado. Abril 2018; 416 págs. en Casa del Libro."
+  },
+  {
+    "id": "NGR-019",
+    "segment": "gn",
+    "workTitle": "Paracuellos",
+    "workTitleEs": "Paracuellos",
+    "creators": [
+      "Carlos Giménez"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": "Tomo 1 de 9",
+    "edition": {
+      "title": "Paracuellos 1",
+      "publisher": "Ediciones Glénat",
+      "year": 2000,
+      "isbn": "9788484490258",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/paracuellos_1999_glenat_reservoir_1.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-paracuellos-1/9788484490258/709479",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: anterior a 2005, reedición (par con NGR-020). Tebeosfera: reedición de la primera compilación (Amaika 1977, De la Torre 1978). La colección se etiqueta 1999, pero este número es de 2000."
+  },
+  {
+    "id": "NGR-020",
+    "segment": "gn",
+    "workTitle": "Paracuellos",
+    "workTitleEs": "Paracuellos (edición total)",
+    "creators": [
+      "Carlos Giménez"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Paracuellos (edición total)",
+      "publisher": "Reservoir Books",
+      "year": 2025,
+      "isbn": "9788410352681",
+      "format": null,
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/paracuellos_2025_reservoir_-edicion_total-.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-paracuellos-edicion-total/9788410352681/16801526",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: reedición integral (par con NGR-019), reciente. Formato null por conflicto: rústica y 512 págs. en Tebeosfera; tapa dura y 604 págs. en Casa del Libro. Fecha 5-VI-2025 frente a 19/06/2025. Tebeosfera avisa de que la primera tirada salió con un capítulo menos."
+  },
+  {
+    "id": "NGR-021",
+    "segment": "gn",
+    "workTitle": "Las serpientes ciegas",
+    "workTitleEs": "Las serpientes ciegas",
+    "creators": [
+      "Felipe Hernández Cava",
+      "Bartolomé Seguí"
+    ],
+    "publicationKind": "album",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Las serpientes ciegas",
+      "publisher": "Asociación BD Banda",
+      "year": 2008,
+      "isbn": "9788461249787",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/serpientes_ciegas_las_2008_bd_banda.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/colecciones/serpientes_ciegas_las_2008_bd_banda.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "title"
+        ]
+      }
+    ],
+    "verification": "parcial",
+    "notes": "Diversidad: premiada (Premio Nacional de Cómic 2009), par con NGR-022. PARCIAL: ISBN visto solo en Tebeosfera (dos páginas de la misma fuente, no independientes), escrito 978-84-612-497-8-7; una búsqueda no halló segunda fuente. Tebeosfera registra además la edición gallega As serpes cegas, no incluida."
+  },
+  {
+    "id": "NGR-022",
+    "segment": "gn",
+    "workTitle": "Las serpientes ciegas",
+    "workTitleEs": "Las serpientes ciegas",
+    "creators": [
+      "Felipe Hernández Cava",
+      "Bartolomé Seguí"
+    ],
+    "publicationKind": "reedicion",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Las serpientes ciegas",
+      "publisher": "Norma Editorial",
+      "year": 2018,
+      "isbn": "9788467934076",
+      "format": "cartoné",
+      "isReissue": true
+    },
+    "evidence": [
+      {
+        "url": "https://www.normaeditorial.com/ficha/comic-europeo/las-serpientes-ciegas",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.tebeosfera.com/numeros/serpientes_ciegas_las_2018_norma.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: reedición en otra editorial (par con NGR-021), premiada. Año solo visto en Tebeosfera (5-XII-2018)."
+  },
+  {
+    "id": "NGR-023",
+    "segment": "gn",
+    "workTitle": "Mamotreto",
+    "workTitleEs": "Mamotreto",
+    "creators": [
+      "Raúl Cimas"
+    ],
+    "publicationKind": "recopilatorio",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Mamotreto \"Cómics reunidos\"",
+      "publisher": "Blackie Books",
+      "year": 2020,
+      "isbn": "9788418187452",
+      "format": "cartoné",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.polifemo.com/libros/mamotreto-comics-reunidos/279335/",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-mamotreto/9788418187452/11662935",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: editorial Blackie Books, recopilatorio. Dos librerías, con posible origen común de datos. Páginas: 496 en Polifemo, 494 en Casa del Libro. Año de edición 2020; Casa del Libro da lanzamiento 10/03/2021."
+  },
+  {
+    "id": "NGR-024",
+    "segment": "gn",
+    "workTitle": "Black Hole",
+    "workTitleEs": "Agujero negro",
+    "creators": [
+      "Charles Burns"
+    ],
+    "publicationKind": "integral",
+    "volumeLabel": null,
+    "edition": {
+      "title": "Agujero negro",
+      "publisher": "La Cúpula",
+      "year": 2006,
+      "isbn": "9788478337101",
+      "format": "rústica",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.tebeosfera.com/numeros/agujero_negro_2006_la_cupula.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://tebeosfera.com/publicaciones/agujero_negro_2006_la_cupula.html",
+        "sourceType": "tebeosfera",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.casadellibro.com/libro-agujero-negro-obra-completa/9788478337101/1090180",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: editorial La Cúpula, autoría extranjera, integral que recopila doce cuadernos. Mismo ISBN en varias tiradas: Tebeosfera lo toma de la 2.ª edición (III-2007) y Casa del Libro lo fecha en 2013; 2006 es la distribución según Tebeosfera. Título en Casa del Libro: Agujero negro: Obra completa; 368 frente a 372 págs."
+  },
+  {
+    "id": "NGR-025",
+    "segment": "gn",
+    "workTitle": null,
+    "workTitleEs": "El árabe del futuro",
+    "creators": [
+      "Riad Sattouf"
+    ],
+    "publicationKind": "tomo",
+    "volumeLabel": "Tomo 6",
+    "edition": {
+      "title": "El árabe del futuro 6",
+      "publisher": "Salamandra Graphic",
+      "year": 2023,
+      "isbn": "9788418621789",
+      "format": "rústica con solapas",
+      "isReissue": false
+    },
+    "evidence": [
+      {
+        "url": "https://www.penguinlibros.com/mx/comic-y-novela-grafica/335247-libro-el-arabe-del-futuro-6-9788418621789",
+        "sourceType": "editorial",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.agapea.com/Riad-Sattouf/El-arabe-del-futuro-6-9788418621789-i.htm",
+        "sourceType": "libreria",
+        "checkedOn": "2026-11-05",
+        "observed": [
+          "isbn",
+          "publisher",
+          "year",
+          "creators",
+          "title"
+        ]
+      }
+    ],
+    "verification": "verificada",
+    "notes": "Diversidad: editorial Salamandra Graphic, autoría extranjera, reciente. Subtítulo en Penguin: Una juventud en Oriente Medio (1994-2011). La ficha es de la tienda mexicana de Penguin. Fecha: septiembre 2023 en Penguin, 25/05/2023 en Agapea. Título original no observado."
+  }
+]

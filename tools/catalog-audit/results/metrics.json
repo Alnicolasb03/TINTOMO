@@ -1,0 +1,1056 @@
+{
+  "startedAt": "2026-11-05T15:41:27.422Z",
+  "finishedAt": "2026-11-05T16:02:12.931Z",
+  "sampleSize": 83,
+  "userAgent": "ComicAppCatalogAuditBot/0.1 (investigacion local de cobertura, sin web publica) node/22.19.0",
+  "providers": {
+    "openlibrary": {
+      "evaluated": 83,
+      "skipped": 0,
+      "errors": 0,
+      "work": {
+        "hits": 67,
+        "total": 83,
+        "percent": 80.7
+      },
+      "exactEdition": {
+        "hits": 57,
+        "total": 83,
+        "percent": 68.7
+      },
+      "creatorsCorrect": {
+        "hits": 54,
+        "total": 54,
+        "percent": 100
+      },
+      "publisherCorrect": {
+        "hits": 47,
+        "total": 53,
+        "percent": 88.7
+      },
+      "yearCorrect": {
+        "hits": 40,
+        "total": 52,
+        "percent": 76.9
+      },
+      "falsePositives": 16,
+      "duplicates": 0,
+      "conflicts": 19,
+      "bySegment": {
+        "manga": {
+          "evaluated": 21,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 19,
+            "total": 21,
+            "percent": 90.5
+          },
+          "exactEdition": {
+            "hits": 16,
+            "total": 21,
+            "percent": 76.2
+          },
+          "creatorsCorrect": {
+            "hits": 11,
+            "total": 11,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 14,
+            "total": 16,
+            "percent": 87.5
+          },
+          "yearCorrect": {
+            "hits": 14,
+            "total": 16,
+            "percent": 87.5
+          },
+          "falsePositives": 7,
+          "duplicates": 0,
+          "conflicts": 4
+        },
+        "us": {
+          "evaluated": 17,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 12,
+            "total": 17,
+            "percent": 70.6
+          },
+          "exactEdition": {
+            "hits": 11,
+            "total": 17,
+            "percent": 64.7
+          },
+          "creatorsCorrect": {
+            "hits": 10,
+            "total": 10,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 8,
+            "total": 8,
+            "percent": 100
+          },
+          "yearCorrect": {
+            "hits": 8,
+            "total": 8,
+            "percent": 100
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 21,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 15,
+            "total": 21,
+            "percent": 71.4
+          },
+          "exactEdition": {
+            "hits": 11,
+            "total": 21,
+            "percent": 52.4
+          },
+          "creatorsCorrect": {
+            "hits": 15,
+            "total": 15,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 10,
+            "total": 11,
+            "percent": 90.9
+          },
+          "yearCorrect": {
+            "hits": 6,
+            "total": 10,
+            "percent": 60
+          },
+          "falsePositives": 3,
+          "duplicates": 0,
+          "conflicts": 5
+        },
+        "gn": {
+          "evaluated": 24,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 21,
+            "total": 24,
+            "percent": 87.5
+          },
+          "exactEdition": {
+            "hits": 19,
+            "total": 24,
+            "percent": 79.2
+          },
+          "creatorsCorrect": {
+            "hits": 18,
+            "total": 18,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 15,
+            "total": 18,
+            "percent": 83.3
+          },
+          "yearCorrect": {
+            "hits": 12,
+            "total": 18,
+            "percent": 66.7
+          },
+          "falsePositives": 6,
+          "duplicates": 0,
+          "conflicts": 10
+        }
+      },
+      "requests": 32,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": 260,
+      "latencyP95Ms": 927,
+      "measuredAt": "2026-11-05T15:41:27.422Z"
+    },
+    "wikidata": {
+      "evaluated": 83,
+      "skipped": 0,
+      "errors": 0,
+      "work": {
+        "hits": 54,
+        "total": 83,
+        "percent": 65.1
+      },
+      "exactEdition": {
+        "hits": 3,
+        "total": 83,
+        "percent": 3.6
+      },
+      "creatorsCorrect": {
+        "hits": 53,
+        "total": 53,
+        "percent": 100
+      },
+      "publisherCorrect": {
+        "hits": 2,
+        "total": 2,
+        "percent": 100
+      },
+      "yearCorrect": {
+        "hits": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "falsePositives": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "bySegment": {
+        "manga": {
+          "evaluated": 21,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 19,
+            "total": 21,
+            "percent": 90.5
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 21,
+            "percent": 0
+          },
+          "creatorsCorrect": {
+            "hits": 19,
+            "total": 19,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "evaluated": 17,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 8,
+            "total": 17,
+            "percent": 47.1
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 17,
+            "percent": 5.9
+          },
+          "creatorsCorrect": {
+            "hits": 7,
+            "total": 7,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 1,
+            "total": 1,
+            "percent": 100
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 21,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 10,
+            "total": 21,
+            "percent": 47.6
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 21,
+            "percent": 4.8
+          },
+          "creatorsCorrect": {
+            "hits": 10,
+            "total": 10,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 1,
+            "total": 1,
+            "percent": 100
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "evaluated": 24,
+          "skipped": 0,
+          "errors": 0,
+          "work": {
+            "hits": 17,
+            "total": 24,
+            "percent": 70.8
+          },
+          "exactEdition": {
+            "hits": 1,
+            "total": 24,
+            "percent": 4.2
+          },
+          "creatorsCorrect": {
+            "hits": 17,
+            "total": 17,
+            "percent": 100
+          },
+          "publisherCorrect": {
+            "hits": 1,
+            "total": 1,
+            "percent": 100
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        }
+      },
+      "requests": 207,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": 285,
+      "latencyP95Ms": 452,
+      "measuredAt": "2026-11-05T15:41:27.422Z"
+    },
+    "gcd": {
+      "evaluated": 20,
+      "skipped": 63,
+      "errors": 0,
+      "work": {
+        "hits": 3,
+        "total": 20,
+        "percent": 15
+      },
+      "exactEdition": {
+        "hits": 0,
+        "total": 13,
+        "percent": 0
+      },
+      "creatorsCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "publisherCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "yearCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "falsePositives": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "bySegment": {
+        "manga": {
+          "evaluated": 5,
+          "skipped": 16,
+          "errors": 0,
+          "work": {
+            "hits": 1,
+            "total": 5,
+            "percent": 20
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "evaluated": 5,
+          "skipped": 12,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 5,
+          "skipped": 16,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 5,
+            "percent": 0
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "evaluated": 5,
+          "skipped": 19,
+          "errors": 0,
+          "work": {
+            "hits": 2,
+            "total": 5,
+            "percent": 40
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 2,
+            "percent": 0
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        }
+      },
+      "requests": 28,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": 330,
+      "latencyP95Ms": 1342,
+      "measuredAt": "2026-11-05T13:04:07.297Z"
+    },
+    "metron": {
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "work": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEdition": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "creatorsCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "publisherCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "yearCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "falsePositives": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "bySegment": {
+        "manga": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "evaluated": 0,
+          "skipped": 17,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "evaluated": 0,
+          "skipped": 24,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        }
+      },
+      "requests": 0,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    },
+    "googlebooks": {
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "work": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEdition": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "creatorsCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "publisherCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "yearCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "falsePositives": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "bySegment": {
+        "manga": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "evaluated": 0,
+          "skipped": 17,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "evaluated": 0,
+          "skipped": 24,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        }
+      },
+      "requests": 0,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    },
+    "dilve": {
+      "evaluated": 0,
+      "skipped": 83,
+      "errors": 0,
+      "work": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "exactEdition": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "creatorsCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "publisherCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "yearCorrect": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "falsePositives": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "bySegment": {
+        "manga": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "us": {
+          "evaluated": 0,
+          "skipped": 17,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "eu": {
+          "evaluated": 0,
+          "skipped": 21,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        },
+        "gn": {
+          "evaluated": 0,
+          "skipped": 24,
+          "errors": 0,
+          "work": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "exactEdition": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "creatorsCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "publisherCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "yearCorrect": {
+            "hits": 0,
+            "total": 0,
+            "percent": null
+          },
+          "falsePositives": 0,
+          "duplicates": 0,
+          "conflicts": 0
+        }
+      },
+      "requests": 0,
+      "retries": 0,
+      "httpErrors": 0,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    }
+  },
+  "combined": {
+    "references": 83,
+    "work": {
+      "hits": 71,
+      "total": 83,
+      "percent": 85.5
+    },
+    "exactEdition": {
+      "hits": 57,
+      "total": 83,
+      "percent": 68.7
+    }
+  }
+}
