@@ -12,14 +12,18 @@ Actualizado: 2026-11-06.
 - [x] Investigación de APIs y licencias con fuentes citadas, con páginas bloqueadas señaladas en `CAT_01_FUENTES.md`.
 - [ ] Muestra de 100 referencias verificada: 83 verificadas, 13 parciales, 4 pendientes.
 - [x] CAT-01 evaluado con resultados reales y revisión de cierre, sin alcanzar los objetivos.
-- [x] UX-01: Biblioteca, Comunidad y Perfil renovadas con datos locales y probadas en emulador.
+- [x] UX-01: Biblioteca, Comunidad y Perfil renovadas con datos locales y probadas en emulador. Completado como prototipo funcional.
+- [x] UI-02, preparación: auditoría visual en `docs/UI_02_AUDITORIA_VISUAL.md`.
+- [x] UI-02A: propuesta de sistema visual, pantallas y recursos en `docs/UI_02_SISTEMA_VISUAL.md`, `UI_02_PANTALLAS.md` y `UI_02_RECURSOS_IA.md`.
+- [ ] UI-02A: aprobación de producto. UI-02B sin empezar.
 
 ## Estado de gates
 
 - **BOOTSTRAP: SUPERADO.** App ejecutada en emulador Android, cinco pestañas probadas y comprobaciones en verde. Salvedad: Expo Go, sin compilación nativa.
 - **CAT-01: PARCIAL.** Obra 85,5 % (71/83; objetivo 90 %), edición española 68,7 % (57/83; objetivo 75 %), 83 de 100 referencias, y DILVE, Metron y Google Books sin medir. En obras distintas: 57 de 68 (83,8 %).
 
-- **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`. Pendiente de la aprobación definitiva de producto tras la revisión de la barra inferior.
+- **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`. Producto lo da por completado.
+- **UI-02A: PENDIENTE DE APROBACIÓN.** Propuesta entregada. No se ha cambiado diseño ni código, ni se han añadido recursos o dependencias. La barra adaptable está calculada, no prototipada.
 
 ## Última comprobación
 
@@ -47,6 +51,7 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `npm audit` en `tools/catalog-audit/`: 0 avisos.
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono, pantalla de inicio y nombre de la app son provisionales. TINTOMO es el nombre comercial provisional: carpetas, paquetes e identificadores conservan el nombre técnico.
-- Las etiquetas de la barra inferior crecen como máximo un 115 %, aunque el sistema pida más texto, para no recortarse en 360 dp.
+- Las etiquetas de la barra inferior no se recortan, pero en un 360 dp real se quedan en el 107 % aunque el sistema pida 130 % o 200 %. La solución propuesta está en la auditoría de UI-02.
+- Con texto al 200 % hay palabras partidas, texto que se sale de las tarjetas e iniciales fuera del avatar. Detalle en la auditoría de UI-02.
 - Con texto al 130 %, los títulos de las cubiertas generadas de Inicio pueden tocar la trama de puntos.
 - `tsc` depende de los tipos de rutas de `.expo/types`, que genera `expo start`. Tras crear rutas o en un clon limpio, ejecuta Expo una vez antes de `npm run typecheck`.

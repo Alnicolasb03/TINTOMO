@@ -2,6 +2,56 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-06 — UI-02A
+
+Propuesta de sistema visual para aprobación. **No se han modificado componentes, pantallas, recursos ni dependencias.**
+
+### Hecho
+
+- `docs/UI_02_SISTEMA_VISUAL.md`: lectura de la referencia, tokens, tipografía y licencias, portadas, componentes, barra, texto ampliado y etapas.
+- `docs/UI_02_PANTALLAS.md`: Inicio, Biblioteca, Perfil y adaptación de Comunidad.
+- `docs/UI_02_RECURSOS_IA.md`: fichas de producción externa.
+
+### Comprobado
+
+- Licencias y subconjuntos de fuentes en los repositorios oficiales. Falta confirmar glifos con los archivos reales.
+- Contraste de la paleta, calculado. Colores de la referencia, muestreados en la imagen.
+- Sin emulador esta vez: las medidas de la barra son las de la auditoría.
+
+### Cuidado
+
+- La referencia contiene material comercial protegido: no incorporarla a la app ni usarla como entrada de generadores. Está sin seguimiento en Git.
+- El sistema visual sustituye a la auditoría en fondo, escala y portada 2:3 (apartado 13).
+- El reparto entre modos de la barra, los niveles de texto y la posición de la primera fila son cálculos o estimaciones.
+
+### Siguiente paso
+
+Producto debe resolver las decisiones del apartado 14 de `UI_02_SISTEMA_VISUAL.md`. No empezar UI-02B sin autorización.
+
+## Sesión 2026-11-06 — Preparación de UI-02
+
+Producto da UX-01 por completado como prototipo funcional. **UI-02 queda en preparación:** solo auditoría, sin cambios de diseño, código ni dependencias.
+
+### Hecho
+
+- `docs/UI_02_AUDITORIA_VISUAL.md`: inventario, limitaciones, barra adaptable, sistema visual propuesto y estructura para recursos de IA.
+- Hojas de capturas en `docs/capturas/ui-02/`.
+
+### Comprobado
+
+Recorrido real en emulador Pixel_7, Android 16, con Expo Go, a 360 dp con texto al 100 %, 130 % y 200 %: Inicio, Explorar, Biblioteca, Obra, Comunidad y Perfil. Anchos de etiquetas medidos píxel a píxel en las capturas. No se probó TalkBack, teclado, móvil físico, iOS ni tabletas.
+
+### Cuidado
+
+- **`wm density` falsea las medidas:** al 100 %, el texto sale un 12,5 % más pequeño. Para emular 360 dp usar `wm size 945x2100` a densidad nativa. La revisión anterior de la barra usó el método malo; repetida con el bueno, no hay recorte.
+- En un 360 dp real, las etiquetas llegan al 107 %, no al 115 % que dice `tab-label.tsx`. Causa probable, sin confirmar: `adjustsFontSizeToFit` también encoge por la altura de la barra.
+- La barra de dos modos propuesta está calculada, no prototipada.
+- Detener una tarea de `expo start` puede dejar Metro vivo en el puerto 8081: comprobar y cerrar el proceso.
+
+### Siguiente paso
+
+Aprobar con producto las decisiones del apartado 9 de la auditoría. No implementar nada antes.
+
 ## Sesión 2026-11-06 — UX-01
 
 **GATE UX-01: SUPERADO como prototipo local.** Guardado en el commit `43a8564`.
@@ -49,7 +99,7 @@ Las fichas de creadores de cómic (dibujantes, guionistas) son independientes de
 
 ### Siguiente paso sugerido
 
-Aprobar UX-01. No empezar otra fase sin autorización.
+Hecho: UX-01 aprobado. Véase la sesión de UI-02.
 
 ## Sesión 2026-11-05 — Arranque
 
