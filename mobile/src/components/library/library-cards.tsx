@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { GeneratedCover } from '@/components/generated-cover';
+import { CoverArt } from '@/components/cover-art';
 import { ProgressBar, Tag } from '@/components/ui/primitives';
 import type { Edition, Work } from '@/domain/catalog';
 import {
@@ -14,29 +14,30 @@ import {
   type WishlistEntry,
 } from '@/domain/library';
 import { strings } from '@/i18n/es';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, radius, space } from '@/theme/tokens';
 
 const COVER_WIDTH = 68;
 
 function Card({ work, children, label }: { work: Work; children: ReactNode; label: string }) {
   const router = useRouter();
   return (
-    <Pressable
+    <PressArea
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => router.push({ pathname: '/obra/[id]', params: { id: work.id } })}
       style={styles.card}>
-      <GeneratedCover title={work.title} ink={work.ink} width={COVER_WIDTH} showTitle={false} />
+      <CoverArt work={work} width={COVER_WIDTH} showTitle={false} />
       <View style={styles.body}>
-        <AppText variant="title" numberOfLines={2} style={styles.title}>
+        <AppText variant="cardTitle" numberOfLines={2}>
           {work.title}
         </AppText>
-        <AppText variant="muted" numberOfLines={1}>
+        <AppText variant="meta" numberOfLines={1}>
           {work.creators.join(', ')} · {strings.format[work.format]}
         </AppText>
         {children}
       </View>
-    </Pressable>
+    </PressArea>
   );
 }
 
@@ -72,8 +73,8 @@ export function ReadingCard({ log, work, owned, wanted }: ReadingCardProps) {
   return (
     <Card work={work} label={`${work.title}. ${status}. ${ownership}`}>
       <Tag icon={STATUS_ICON[log.status]} label={status} />
-      {showBar ? <ProgressBar ratio={ratio} ink={work.ink} muted={log.status !== 'reading'} /> : null}
-      {detail ? <AppText variant="muted">{detail}</AppText> : null}
+      {showBar ? <ProgressBar ratio={ratio} muted={log.status !== 'reading'} /> : null}
+      {detail ? <AppText variant="meta">{detail}</AppText> : null}
       <View style={styles.tags}>
         <Tag icon={owned ? 'albums-outline' : 'remove-outline'} label={ownership} />
         {wanted ? <Tag icon="bookmark-outline" label={strings.library.wantedTag} tone="alert" /> : null}
@@ -104,7 +105,7 @@ export function CopyCard({ copy, edition, work, readingStatus }: CopyCardProps) 
       <AppText variant="body" numberOfLines={2}>
         {edition.title}
       </AppText>
-      <AppText variant="muted" numberOfLines={1}>
+      <AppText variant="meta" numberOfLines={1}>
         {strings.binding[edition.binding]} · {edition.publisher} · {edition.year}
       </AppText>
       <View style={styles.tags}>
@@ -112,7 +113,7 @@ export function CopyCard({ copy, edition, work, readingStatus }: CopyCardProps) 
         {edition.workIds.length > 1 ? <Tag icon="layers-outline" label={strings.library.collected} /> : null}
         {reading ? <Tag label={reading} /> : null}
       </View>
-      {copy.note ? <AppText variant="muted">{copy.note}</AppText> : null}
+      {copy.note ? <AppText variant="meta">{copy.note}</AppText> : null}
     </Card>
   );
 }
@@ -121,7 +122,7 @@ export function WishCard({ entry, work, edition }: { entry: WishlistEntry; work:
   return (
     <Card work={work} label={`${work.title}. ${strings.library.wantedTag}`}>
       <Tag icon="bookmark-outline" label={strings.library.wantedTag} tone="alert" />
-      <AppText variant="muted" numberOfLines={1}>
+      <AppText variant="meta" numberOfLines={1}>
         {entry.editionId && edition ? edition.title : strings.library.wantedAnyEdition}
       </AppText>
     </Card>
@@ -131,12 +132,11 @@ export function WishCard({ entry, work, edition }: { entry: WishlistEntry; work:
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
-    gap: spacing.md,
-    padding: spacing.sm,
-    backgroundColor: colors.panel,
-    borderRadius: radius.sm,
+    gap: space[4],
+    padding: space[2],
+    backgroundColor: color.bg.surface,
+    borderRadius: radius.control,
   },
-  body: { flex: 1, gap: spacing.xs + 2, justifyContent: 'center' },
-  title: { fontSize: 18, lineHeight: 23 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: spacing.xs },
+  body: { flex: 1, gap: space[2], justifyContent: 'center' },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space[4], rowGap: space[1] },
 });

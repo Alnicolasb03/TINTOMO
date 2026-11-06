@@ -1,13 +1,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useFonts } from 'expo-font';
 import { Tabs } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import type { ComponentProps } from 'react';
+import { useEffect, type ComponentProps } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { TabLabel } from '@/components/ui/tab-label';
 import { strings } from '@/i18n/es';
 import { DemoSessionProvider } from '@/state/demo-session';
-import { colors } from '@/theme/tokens';
+import { fontAssets } from '@/theme/fonts';
+import { useMetricsLog } from '@/theme/layout';
+import { color } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -31,7 +35,20 @@ const DETAIL_ROUTES: readonly string[] = [
   'editar-perfil',
 ];
 
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  // Si una fuente falla, la app sigue con la del sistema: nunca se queda en blanco.
+  const ready = fontsLoaded || fontError !== null;
+  useMetricsLog();
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready]);
+
+  if (!ready) return null;
+
   return (
     <DemoSessionProvider>
       <StatusBar style="light" />
@@ -39,11 +56,11 @@ export default function RootLayout() {
         backBehavior="history"
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: colors.yellow,
-          tabBarInactiveTintColor: colors.paperMuted,
-          tabBarStyle: { backgroundColor: colors.ink, borderTopColor: colors.rule },
+          tabBarActiveTintColor: color.accent.primary,
+          tabBarInactiveTintColor: color.text.secondary,
+          tabBarStyle: { backgroundColor: color.bg.base, borderTopColor: color.line.subtle },
           tabBarLabel: ({ color, children }) => <TabLabel color={String(color)}>{children}</TabLabel>,
-          sceneStyle: { backgroundColor: colors.ink },
+          sceneStyle: { backgroundColor: color.bg.base },
         }}>
         {TAB_ROUTES.map(({ name, title, icon }) => (
           <Tabs.Screen

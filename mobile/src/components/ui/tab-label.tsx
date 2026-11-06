@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 
-import { fonts } from '@/theme/tokens';
+import { fontFamily } from '@/theme/tokens';
 
 /** Mayor aumento con el que «Comunidad» cabe en una pestaña de 72 dp (pantalla de 360 dp). */
 const MAX_TEXT_SCALE = 1.15;
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   label: {
     alignSelf: 'stretch',
     marginHorizontal: -TAB_BUTTON_PADDING,
-    fontFamily: fonts.body,
+    fontFamily: fontFamily.sans,
     fontSize: 11,
     textAlign: 'center',
   },

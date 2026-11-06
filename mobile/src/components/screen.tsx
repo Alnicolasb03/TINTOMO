@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { DemoBanner } from '@/components/demo-banner';
 import { strings } from '@/i18n/es';
-import { colors, CONTENT_MAX_WIDTH, spacing, TOUCH_TARGET } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, CONTENT_MAX_WIDTH, space, TOUCH_TARGET } from '@/theme/tokens';
 
 interface ScreenProps {
   /** Sin título, la pantalla pone su propia cabecera. */
@@ -15,33 +16,37 @@ interface ScreenProps {
   intro?: string;
   /** Muestra el botón de volver en las pantallas de detalle. */
   back?: boolean;
+  /** Sustituye al aviso de demo; debe incluir su propio aviso. */
+  header?: ReactNode;
+  /** Separación entre bloques; por defecto, entre grupos relacionados. */
+  gap?: number;
   children: ReactNode;
 }
 
-export function Screen({ title, intro, back = false, children }: ScreenProps) {
+export function Screen({ title, intro, back = false, header, gap = space[6], children }: ScreenProps) {
   const router = useRouter();
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.content}>
-          <DemoBanner />
+        <View style={[styles.content, { gap }]}>
+          {header ?? <DemoBanner />}
           {back ? (
-            <Pressable
+            <PressArea
               accessibilityRole="button"
               accessibilityLabel={strings.common.back}
               onPress={() => router.back()}
               style={styles.back}>
-              <Ionicons name="chevron-back" size={22} color={colors.paper} />
-              <AppText variant="muted">{strings.common.back}</AppText>
-            </Pressable>
+              <Ionicons name="chevron-back" size={22} color={color.text.primary} />
+              <AppText variant="meta">{strings.common.back}</AppText>
+            </PressArea>
           ) : null}
           {title ? (
-            <View style={styles.header}>
-              <AppText variant="display" accessibilityRole="header">
+            <View style={styles.title}>
+              <AppText variant="screenTitle" accessibilityRole="header">
                 {title}
               </AppText>
-              {intro ? <AppText variant="muted">{intro}</AppText> : null}
+              {intro ? <AppText variant="meta">{intro}</AppText> : null}
             </View>
           ) : null}
           {children}
@@ -52,22 +57,21 @@ export function Screen({ title, intro, back = false, children }: ScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.ink },
+  safe: { flex: 1, backgroundColor: color.bg.base },
   scroll: { alignItems: 'center' },
   content: {
     width: '100%',
     maxWidth: CONTENT_MAX_WIDTH,
-    padding: spacing.md,
-    gap: spacing.lg,
-    paddingBottom: spacing.xxl,
+    padding: space[4],
+    paddingBottom: space[12],
   },
-  header: { gap: spacing.sm },
+  title: { gap: space[2] },
   back: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
     minHeight: TOUCH_TARGET,
-    paddingRight: spacing.md,
-    marginVertical: -spacing.sm,
+    paddingRight: space[4],
+    marginVertical: -space[2],
   },
 });

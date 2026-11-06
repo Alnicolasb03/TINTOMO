@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ReviewCard } from '@/components/community/social-cards';
 import { AppText } from '@/components/app-text';
-import { GeneratedCover } from '@/components/generated-cover';
+import { CoverArt } from '@/components/cover-art';
 import { progressText } from '@/components/library/library-cards';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
@@ -13,7 +13,7 @@ import { copiesOf, progressRatio, readingOf, wantsWork } from '@/domain/library'
 import { exploreFeed } from '@/domain/social';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
-import { spacing } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 export default function WorkScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -39,12 +39,12 @@ export default function WorkScreen() {
   return (
     <Screen back>
       <View style={styles.hero}>
-        <GeneratedCover title={work.title} ink={work.ink} width={120} showTitle={false} />
+        <CoverArt work={work} width={120} showTitle={false} />
         <View style={styles.heroText}>
-          <AppText variant="display" accessibilityRole="header" style={styles.title}>
+          <AppText variant="screenTitle" accessibilityRole="header">
             {work.title}
           </AppText>
-          <AppText variant="muted">{work.creators.join(', ')}</AppText>
+          <AppText variant="meta">{work.creators.join(', ')}</AppText>
           <AppText variant="label">{strings.format[work.format]}</AppText>
         </View>
       </View>
@@ -54,21 +54,21 @@ export default function WorkScreen() {
           <View style={styles.block}>
             <AppText>{strings.readingStatus[log.status]}</AppText>
             {ratio !== null && ratio > 0 && log.status !== 'finished' ? (
-              <ProgressBar ratio={ratio} ink={work.ink} muted={log.status !== 'reading'} />
+              <ProgressBar ratio={ratio} muted={log.status !== 'reading'} />
             ) : null}
-            {detail ? <AppText variant="muted">{detail}</AppText> : null}
+            {detail ? <AppText variant="meta">{detail}</AppText> : null}
           </View>
         ) : (
-          <AppText variant="muted">{strings.work.noReading}</AppText>
+          <AppText variant="meta">{strings.work.noReading}</AppText>
         )}
       </Section>
 
       <Section title={strings.work.yourCopies}>
-        {copies.length === 0 ? <AppText variant="muted">{strings.work.noCopies}</AppText> : null}
+        {copies.length === 0 ? <AppText variant="meta">{strings.work.noCopies}</AppText> : null}
         {copies.map((copy) => (
           <View key={copy.id} style={styles.block}>
             <AppText>{editionIndex.get(copy.editionId)?.title}</AppText>
-            <AppText variant="muted">
+            <AppText variant="meta">
               {copy.medium === 'physical' ? strings.library.physical : strings.library.digital}
             </AppText>
           </View>
@@ -83,7 +83,7 @@ export default function WorkScreen() {
           {editions.map((edition) => (
             <View key={edition.id} style={styles.block}>
               <AppText>{edition.title}</AppText>
-              <AppText variant="muted">
+              <AppText variant="meta">
                 {strings.binding[edition.binding]} · {edition.publisher} · {edition.year}
               </AppText>
             </View>
@@ -92,7 +92,7 @@ export default function WorkScreen() {
       ) : null}
 
       <Section title={strings.work.reviews}>
-        {reviews.length === 0 ? <AppText variant="muted">{strings.work.noReviews}</AppText> : null}
+        {reviews.length === 0 ? <AppText variant="meta">{strings.work.noReviews}</AppText> : null}
         {reviews.map((review) => (
           <ReviewCard key={review.id} review={review} />
         ))}
@@ -102,8 +102,7 @@ export default function WorkScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-end' },
-  heroText: { flex: 1, gap: spacing.xs },
-  title: { fontSize: 28, lineHeight: 34 },
-  block: { gap: spacing.xs },
+  hero: { flexDirection: 'row', gap: space[4], alignItems: 'flex-end' },
+  heroText: { flex: 1, gap: space[1] },
+  block: { gap: space[1] },
 });

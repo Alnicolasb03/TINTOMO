@@ -1,6 +1,6 @@
 # UI-02A — Sistema visual de TINTOMO
 
-Fecha: 2026-11-06. Estado: **propuesta para aprobación**. Ningún componente, pantalla ni dependencia ha cambiado. TINTOMO sigue siendo nombre comercial provisional.
+Fecha: 2026-11-06. Estado: **aprobado por producto; fundamentos implementados en UI-02B1**. TINTOMO sigue siendo nombre comercial provisional.
 
 Documentos relacionados: [pantallas](UI_02_PANTALLAS.md), [recursos de IA](UI_02_RECURSOS_IA.md) y [auditoría](UI_02_AUDITORIA_VISUAL.md). Donde difieran, este documento sustituye a la auditoría; los cambios están en el apartado 13.
 
@@ -368,18 +368,40 @@ Cada etapa acaba con TypeScript, lint, pruebas y emulador. Ninguna empieza sin a
 | Monoespaciada | Quizá en cifras | Eliminada | Causa fallos |
 | Portada | 1:1,41 | 2:3 | Compromiso entre formatos |
 
-## 14. Decisiones antes de UI-02B
+## 14. Estado de las decisiones
 
-1. Aprobar el sistema: paleta, escala tipográfica y portada 2:3.
-2. Tipografía: Newsreader con IBM Plex Sans, o alternativa.
-3. Barra: dos modos, y etiqueta «Social» o mantener «Comunidad».
-4. Mantener «Explorar» o pasar a «Buscar». La búsqueda aún no existe.
-5. Biblioteca: Deseados como tercera vista.
-6. Autorizar la `Stack` raíz, que mueve archivos de `src/app`.
-7. Compilación nativa: instalar un JDK actual o seguir con Expo Go.
-8. Encargo de recursos: prioridad, y si los másteres van al repositorio.
-9. Si `tintomo_referencia_visual.png` entra en Git: contiene material protegido y hoy está sin seguimiento.
-10. Revisión jurídica de recursos de IA, antes de publicar.
+Aprobadas: paleta y tokens, Newsreader con IBM Plex Sans, portada 2:3, navegación Inicio, Explorar, Biblioteca, Social y Perfil, Biblioteca en tres vistas y barra de dos modos.
+
+Pendientes:
+
+1. Autorizar la `Stack` raíz, que mueve archivos de `src/app`.
+2. Compilación nativa: instalar un JDK actual o seguir con Expo Go.
+3. Si los másteres de los recursos van al repositorio.
+4. Si `tintomo_referencia_visual.png` entra en Git: contiene material protegido y hoy está sin seguimiento.
+5. Revisión jurídica de recursos de IA, antes de publicar.
+
+## 15. Implementado en UI-02B1
+
+- `theme/tokens.ts`: color semántico, tipografía, espacio, radios, bordes, interacción y portadas. `theme/fonts.ts` y `theme/layout.ts`.
+- Las etapas del apartado 12 se reagrupan: B1 incluye fundamentos, `CoverArt`, manifiesto e Inicio. B2 es la barra.
+
+Diferencias con la propuesta:
+
+| Tema | Propuesta | Implementado | Motivo |
+|---|---|---|---|
+| Estante | 4 columnas, 76 dp | 3,6 columnas, 88 dp a 360 dp | Más protagonismo y la portada siguiente asoma |
+| Portada en fila | `cover.sm`, 56 dp | `coverSize.row`, 72 dp; 56 con texto máximo | Más protagonismo |
+| Destacado | Imagen a sangre | Panel con tres portadas | No hay arte aprobado |
+| Título de la cubierta | Texto | Dibujo, sin escalar con el sistema | Evita solapes; el título real va como texto |
+| Iniciales del avatar | Igual | Igual | Dibujo; el nombre va al lado |
+
+El aviso de demo sigue en el banner en el resto de pantallas; en Inicio pasa a la cabecera y al pie.
+
+### Chino, japonés y coreano
+
+Newsreader e IBM Plex Sans no incluyen esos glifos (comprobado en sus tablas). No se añade ninguna fuente: cuando falta un carácter, el sistema lo dibuja con su propia fuente. Comprobado en Android 16 con un texto de muestra en chino, japonés y coreano; las capturas muestran que la línea sigue siendo legible, con otra familia.
+
+Si se traduce la interfaz a esos idiomas, se decidirá por idioma con `fontFamily` condicionado al locale. Candidatas: familia Noto CJK, pendiente de verificar licencia y peso. Riesgos a vigilar: dispositivos antiguos sin esa fuente, y variantes regionales del mismo carácter.
 
 ## Fuentes
 

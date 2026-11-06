@@ -9,7 +9,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { exploreFeed, followingFeed } from '@/domain/social';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
-import { spacing } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 type CommunityView = 'following' | 'explore';
 
@@ -52,4 +52,4 @@ export default function CommunityScreen() {
   );
 }
 
-const styles = StyleSheet.create({ feed: { gap: spacing.md } });
+const styles = StyleSheet.create({ feed: { gap: space[4] } });

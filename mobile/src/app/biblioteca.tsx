@@ -27,7 +27,7 @@ import {
 } from '@/domain/library';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
-import { spacing } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 type LibraryView = 'readings' | 'collection';
 
@@ -120,7 +120,7 @@ function Collection({ format, onFormatChange }: ViewProps) {
       </View>
       <FilterChips options={options} value={filter} onChange={setFilter} />
       <FilterChips options={FORMAT_OPTIONS} value={format} onChange={onFormatChange} />
-      {filter === 'wanted' ? <AppText variant="muted">{strings.library.wantedHint}</AppText> : null}
+      {filter === 'wanted' ? <AppText variant="meta">{strings.library.wantedHint}</AppText> : null}
       <View style={styles.cards}>
         {filter === 'wanted'
           ? wanted.map((entry) => {
@@ -174,6 +174,6 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
-  counters: { flexDirection: 'row', gap: spacing.sm },
-  cards: { gap: spacing.md },
+  counters: { flexDirection: 'row', gap: space[2] },
+  cards: { gap: space[4] },
 });

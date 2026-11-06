@@ -10,7 +10,7 @@ Pendientes: nombre y registro de marca, fuentes/licencias del catálogo, MVP det
 
 - Expo SDK 58: versión instalada por el generador oficial y `latest` en npm. Funciona en emulador con Expo Go 58.0.5.
 - Pestañas con `Tabs` de Expo Router en lugar de la plantilla `NativeTabs`: un solo componente para Android y web, sin duplicar código.
-- Tipografía del sistema (serif, sans y mono): evita dependencias de fuentes hasta definir la marca.
+- Tipografía del sistema (serif, sans y mono): evita dependencias de fuentes hasta definir la marca. Sustituida en UI-02B1.
 - Cubiertas tipográficas generadas: la interfaz no depende de ninguna portada con derechos.
 - Se eliminaron de `mobile/` archivos y dependencias de ejemplo de la plantilla recién generada; no se tocó ningún archivo previo del proyecto.
 - `catalog-audit` sin dependencias de ejecución: usa `fetch` y `node:test`.
@@ -40,6 +40,31 @@ Técnicas:
 - Las etiquetas de la barra inferior crecen como máximo un 115 %, para que las cinco midan lo mismo y quepan en 360 dp. El texto del resto de la app sigue el tamaño del sistema. Los iconos y los nombres para lectores de pantalla no cambian.
 - Detalles fuera de las pestañas como rutas ocultas de `Tabs`, con `tabBarItemStyle: display none`. `href: null` redirige a la primera pestaña en Expo Router 58. Una `Stack` raíz con grupo `(tabs)` sería más limpia, pero exige mover archivos.
 - Avatar generado por iniciales y color: no se añadió selector de fotos para no incorporar dependencias ni almacenamiento.
+
+## Decisiones de UI-02 (2026-11-06)
+
+Aprobadas por producto:
+
+- Dirección «imprenta nocturna»: elegante, oscura y editorial, con los tokens de `UI_02_SISTEMA_VISUAL.md`.
+- Newsreader para títulos y elementos editoriales; IBM Plex Sans para interfaz y lectura funcional.
+- Portadas en proporción 2:3.
+- Navegación futura: Inicio, Explorar, Biblioteca, Social y Perfil. Aún sin aplicar.
+- Biblioteca futura: Mis lecturas, Mi colección y Deseados. Aún sin aplicar.
+- Barra futura adaptable: todas las etiquetas si es posible; solo la activa si el texto lo exige.
+- Las fichas de autores y creadores son independientes de los perfiles de usuario.
+- Los recursos de IA se incorporarán después: seis cubiertas, una cabecera y dos avatares.
+
+Técnicas de UI-02B1:
+
+- Tipografía del sistema sustituida por archivos oficiales sin modificar, en `mobile/assets/fonts/`, con licencia OFL 1.1 y procedencia. Carga con `useFonts`; si falla, la app sigue con la fuente del sistema.
+- Instancias estáticas de Newsreader a 16 pt para todos los títulos: un solo tamaño óptico, por peso de archivo.
+- Tokens antiguos retirados en toda la app: las demás pantallas heredan color, fuente y tamaños sin rediseñarse.
+- Sin topes de texto en Inicio. Título de cubierta e iniciales de avatar no escalan porque son dibujos; el texto real va aparte. `TabLabel` conserva su tope hasta B2.
+- `PressArea` centraliza la respuesta táctil de todo lo pulsable.
+- Manifiesto vacío a propósito. Un recurso de IA nunca puede ser portada de una obra real: lo impide `validateAsset`.
+- La selección editorial de Inicio es una lista demo fijada y lo dice en pantalla.
+- Trabajo en la rama `ui-02b1-fundamentos`, con la etiqueta `hito-ui-02a` como punto de recuperación. `main` no cambia.
+- `EXPO_PUBLIC_DEBUG_METRICS=1` registra el tamaño y la escala que ve React Native.
 
 ## Pendientes tras CAT-01
 

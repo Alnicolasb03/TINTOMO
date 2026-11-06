@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
   ActivityItem,
@@ -9,7 +9,8 @@ import {
   VisibilityPicker,
 } from '@/components/community/social-cards';
 import { AppText } from '@/components/app-text';
-import { GeneratedCover, dotSize } from '@/components/generated-cover';
+import { CoverArt } from '@/components/cover-art';
+import { dotSize } from '@/components/generated-cover';
 import { Section } from '@/components/section';
 import { Avatar } from '@/components/ui/avatar';
 import { Button, EmptyState, StatCounter, Tag } from '@/components/ui/primitives';
@@ -29,8 +30,10 @@ import {
 } from '@/domain/social';
 import { strings } from '@/i18n/es';
 import { decimal } from '@/i18n/format';
+import { artFor } from '@/visual/art';
 import { useDemoSession } from '@/state/demo-session';
-import { colors, CONTENT_MAX_WIDTH, spacing, TOUCH_TARGET, type InkName } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, CONTENT_MAX_WIDTH, space, TOUCH_TARGET, type InkName } from '@/theme/tokens';
 
 type ProfileTab = 'reviews' | 'lists' | 'activity';
 
@@ -41,7 +44,10 @@ const TABS: readonly { value: ProfileTab; label: string }[] = [
 ];
 
 /** Cabecera opcional generada: una banda de trama con la tinta de la persona. */
-function ProfileBanner({ ink }: { ink: InkName }) {
+function ProfileBanner({ ink, userId }: { ink: InkName; userId: string }) {
+  const art = artFor('banner', userId);
+  if (art) return <Image source={art.source} resizeMode="cover" style={styles.banner} accessibilityElementsHidden />;
+
   return (
     <View style={styles.banner} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {Array.from({ length: 6 }, (_, row) => (
@@ -55,7 +61,7 @@ function ProfileBanner({ ink }: { ink: InkName }) {
                     width: size,
                     height: size,
                     borderRadius: size / 2,
-                    backgroundColor: colors[ink],
+                    backgroundColor: color.ink[ink],
                     opacity: 0.55,
                   }}
                 />
@@ -73,8 +79,8 @@ function Favorites({ profile, isOwner }: { profile: UserProfile; isOwner: boolea
   const { data } = useDemoSession();
   const { width } = useWindowDimensions();
   const works = favoriteWorks(data, profile);
-  const available = Math.min(width, CONTENT_MAX_WIDTH) - spacing.md * 2;
-  const coverWidth = Math.floor((available - spacing.sm * (MAX_FAVORITES - 1)) / MAX_FAVORITES);
+  const available = Math.min(width, CONTENT_MAX_WIDTH) - space[4] * 2;
+  const coverWidth = Math.floor((available - space[2] * (MAX_FAVORITES - 1)) / MAX_FAVORITES);
 
   return (
     <Section title={isOwner ? strings.profile.ownFavorites : strings.profile.favorites}>
@@ -83,20 +89,20 @@ function Favorites({ profile, isOwner }: { profile: UserProfile; isOwner: boolea
       ) : (
         <View style={styles.favorites}>
           {works.map((work, index) => (
-            <Pressable
+            <PressArea
               key={work.id}
               accessibilityRole="button"
               accessibilityLabel={`${index + 1}. ${work.title}`}
               onPress={() => router.push({ pathname: '/obra/[id]', params: { id: work.id } })}
               style={[styles.favorite, { width: coverWidth }]}>
-              <GeneratedCover title={work.title} ink={work.ink} width={coverWidth} showTitle={false} />
+              <CoverArt work={work} width={coverWidth} showTitle={false} />
               <AppText variant="label" style={styles.rank}>
                 {index + 1}
               </AppText>
-              <AppText variant="muted" numberOfLines={2} maxFontSizeMultiplier={1.1} style={styles.favoriteTitle}>
+              <AppText variant="meta" numberOfLines={2} maxFontSizeMultiplier={1.1} style={styles.favoriteTitle}>
                 {work.title}
               </AppText>
-            </Pressable>
+            </PressArea>
           ))}
         </View>
       )}
@@ -128,10 +134,10 @@ export function ProfileView({ profile }: { profile: UserProfile }) {
   return (
     <>
       <View style={styles.identity}>
-        {profile.showHeader ? <ProfileBanner ink={profile.ink} /> : null}
+        {profile.showHeader ? <ProfileBanner ink={profile.ink} userId={profile.id} /> : null}
         <View style={[styles.identityRow, profile.showHeader && styles.overlap]}>
           <View style={styles.avatarRing}>
-            <Avatar name={profile.displayName} ink={profile.ink} size={84} />
+            <Avatar name={profile.displayName} ink={profile.ink} userId={profile.id} size={84} />
           </View>
           {isOwner ? (
             <Button
@@ -150,17 +156,17 @@ export function ProfileView({ profile }: { profile: UserProfile }) {
           )}
         </View>
         <View style={styles.names}>
-          <AppText variant="display" accessibilityRole="header">
+          <AppText variant="screenTitle" accessibilityRole="header">
             {profile.displayName}
           </AppText>
           <AppText variant="label">@{profile.handle}</AppText>
         </View>
         <AppText>{profile.bio}</AppText>
         <View style={styles.follows}>
-          <AppText variant="muted">
+          <AppText variant="meta">
             <AppText variant="body">{followers}</AppText> {strings.profile.followers(followers)}
           </AppText>
-          <AppText variant="muted">
+          <AppText variant="meta">
             <AppText variant="body">{followingIds(data, profile.id).length}</AppText>{' '}
             {strings.profile.followingCount}
           </AppText>
@@ -179,21 +185,21 @@ export function ProfileView({ profile }: { profile: UserProfile }) {
             label={strings.profile.average}
           />
         </View>
-        {!isOwner ? <AppText variant="muted">{strings.profile.publicOnly}</AppText> : null}
+        {!isOwner ? <AppText variant="meta">{strings.profile.publicOnly}</AppText> : null}
       </View>
 
       {collectionOpen ? (
-        <Pressable
+        <PressArea
           accessibilityRole="button"
           accessibilityLabel={strings.profile.collection}
           onPress={() => router.push({ pathname: '/coleccion/[handle]', params: { handle: profile.handle } })}
           style={styles.collection}>
-          <AppText variant="title">{strings.profile.collection}</AppText>
+          <AppText variant="sectionTitle">{strings.profile.collection}</AppText>
           <Tag
             icon={profile.collectionVisibility === 'public' ? 'globe-outline' : 'lock-closed-outline'}
             label={collectionNote}
           />
-        </Pressable>
+        </PressArea>
       ) : null}
 
       <SegmentedControl options={TABS} value={tab} onChange={setTab} />
@@ -210,7 +216,7 @@ export function ProfileView({ profile }: { profile: UserProfile }) {
               footer={
                 isOwner ? (
                   <VisibilityPicker
-                    subject={`reseña ${review.id}`}
+                    subject={strings.profile.reviewOf(data.works.find((work) => work.id === review.workId)?.title ?? '')}
                     value={review.visibility}
                     onChange={(value) => setReviewVisibility(review.id, value)}
                   />
@@ -256,32 +262,32 @@ export function ProfileView({ profile }: { profile: UserProfile }) {
 }
 
 const styles = StyleSheet.create({
-  identity: { gap: spacing.md },
-  banner: { height: 96, overflow: 'hidden', backgroundColor: colors.panel, marginHorizontal: -spacing.md },
+  identity: { gap: space[4] },
+  banner: { height: 96, overflow: 'hidden', backgroundColor: color.bg.surface, marginHorizontal: -space[4] },
   bannerRow: { flexDirection: 'row' },
   bannerCell: { width: 16, height: 16, alignItems: 'center', justifyContent: 'center' },
   identityRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    gap: spacing.md,
+    gap: space[4],
   },
   overlap: { marginTop: -52 },
-  avatarRing: { padding: 4, backgroundColor: colors.ink, borderRadius: 50 },
-  names: { gap: spacing.xs },
-  follows: { flexDirection: 'row', gap: spacing.lg },
-  favorites: { flexDirection: 'row', gap: spacing.sm },
-  favorite: { gap: spacing.xs },
-  rank: { color: colors.yellow },
+  avatarRing: { padding: 4, backgroundColor: color.bg.base, borderRadius: 50 },
+  names: { gap: space[1] },
+  follows: { flexDirection: 'row', gap: space[6] },
+  favorites: { flexDirection: 'row', gap: space[2] },
+  favorite: { gap: space[1] },
+  rank: { color: color.accent.primary },
   favoriteTitle: { fontSize: 11, lineHeight: 14 },
-  stats: { gap: spacing.sm },
-  statRow: { flexDirection: 'row', gap: spacing.sm },
+  stats: { gap: space[2] },
+  statRow: { flexDirection: 'row', gap: space[2] },
   collection: {
     minHeight: TOUCH_TARGET,
-    gap: spacing.xs,
-    padding: spacing.md,
-    backgroundColor: colors.panel,
+    gap: space[1],
+    padding: space[4],
+    backgroundColor: color.bg.surface,
     borderLeftWidth: 3,
-    borderLeftColor: colors.cyan,
+    borderLeftColor: color.ink.cyan,
   },
 });

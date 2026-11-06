@@ -196,10 +196,10 @@ describe('Perfil', () => {
     const text = /Cada mapa cuenta algo/;
     expect(screen.getAllByText(text)).toHaveLength(2);
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Solo yo: reseña r1' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Solo yo: reseña de La cartógrafa de tinta' }));
 
     expect(screen.getAllByText(text)).toHaveLength(1);
-    expect(within(screen.getByRole('radio', { name: 'Solo yo: reseña r1' })).getByText('Solo yo')).toBeTruthy();
+    expect(within(screen.getByRole('radio', { name: 'Solo yo: reseña de La cartógrafa de tinta' })).getByText('Solo yo')).toBeTruthy();
   });
 
 });

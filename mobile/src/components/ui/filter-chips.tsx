@@ -1,7 +1,8 @@
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, radius, space } from '@/theme/tokens';
 
 interface FilterChipsProps<T extends string> {
   options: readonly { value: T; label: string; count?: number }[];
@@ -20,7 +21,7 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
         const selected = option.value === value;
         const hasCount = option.count !== undefined;
         return (
-          <Pressable
+          <PressArea
             key={option.value}
             accessibilityRole="button"
             accessibilityState={{ selected }}
@@ -28,11 +29,11 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
             onPress={() => onChange(option.value)}
             hitSlop={{ top: 4, bottom: 4 }}
             style={[styles.chip, selected && styles.chipSelected]}>
-            <AppText variant="muted" style={selected ? styles.selectedText : styles.text}>
+            <AppText variant="meta" style={selected ? styles.selectedText : styles.text}>
               {option.label}
               {hasCount ? `  ${option.count}` : ''}
             </AppText>
-          </Pressable>
+          </PressArea>
         );
       })}
     </ScrollView>
@@ -40,16 +41,16 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm },
+  row: { gap: space[2] },
   chip: {
     minHeight: 40,
     justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.pill,
+    paddingHorizontal: space[4],
+    borderRadius: radius.full,
     borderWidth: 1,
-    borderColor: colors.rule,
+    borderColor: color.line.subtle,
   },
-  chipSelected: { backgroundColor: colors.paper, borderColor: colors.paper },
-  text: { color: colors.paper },
-  selectedText: { color: colors.ink },
+  chipSelected: { backgroundColor: color.text.primary, borderColor: color.text.primary },
+  text: { color: color.text.primary },
+  selectedText: { color: color.bg.base },
 });

@@ -9,7 +9,7 @@ import { copiesOf, readingOf, worksOfCopy } from '@/domain/library';
 import { canViewCollection } from '@/domain/social';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
-import { spacing } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 export default function UserCollectionScreen() {
   const { handle } = useLocalSearchParams<{ handle: string }>();
@@ -51,4 +51,4 @@ export default function UserCollectionScreen() {
   );
 }
 
-const styles = StyleSheet.create({ cards: { gap: spacing.md } });
+const styles = StyleSheet.create({ cards: { gap: space[4] } });

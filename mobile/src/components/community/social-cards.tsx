@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { GeneratedCover } from '@/components/generated-cover';
+import { CoverArt } from '@/components/cover-art';
 import { Avatar } from '@/components/ui/avatar';
 import { Button, RatingStars, Tag, type IconName } from '@/components/ui/primitives';
 import { byId } from '@/domain/catalog';
@@ -12,7 +12,8 @@ import { SELECTABLE_VISIBILITY, type Visibility } from '@/domain/visibility';
 import { strings } from '@/i18n/es';
 import { shortDate } from '@/i18n/format';
 import { useDemoSession } from '@/state/demo-session';
-import { colors, radius, spacing, TOUCH_TARGET } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, radius, space, TOUCH_TARGET } from '@/theme/tokens';
 
 const VISIBILITY_ICON: Record<Visibility, IconName> = {
   public: 'globe-outline',
@@ -31,7 +32,7 @@ export function VisibilityPicker({ value, onChange, subject }: { value: Visibili
       {SELECTABLE_VISIBILITY.map((option) => {
         const selected = option === value;
         return (
-          <Pressable
+          <PressArea
             key={option}
             accessibilityRole="radio"
             accessibilityLabel={`${strings.visibility[option]}: ${subject}`}
@@ -39,7 +40,7 @@ export function VisibilityPicker({ value, onChange, subject }: { value: Visibili
             onPress={() => onChange(option)}
             style={[styles.pickerOption, selected && styles.pickerSelected]}>
             <Tag icon={VISIBILITY_ICON[option]} label={strings.visibility[option]} />
-          </Pressable>
+          </PressArea>
         );
       })}
     </View>
@@ -49,22 +50,22 @@ export function VisibilityPicker({ value, onChange, subject }: { value: Visibili
 export function PersonLine({ profile, meta }: { profile: UserProfile; meta?: string }) {
   const router = useRouter();
   return (
-    <Pressable
+    <PressArea
       accessibilityRole="button"
       accessibilityLabel={`${profile.displayName}, @${profile.handle}`}
       onPress={() => router.push({ pathname: '/usuario/[handle]', params: { handle: profile.handle } })}
       style={styles.person}>
-      <Avatar name={profile.displayName} ink={profile.ink} size={36} />
+      <Avatar name={profile.displayName} ink={profile.ink} userId={profile.id} size={36} />
       <View style={styles.personText}>
         <AppText variant="body" numberOfLines={1}>
           {profile.displayName}
         </AppText>
-        <AppText variant="muted" numberOfLines={1}>
+        <AppText variant="meta" numberOfLines={1}>
           @{profile.handle}
           {meta ? ` · ${meta}` : ''}
         </AppText>
       </View>
-    </Pressable>
+    </PressArea>
   );
 }
 
@@ -80,7 +81,7 @@ function SpoilerGate({ children }: { children: ReactNode }) {
   }
   return (
     <View style={styles.spoiler}>
-      <AppText variant="muted">{strings.spoiler.warning}</AppText>
+      <AppText variant="meta">{strings.spoiler.warning}</AppText>
       <Button label={strings.spoiler.reveal} icon="eye-outline" onPress={() => setRevealed(true)} />
     </View>
   );
@@ -92,19 +93,19 @@ function WorkLink({ workId, children }: { workId: string; children: ReactNode })
   const work = data.works.find((item) => item.id === workId);
   if (!work) return null;
   return (
-    <Pressable
+    <PressArea
       accessibilityRole="button"
       accessibilityLabel={work.title}
       onPress={() => router.push({ pathname: '/obra/[id]', params: { id: work.id } })}
       style={styles.workLink}>
-      <GeneratedCover title={work.title} ink={work.ink} width={44} showTitle={false} />
+      <CoverArt work={work} width={44} showTitle={false} />
       <View style={styles.workText}>
-        <AppText variant="title" numberOfLines={2} style={styles.workTitle}>
+        <AppText variant="cardTitle" numberOfLines={2}>
           {work.title}
         </AppText>
         {children}
       </View>
-    </Pressable>
+    </PressArea>
   );
 }
 
@@ -156,7 +157,7 @@ export function ListCard({ list, showOwner = true, footer }: ListCardProps) {
   return (
     <View style={styles.card}>
       {showOwner && owner ? <PersonLine profile={owner} meta={shortDate(list.createdOn)} /> : null}
-      <Pressable
+      <PressArea
         accessibilityRole="button"
         accessibilityLabel={list.title}
         onPress={() => router.push({ pathname: '/lista/[id]', params: { id: list.id } })}
@@ -166,14 +167,14 @@ export function ListCard({ list, showOwner = true, footer }: ListCardProps) {
             const work = works.get(id);
             return work ? (
               <View key={id} style={index > 0 && styles.stacked}>
-                <GeneratedCover title={work.title} ink={work.ink} width={52} showTitle={false} />
+                <CoverArt work={work} width={52} showTitle={false} />
               </View>
             ) : null;
           })}
         </View>
-        <AppText variant="title">{list.title}</AppText>
-        <AppText variant="muted">{list.description}</AppText>
-      </Pressable>
+        <AppText variant="sectionTitle">{list.title}</AppText>
+        <AppText variant="meta">{list.description}</AppText>
+      </PressArea>
       <View style={styles.tags}>
         {footer ? null : <VisibilityTag visibility={list.visibility} />}
         <Tag icon="albums-outline" label={strings.list.works(list.workIds.length)} />
@@ -216,47 +217,46 @@ export function ActivityItem({ event, showActor = true }: { event: ActivityEvent
       ) : (
         <AppText variant="label">{date}</AppText>
       )}
-      <AppText variant="muted">{verb}</AppText>
+      <AppText variant="meta">{verb}</AppText>
       {workId ? (
         <WorkLink workId={workId}>{event.type === 'rated' ? <RatingStars rating={event.rating} /> : null}</WorkLink>
       ) : null}
-      {listTitle ? <AppText variant="title">{listTitle}</AppText> : null}
+      {listTitle ? <AppText variant="sectionTitle">{listTitle}</AppText> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    gap: spacing.md,
-    padding: spacing.md,
-    backgroundColor: colors.panel,
-    borderRadius: radius.sm,
+    gap: space[4],
+    padding: space[4],
+    backgroundColor: color.bg.surface,
+    borderRadius: radius.control,
   },
-  person: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: TOUCH_TARGET },
+  person: { flexDirection: 'row', alignItems: 'center', gap: space[2], minHeight: TOUCH_TARGET },
   personText: { flex: 1 },
-  workLink: { flexDirection: 'row', gap: spacing.md, alignItems: 'center', minHeight: TOUCH_TARGET },
-  workText: { flex: 1, gap: spacing.xs },
-  workTitle: { fontSize: 17, lineHeight: 22 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: spacing.xs },
+  workLink: { flexDirection: 'row', gap: space[4], alignItems: 'center', minHeight: TOUCH_TARGET },
+  workText: { flex: 1, gap: space[1] },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space[4], rowGap: space[1] },
   spoiler: {
-    gap: spacing.sm,
-    padding: spacing.md,
-    backgroundColor: colors.ink,
+    gap: space[2],
+    padding: space[4],
+    backgroundColor: color.bg.base,
     borderLeftWidth: 3,
-    borderLeftColor: colors.yellow,
+    borderLeftColor: color.feedback.warning,
   },
-  listBody: { gap: spacing.sm },
+  listBody: { gap: space[2] },
   stack: { flexDirection: 'row' },
-  stacked: { marginLeft: -14, borderLeftWidth: 2, borderLeftColor: colors.panel },
-  picker: { flexDirection: 'row', gap: spacing.sm },
+  stacked: { marginLeft: -14, borderLeftWidth: 2, borderLeftColor: color.bg.surface },
+  picker: { flexDirection: 'row', gap: space[2] },
   pickerOption: {
     flex: 1,
     minHeight: TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: colors.rule,
-    borderRadius: radius.sm,
+    borderColor: color.line.subtle,
+    borderRadius: radius.control,
   },
-  pickerSelected: { borderColor: colors.yellow, backgroundColor: colors.panelRaised },
+  pickerSelected: { borderColor: color.accent.primary, backgroundColor: color.bg.raised },
 });

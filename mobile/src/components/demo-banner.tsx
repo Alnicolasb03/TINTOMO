@@ -2,14 +2,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { strings } from '@/i18n/es';
-import { colors, spacing } from '@/theme/tokens';
+import { color, space } from '@/theme/tokens';
 
 export function DemoBanner() {
   return (
     <View style={styles.banner}>
-      <AppText variant="label" style={styles.text}>
-        {strings.demo}
-      </AppText>
+      <AppText variant="label">{strings.demo}</AppText>
     </View>
   );
 }
@@ -17,8 +15,7 @@ export function DemoBanner() {
 const styles = StyleSheet.create({
   banner: {
     borderLeftWidth: 3,
-    borderLeftColor: colors.yellow,
-    paddingLeft: spacing.sm,
+    borderLeftColor: color.line.control,
+    paddingLeft: space[2],
   },
-  text: { color: colors.yellow },
 });

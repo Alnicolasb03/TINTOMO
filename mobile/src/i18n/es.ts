@@ -7,7 +7,9 @@ export const es = {
     community: 'Comunidad',
     profile: 'Perfil',
   },
+  brand: 'TINTOMO',
   demo: 'DEMO · Datos ficticios, sin conexión a catálogo real',
+  demoShort: 'DEMO',
   common: {
     back: 'Volver',
     all: 'Todo',
@@ -16,10 +18,18 @@ export const es = {
     sessionOnly: 'Los cambios duran hasta cerrar la app: esta demo no guarda nada.',
   },
   home: {
-    title: 'Qué leer esta noche',
     continueReading: 'Sigues leyendo',
     newInSpain: 'Novedades de ejemplo',
+    editorial: 'Para descubrir',
+    editorialKicker: 'Selección editorial de demostración',
+    editorialNote: 'Elegida a mano para esta demo. No es una recomendación personalizada.',
+    coverNote: 'Las cubiertas son tipográficas y provisionales: no son portadas oficiales.',
   },
+  cover: {
+    provisional: (title: string) => `Cubierta provisional de ${title}`,
+  },
+  /** Textos alternativos de los recursos del manifiesto. */
+  art: {} as Record<string, string>,
   explore: {
     title: 'Explorar',
     intro: 'La búsqueda real llegará cuando el catálogo esté validado.',
@@ -132,6 +142,7 @@ export const es = {
     foreignCollection: 'Comparte su colección',
     notFound: 'Este perfil no existe en la demo.',
     avatarOf: (name: string) => `Avatar de ${name}`,
+    reviewOf: (title: string) => `reseña de ${title}`,
   },
   collection: {
     title: (name: string) => `Colección de ${name}`,

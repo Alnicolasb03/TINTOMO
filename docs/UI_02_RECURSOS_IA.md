@@ -24,6 +24,20 @@ Completa la estructura del apartado 8 de [UI_02_AUDITORIA_VISUAL.md](UI_02_AUDIT
 
 «Imprenta nocturna»: tinta, papel envejecido, trama de cuatricromía y luz de lámpara. Dramática y editorial, de grano visible, con variedad de estilos por formato para que las obras demo no parezcan salidas de la misma mano.
 
+## Primera tanda y cómo se incorpora
+
+Producto ha previsto **seis cubiertas, una cabecera y dos avatares**. La interfaz ya está lista en `mobile/src/visual/`: el manifiesto está vacío porque no existe ninguna imagen.
+
+Propuesta para la primera tanda, por visibilidad en Inicio y Perfil:
+
+| Pieza | Sujeto |
+|---|---|
+| Cubiertas | d3 El último tranvía de Kōfu, d8 Noche de grúas, d1 La cartógrafa de tinta, d2 Mareas de óxido, d5 Faro de papel, d9 El herbario mudo |
+| Cabecera | u1 Inés Arrieta |
+| Avatares | u1 Inés Arrieta y u2 Bruno Salas |
+
+Para incorporar una pieza: copiarla a `mobile/assets/visual/<rol>/`, añadir su entrada con `require` estático y `subject` en `manifest.ts`, y el texto alternativo en `strings.art`. `CoverArt`, `Avatar` y la cabecera de perfil la muestran solos. Un recurso sin aprobar, sin procedencia, o con arte original sobre una obra real se ignora, y una prueba lo marca.
+
 ## 2. Resumen y prioridad
 
 | Prioridad | Grupo | Piezas | Necesario para |
@@ -205,7 +219,7 @@ mobile/src/visual/art.ts        getArt(id) → imagen, medidas y punto focal
 - `expo-image` añadiría caché y transiciones cuando lleguen imágenes remotas. No hace falta para recursos locales.
 - Una prueba comprobará que cada recurso tiene ficha completa, texto alternativo si lo necesita, y estado aprobado.
 
-Campos de la ficha: `id`, `role`, `source`, `width`, `height`, `focalPoint`, `altKey`, `provenance` (herramienta, versión, fecha, autoría, encargo, retoques, revisión de similitud y de condiciones) y `status`.
+Campos implementados: `id`, `role`, `subject`, `source`, `width`, `height`, `altKey`, `provenance` (origen, autoría, herramienta, revisión de derechos y de similitud) y `status`. El punto focal y el resto del registro se añadirán cuando se usen.
 
 ## 7. Cautelas legales
 

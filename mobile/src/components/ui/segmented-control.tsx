@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { colors, spacing, TOUCH_TARGET } from '@/theme/tokens';
+import { PressArea } from '@/components/ui/press-area';
+import { color, space, TOUCH_TARGET } from '@/theme/tokens';
 
 interface SegmentedControlProps<T extends string> {
   options: readonly { value: T; label: string }[];
@@ -15,7 +16,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
       {options.map((option) => {
         const selected = option.value === value;
         return (
-          <Pressable
+          <PressArea
             key={option.value}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
@@ -24,7 +25,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
             <AppText variant="body" style={selected ? styles.selectedText : undefined}>
               {option.label}
             </AppText>
-          </Pressable>
+          </PressArea>
         );
       })}
     </View>
@@ -32,7 +33,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 }
 
 const styles = StyleSheet.create({
-  switcher: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.rule },
+  switcher: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: color.line.subtle },
   option: {
     flex: 1,
     minHeight: TOUCH_TARGET,
@@ -41,8 +42,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
     marginBottom: -1,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: space[2],
   },
-  optionSelected: { borderBottomColor: colors.yellow },
-  selectedText: { color: colors.yellow },
+  optionSelected: { borderBottomColor: color.accent.primary },
+  selectedText: { color: color.accent.primary },
 });

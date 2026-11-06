@@ -2,6 +2,36 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-06 — UI-02B1
+
+**GATE UI-02B1: SUPERADO** en emulador con Expo Go. Rama `ui-02b1-fundamentos`; `main` sigue en `986e460`. Etiqueta `hito-ui-02a` antes de tocar código.
+
+### Hecho
+
+- Documentación UI-02A guardada en `6003c37`.
+- `theme/tokens.ts` rehecho; `theme/fonts.ts` y `theme/layout.ts` nuevos. Todo el código migrado: no queda ningún token antiguo.
+- Fuentes en `mobile/assets/fonts/`, con licencias y procedencia.
+- Nuevos: `CoverArt`, `PressArea`, `Shelf`, `AppHeader`, `WorkTile`, `ProgressRow`, `EditorialFeature`, `visual/manifest.ts` y `visual/art.ts`.
+- Modificados: `GeneratedCover`, `Avatar`, `Screen`, `Section`, primitivas e Inicio. Biblioteca, Comunidad, Perfil y secundarias solo heredan tokens y fuentes. Sin mover rutas.
+
+### Comprobado
+
+TypeScript, lint, `expo-doctor` 20 de 20, 71 de 71 pruebas y bundle Android.
+
+React Native informó 360,0×730,7 y 411,4×838,5 dp, densidad 2,625, con texto a 1, 1,3 y 2. Capturas de Inicio en las seis combinaciones. A 360 dp (100 % y 200 %) y 411 dp (100 %): Sigues leyendo y Novedades abren la obra, la selección editorial abre la lista, y las otras cuatro pestañas cargan. Pulsables de la primera pantalla de Inicio, 49 dp o más de alto y 56 de ancho. Estado pulsado y caracteres vistos en pantalla; sin `FATAL` en logcat.
+
+No probado: TalkBack, móvil físico, iOS, compilación nativa, error real de carga de fuentes, ni imágenes reales en `CoverArt` (solo pruebas automáticas con un recurso simulado).
+
+### Cuidado
+
+- Para repetir medidas: `EXPO_PUBLIC_DEBUG_METRICS=1 npx expo start`, y `wm size 945x2100` para 360 dp. Con Expo Go hay que relanzar para ver cambios de tamaño.
+- `taskstop` puede dejar Metro vivo: comprueba el puerto. Si está ocupado, usa otro con `--port`.
+- Textos largos en la terminal fallan: usar archivos.
+
+### Siguiente paso
+
+Revisar Inicio con producto. B2 (barra) no empieza sin autorización; incluye cambiar la etiqueta a Social.
+
 ## Sesión 2026-11-06 — UI-02A
 
 Propuesta de sistema visual para aprobación. **No se han modificado componentes, pantallas, recursos ni dependencias.**

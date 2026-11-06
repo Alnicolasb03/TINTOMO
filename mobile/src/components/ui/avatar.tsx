@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-import { AppText } from '@/components/app-text';
 import { strings } from '@/i18n/es';
-import { colors, type InkName } from '@/theme/tokens';
+import { color, fontFamily, type InkName } from '@/theme/tokens';
+import { artFor } from '@/visual/art';
 
 function initials(name: string): string {
   return name
@@ -12,8 +12,32 @@ function initials(name: string): string {
     .join('');
 }
 
-/** Avatar generado. La fotografía llegará con las cuentas reales. */
-export function Avatar({ name, ink, size = 40 }: { name: string; ink: InkName; size?: number }) {
+interface AvatarProps {
+  name: string;
+  ink: InkName;
+  /** Permite resolver una imagen aprobada del manifiesto. */
+  userId?: string;
+  size?: number;
+}
+
+/**
+ * Imagen aprobada o, si no hay, iniciales. Las iniciales son un dibujo que escala con
+ * el círculo: el nombre real siempre va al lado y en la etiqueta accesible.
+ */
+export function Avatar({ name, ink, userId, size = 40 }: AvatarProps) {
+  const art = userId ? artFor('avatar', userId) : null;
+  if (art) {
+    return (
+      <Image
+        source={art.source}
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={strings.profile.avatarOf(name)}
+        style={{ width: size, height: size, borderRadius: size / 2 }}
+      />
+    );
+  }
+
   return (
     <View
       accessible
@@ -21,15 +45,18 @@ export function Avatar({ name, ink, size = 40 }: { name: string; ink: InkName; s
       accessibilityLabel={strings.profile.avatarOf(name)}
       style={[
         styles.avatar,
-        { width: size, height: size, borderRadius: size / 2, backgroundColor: colors[ink] },
+        { width: size, height: size, borderRadius: size / 2, backgroundColor: color.ink[ink] },
       ]}>
-      <AppText variant="title" style={{ color: colors.ink, fontSize: size * 0.38, lineHeight: size * 0.5 }}>
+      <Text
+        allowFontScaling={false}
+        style={[styles.initials, { fontSize: size * 0.38, lineHeight: size * 0.5 }]}>
         {initials(name)}
-      </AppText>
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   avatar: { alignItems: 'center', justifyContent: 'center' },
+  initials: { fontFamily: fontFamily.serifSemiBold, color: color.text.onAccent },
 });
