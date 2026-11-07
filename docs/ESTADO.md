@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-06.
+Actualizado: 2026-11-07.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -17,7 +17,8 @@ Actualizado: 2026-11-06.
 - [x] UI-02A: propuesta de sistema visual, pantallas y recursos en `docs/UI_02_SISTEMA_VISUAL.md`, `UI_02_PANTALLAS.md` y `UI_02_RECURSOS_IA.md`.
 - [x] UI-02A: aprobada por producto.
 - [x] UI-02B1: fundamentos, tipografías, componentes esenciales e Inicio.
-- [ ] UI-02B2: barra adaptable. Sin empezar.
+- [x] UI-02B2: `Stack` raíz, grupo `(tabs)` y barra adaptable de dos modos. Detalle en `docs/UI_02B2_NAVEGACION.md`.
+- [ ] UI-02B3: sin empezar; necesita autorización.
 
 ## Estado de gates
 
@@ -26,7 +27,8 @@ Actualizado: 2026-11-06.
 
 - **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`. Producto lo da por completado.
 - **UI-02A: APROBADO.**
-- **UI-02B1: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: TalkBack y móvil físico sin probar. Rama `ui-02b1-fundamentos`, sin fusionar en `main`. Capturas en `docs/capturas/ui-02b1/`.
+- **UI-02B1: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: TalkBack y móvil físico sin probar. Fusionado en `main` por fast-forward (`ca1d3a1`). Capturas en `docs/capturas/ui-02b1/`.
+- **UI-02B2: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: recorrido de TalkBack no ejecutado (ignora la entrada inyectada por `adb`), sin móvil físico ni iOS. Rama `ui-02b2-navegacion`, sin fusionar. Capturas en `docs/capturas/ui-02b2/`.
 
 ## Última comprobación
 
@@ -34,10 +36,10 @@ Actualizado: 2026-11-06.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 71 de 71 |
+| `mobile/` | `npm test` | 79 de 79 |
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
-| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Inicio comprobado en UI-02B1; véase `HANDOFF.md` |
+| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Navegación y barra en seis combinaciones, sin fallos; véase `UI_02B2_NAVEGACION.md` |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |
@@ -54,7 +56,7 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `npm audit` en `tools/catalog-audit/`: 0 avisos.
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono, pantalla de inicio y nombre de la app son provisionales. TINTOMO es el nombre comercial provisional: carpetas, paquetes e identificadores conservan el nombre técnico.
-- Las etiquetas de la barra inferior no se recortan, pero en un 360 dp real se quedan en el 107 % aunque el sistema pida 130 % o 200 %. La solución propuesta está en la auditoría de UI-02.
+- La barra inferior ya no limita el texto: con 130 % en 360 dp o 200 % en cualquier ancho, solo la pestaña activa muestra su nombre. A 411 dp y 130 %, «Biblioteca» cabe con 2,3 dp de margen.
 - Con texto al 200 %, Biblioteca y Perfil aún parten palabras en los contadores («Pendie/nte») y limitan los títulos de favoritos: se resolverá en sus etapas.
-- El lector de pantalla recibe un nombre de pestaña con una coma inicial (", Inicio"), visto en la jerarquía de Android: revisar en B2.
+- Resuelto en B2: los nombres de pestaña ya no llevan coma inicial. Falta escucharlos con TalkBack.
 - `tsc` depende de los tipos de rutas de `.expo/types`, que genera `expo start`. Tras crear rutas o en un clon limpio, ejecuta Expo una vez antes de `npm run typecheck`.

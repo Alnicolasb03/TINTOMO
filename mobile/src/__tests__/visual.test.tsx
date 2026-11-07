@@ -169,9 +169,11 @@ describe('Inicio', () => {
 });
 
 describe('texto ampliado', () => {
-  it('Inicio y sus componentes no limitan el aumento del sistema', () => {
+  it('Inicio, la barra y sus componentes no limitan el aumento del sistema', () => {
     const sources = [
-      'src/app/index.tsx',
+      'src/app/(tabs)/index.tsx',
+      'src/components/ui/tab-label.tsx',
+      'src/components/navigation/adaptive-tab-bar.tsx',
       'src/components/ui/app-header.tsx',
       'src/components/work/work-tile.tsx',
       'src/components/work/progress-row.tsx',

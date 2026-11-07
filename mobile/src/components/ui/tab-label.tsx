@@ -1,31 +1,22 @@
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, type LayoutChangeEvent } from 'react-native';
 
+import { TAB_LABEL_LINE, TAB_LABEL_SIZE } from '@/components/navigation/tab-bar-layout';
 import { fontFamily } from '@/theme/tokens';
-
-/** Mayor aumento con el que «Comunidad» cabe en una pestaña de 72 dp (pantalla de 360 dp). */
-const MAX_TEXT_SCALE = 1.15;
-/** Red de seguridad para pantallas más estrechas que 360 dp. */
-const MIN_FONT_SCALE = 0.7;
-/** Compensa el relleno interno del botón de pestaña, que `tabBarItemStyle` no alcanza. */
-const TAB_BUTTON_PADDING = 5;
 
 interface TabLabelProps {
   children: string;
   color: string;
+  /** Solo para medir el ancho natural de la etiqueta. */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 /**
- * Etiqueta de la barra inferior. Sigue el tamaño de texto del sistema hasta un
- * tope común, para que las cinco midan lo mismo y ninguna se recorte.
+ * Etiqueta de la barra inferior. Crece con el texto del sistema sin tope ni
+ * reducción automática; si no cabe, la barra cambia de modo en lugar de encogerla.
  */
-export function TabLabel({ children, color }: TabLabelProps) {
+export function TabLabel({ children, color, onLayout }: TabLabelProps) {
   return (
-    <Text
-      numberOfLines={1}
-      adjustsFontSizeToFit
-      minimumFontScale={MIN_FONT_SCALE}
-      maxFontSizeMultiplier={MAX_TEXT_SCALE}
-      style={[styles.label, { color }]}>
+    <Text style={[styles.label, { color }]} onLayout={onLayout}>
       {children}
     </Text>
   );
@@ -33,10 +24,9 @@ export function TabLabel({ children, color }: TabLabelProps) {
 
 const styles = StyleSheet.create({
   label: {
-    alignSelf: 'stretch',
-    marginHorizontal: -TAB_BUTTON_PADDING,
-    fontFamily: fontFamily.sans,
-    fontSize: 11,
+    fontFamily: fontFamily.sansMedium,
+    fontSize: TAB_LABEL_SIZE,
+    lineHeight: TAB_LABEL_LINE,
     textAlign: 'center',
   },
 });

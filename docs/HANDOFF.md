@@ -2,9 +2,38 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-07 — UI-02B2
+
+**GATE UI-02B2: SUPERADO** en emulador con Expo Go, salvo el recorrido de TalkBack, que no se pudo ejecutar. UI-02B1 fusionado en `main` por fast-forward (`ca1d3a1`); trabajo en la rama `ui-02b2-navegacion`, sin fusionar. Detalle en `docs/UI_02B2_NAVEGACION.md`.
+
+### Hecho
+
+- `Stack` raíz y grupo `(tabs)`. Las cinco pestañas movidas con `git mv`; ninguna URL cambia.
+- Nuevos: `(tabs)/_layout.tsx`, `components/navigation/adaptive-tab-bar.tsx`, `tab-bar-layout.ts` y `tab-items.ts`.
+- Modificados: `_layout.tsx`, `screen.tsx` (Volver sin historial y margen inferior fuera de pestañas), `tab-label.tsx` (sin tope), `i18n/es.ts` («Social»), y las pruebas de navegación y visuales.
+- Capturas y resultados del recorrido en `docs/capturas/ui-02b2/`.
+
+### Comprobado
+
+TypeScript, lint, 79 de 79 pruebas, `expo-doctor` 20 de 20 y bundle Android. En emulador, a 360 y 411 dp con texto al 100 %, 130 % y 200 %, verificados con la métrica de React Native: cinco pestañas, obra, lista, perfil ajeno y edición con vuelta, estado y desplazamiento de Biblioteca e Inicio, geometría de la barra en cada pestaña y pulsación larga. Enlace directo a una obra y Atrás. Sin `FATAL` en logcat. Orden y nombres de la barra revisados en el árbol de accesibilidad.
+
+No probado: recorrido con TalkBack, móvil físico, iOS, compilación nativa y barra oculta con teclado.
+
+### Cuidado
+
+- No arranques Metro con `CI=1`: desactiva la recarga y el emulador sigue con código viejo. Las primeras pasadas se repitieron por eso.
+- TalkBack ignora toques y teclas inyectados con `adb`. Para probarlo hay que usar el emulador a mano.
+- Al activar TalkBack, Android Accessibility Suite pide permiso de notificaciones. Se denegó para la prueba y luego se limpiaron las marcas: lo volverá a pedir.
+- Espera a que cargue la app antes de lanzar gestos: un deslizamiento sobre el escritorio abre la persiana.
+- Emulador restaurado (tamaño, densidad, texto 1,0, accesibilidad desactivada) y apagado. Metro detenido.
+
+### Siguiente paso
+
+Revisar la barra con producto y decidir la fusión. Probar TalkBack a mano. UI-02B3 no empieza sin autorización.
+
 ## Sesión 2026-11-06 — UI-02B1
 
-**GATE UI-02B1: SUPERADO** en emulador con Expo Go. Rama `ui-02b1-fundamentos`; `main` sigue en `986e460`. Etiqueta `hito-ui-02a` antes de tocar código.
+**GATE UI-02B1: SUPERADO** en emulador con Expo Go. Rama `ui-02b1-fundamentos`, fusionada en `main` el 2026-11-07. Etiqueta `hito-ui-02a` antes de tocar código.
 
 ### Hecho
 

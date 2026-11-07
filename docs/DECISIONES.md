@@ -37,8 +37,8 @@ Técnicas:
 - Las pantallas leen `SocialSource` mediante `useDemoSession`; los datos ficticios entran solo por `data/demo.ts`. Un servicio real deberá entregar esa forma, aunque tendrá que añadir carga asíncrona y errores.
 - El estado de sesión vive en memoria y se pierde al cerrar la app: no se simula persistencia.
 - Los perfiles de UX-01 son de quienes publican reseñas y listas. Producto confirma que las fichas de creadores de cómic (dibujantes, guionistas) son independientes y se abordarán dentro del catálogo.
-- Las etiquetas de la barra inferior crecen como máximo un 115 %, para que las cinco midan lo mismo y quepan en 360 dp. El texto del resto de la app sigue el tamaño del sistema. Los iconos y los nombres para lectores de pantalla no cambian.
-- Detalles fuera de las pestañas como rutas ocultas de `Tabs`, con `tabBarItemStyle: display none`. `href: null` redirige a la primera pestaña en Expo Router 58. Una `Stack` raíz con grupo `(tabs)` sería más limpia, pero exige mover archivos.
+- *Sustituida en UI-02B2:* las etiquetas de la barra inferior crecen como máximo un 115 %, para que las cinco midan lo mismo y quepan en 360 dp. El texto del resto de la app sigue el tamaño del sistema. Los iconos y los nombres para lectores de pantalla no cambian.
+- *Sustituida en UI-02B2:* detalles fuera de las pestañas como rutas ocultas de `Tabs`, con `tabBarItemStyle: display none`. `href: null` redirige a la primera pestaña en Expo Router 58. Una `Stack` raíz con grupo `(tabs)` sería más limpia, pero exige mover archivos.
 - Avatar generado por iniciales y color: no se añadió selector de fotos para no incorporar dependencias ni almacenamiento.
 
 ## Decisiones de UI-02 (2026-11-06)
@@ -48,9 +48,9 @@ Aprobadas por producto:
 - Dirección «imprenta nocturna»: elegante, oscura y editorial, con los tokens de `UI_02_SISTEMA_VISUAL.md`.
 - Newsreader para títulos y elementos editoriales; IBM Plex Sans para interfaz y lectura funcional.
 - Portadas en proporción 2:3.
-- Navegación futura: Inicio, Explorar, Biblioteca, Social y Perfil. Aún sin aplicar.
+- Navegación: Inicio, Explorar, Biblioteca, Social y Perfil. Aplicada en UI-02B2.
 - Biblioteca futura: Mis lecturas, Mi colección y Deseados. Aún sin aplicar.
-- Barra futura adaptable: todas las etiquetas si es posible; solo la activa si el texto lo exige.
+- Barra adaptable: todas las etiquetas si es posible; solo la activa si el texto lo exige. Aplicada en UI-02B2.
 - Las fichas de autores y creadores son independientes de los perfiles de usuario.
 - Los recursos de IA se incorporarán después: seis cubiertas, una cabecera y dos avatares.
 
@@ -65,6 +65,20 @@ Técnicas de UI-02B1:
 - La selección editorial de Inicio es una lista demo fijada y lo dice en pantalla.
 - Trabajo en la rama `ui-02b1-fundamentos`, con la etiqueta `hito-ui-02a` como punto de recuperación. `main` no cambia.
 - `EXPO_PUBLIC_DEBUG_METRICS=1` registra el tamaño y la escala que ve React Native.
+
+Técnicas de UI-02B2 (2026-11-07):
+
+- `Stack` raíz con grupo `(tabs)`. Las cinco pestañas se movieron con `git mv`; ninguna URL cambia. Las fichas se abren encima, a pantalla completa y sin barra.
+- `unstable_settings.anchor = '(tabs)'`: un enlace directo deja las pestañas debajo. `initialRouteName` está obsoleto en Expo Router 58.
+- Volver usa `router.back()` y, sin historial, `router.replace('/')`.
+- Barra propia como `tabBar`, sin dependencias. Decide el modo con el ancho medido de las etiquetas y de la barra, no con constantes de escala ni de idioma.
+- Etiquetas sin tope ni reducción automática. Si no caben, cambia el modo; si la activa no cabe, pasa a dos líneas.
+- Ancho explícito por pestaña también en modo normal: con `flex: 1`, Android conservaba anchos del modo anterior y partía etiquetas.
+- Pulsación larga en una pestaña sin etiqueta: muestra su nombre encima.
+- «Social» en la barra y «Comunidad» como encabezado. La ruta sigue en `comunidad.tsx` y `/comunidad`.
+- `backBehavior="history"` se mantiene entre pestañas, como antes.
+- `TabLabel` se reutiliza para la nueva barra; no se borra ningún archivo.
+- Trabajo en la rama `ui-02b2-navegacion`, sin fusionar.
 
 ## Pendientes tras CAT-01
 

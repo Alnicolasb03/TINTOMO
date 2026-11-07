@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
+import { use, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { DemoBanner } from '@/components/demo-banner';
@@ -25,17 +26,23 @@ interface ScreenProps {
 
 export function Screen({ title, intro, back = false, header, gap = space[6], children }: ScreenProps) {
   const router = useRouter();
+  const insets = use(SafeAreaInsetsContext);
+  // Fuera de las pestañas no hay barra que guarde el margen inferior del sistema.
+  const inTabs = use(BottomTabBarHeightContext) !== undefined;
+  const bottomInset = inTabs ? 0 : (insets?.bottom ?? 0);
+  // Un enlace directo puede llegar sin historial: entonces Volver lleva a Inicio.
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: bottomInset }]} keyboardShouldPersistTaps="handled">
         <View style={[styles.content, { gap }]}>
           {header ?? <DemoBanner />}
           {back ? (
             <PressArea
               accessibilityRole="button"
               accessibilityLabel={strings.common.back}
-              onPress={() => router.back()}
+              onPress={goBack}
               style={styles.back}>
               <Ionicons name="chevron-back" size={22} color={color.text.primary} />
               <AppText variant="meta">{strings.common.back}</AppText>
