@@ -2,6 +2,36 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesiones 2026-11-07 y 2026-11-08 — UI-02B3
+
+**GATE UI-02B3: SUPERADO** en emulador con Expo Go. UI-02B2 fusionado en `main` por fast-forward (`17029f6`); trabajo en la rama `ui-02b3-biblioteca`, sin fusionar. Detalle en `docs/UI_02B3_BIBLIOTECA.md`.
+
+### Hecho
+
+- Biblioteca con tres vistas: Mis lecturas, Mi colección y Deseados. Estado elevado a la pantalla.
+- Progreso por capítulos, además de tomos y páginas.
+- Seis bocetos de cubierta de producto en `mobile/assets/demo-covers/` (originales sin tocar) y copias 2:3 optimizadas en `demo-covers/app/`. Manifiesto en `src/visual/demo-covers.ts`, con estado `prototype` y etapa `demo`.
+- Umbral de texto ampliado con margen: a 130 % Android da 1,2999999 y no se activaba. Afectaba también a Inicio desde UI-02B1.
+
+### Comprobado
+
+TypeScript, lint, 92 de 92 pruebas, `expo-doctor` 20 de 20 y bundle Android. En emulador: Biblioteca en seis combinaciones con imágenes (15 de 15 cada una), regresión de navegación de UI-02B2 en las mismas seis, y Biblioteca sin imágenes y con imágenes rotas a 360 dp con 100 y 200 %. Sin `FATAL`.
+
+No probado: TalkBack (sigue pendiente desde UI-02B2), móvil físico, iOS y compilación nativa.
+
+### Cuidado
+
+- La app conserva el estado entre pasadas: relánzala con `am force-stop` antes de cada recorrido.
+- Tras cambiar el tamaño de texto, espera a que la app vuelva a primer plano antes de deslizar: si no, se abre la persiana.
+- PowerShell 5.1 lee los `.ps1` sin BOM como ANSI y estropea las tildes: usa solo ASCII en scripts.
+- `EXPO_PUBLIC_DEMO_ART=off` o `broken` necesita reiniciar Metro con `--clear`.
+- La sesión del 2026-11-07 se cortó con el emulador encendido; se repitieron las pasadas sin imágenes y con fallo.
+- Los bocetos llevan títulos generados con erratas («Köfu», «cartografia»). Arte final según `mobile/assets/DIRECCION_ARTISTICA.md`.
+
+### Siguiente paso
+
+Revisar Biblioteca con producto y decidir la fusión. TalkBack manual. UI-02B4 no empieza sin autorización.
+
 ## Sesión 2026-11-07 — UI-02B2
 
 **GATE UI-02B2: SUPERADO** en emulador con Expo Go, salvo el recorrido de TalkBack, que no se pudo ejecutar. UI-02B1 fusionado en `main` por fast-forward (`ca1d3a1`); trabajo en la rama `ui-02b2-navegacion`, sin fusionar. Detalle en `docs/UI_02B2_NAVEGACION.md`.

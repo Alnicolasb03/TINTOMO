@@ -1,11 +1,16 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import { DEMO_COVERS } from '@/visual/demo-covers';
+
 export type ArtRole = 'cover' | 'banner' | 'avatar';
 
 /** `licensed`: derechos documentados. `ai-generated` y `own`: arte original. */
 export type ArtOrigin = 'licensed' | 'ai-generated' | 'own';
 
-export type ArtStatus = 'draft' | 'approved' | 'rejected';
+/**
+ * `prototype`: boceto para la demo, nunca publicable. `approved`: revisado para publicar.
+ */
+export type ArtStatus = 'draft' | 'prototype' | 'approved' | 'rejected';
 
 export interface ArtAsset {
   id: string;
@@ -19,19 +24,21 @@ export interface ArtAsset {
   altKey: string;
   provenance: {
     origin: ArtOrigin;
-    author: string;
-    /** Herramienta y versión, o titular de los derechos. */
-    tool: string;
+    /** null mientras no se haya documentado. */
+    author: string | null;
+    /** Herramienta y versión, o titular de los derechos. null si no consta. */
+    tool: string | null;
     /** Fecha en que se revisaron las condiciones de uso o la licencia. */
-    rightsCheckedOn: string;
+    rightsCheckedOn: string | null;
     similarityReviewed: boolean;
+    notes?: string;
   };
   status: ArtStatus;
 }
 
 /**
- * Recursos aprobados. Está vacío a propósito: todavía no hay ninguna imagen.
- * Para añadir una, copia el archivo a `assets/visual/`, crea su entrada con un
- * `require` estático y añade el texto alternativo. Ninguna pantalla cambia.
+ * Recursos de imagen. Hoy solo hay bocetos de prototipo para obras ficticias.
+ * Para añadir uno, copia el archivo optimizado, crea su entrada con un `require`
+ * estático y añade el texto alternativo. Ninguna pantalla cambia.
  */
-export const ART_MANIFEST: readonly ArtAsset[] = [];
+export const ART_MANIFEST: readonly ArtAsset[] = [...DEMO_COVERS];

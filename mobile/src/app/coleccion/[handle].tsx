@@ -34,14 +34,15 @@ export default function UserCollectionScreen() {
         {copies.length === 0 ? <EmptyState text={strings.collection.empty} /> : null}
         {copies.map((copy) => {
           const edition = editions.get(copy.editionId);
-          const work = worksOfCopy(data, copy)[0];
+          const works = worksOfCopy(data, copy);
+          const work = works[0];
           return edition && work ? (
             <CopyCard
               key={copy.id}
               // Las notas y el estado de lectura de un ejemplar ajeno no forman parte de lo compartido.
               copy={isOwner ? copy : { ...copy, note: null }}
               edition={edition}
-              work={work}
+              works={works}
               readingStatus={isOwner ? (readingOf(data, viewerId, work.id)?.status ?? null) : undefined}
             />
           ) : null;

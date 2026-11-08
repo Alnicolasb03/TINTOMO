@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-07.
+Actualizado: 2026-11-08.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -18,7 +18,9 @@ Actualizado: 2026-11-07.
 - [x] UI-02A: aprobada por producto.
 - [x] UI-02B1: fundamentos, tipografías, componentes esenciales e Inicio.
 - [x] UI-02B2: `Stack` raíz, grupo `(tabs)` y barra adaptable de dos modos. Detalle en `docs/UI_02B2_NAVEGACION.md`.
-- [ ] UI-02B3: sin empezar; necesita autorización.
+- [x] UI-02B3: Biblioteca en tres vistas y bocetos de cubierta para seis obras demo. Detalle en `docs/UI_02B3_BIBLIOTECA.md`.
+- [ ] UI-02B4: sin empezar; necesita autorización.
+- [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
 
 ## Estado de gates
 
@@ -28,7 +30,8 @@ Actualizado: 2026-11-07.
 - **UX-01: SUPERADO como prototipo local.** Salvedades: Expo Go, sin persistencia, sin fotografía real y sin dispositivo físico. Capturas en `docs/capturas/ux-01/`. Producto lo da por completado.
 - **UI-02A: APROBADO.**
 - **UI-02B1: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: TalkBack y móvil físico sin probar. Fusionado en `main` por fast-forward (`ca1d3a1`). Capturas en `docs/capturas/ui-02b1/`.
-- **UI-02B2: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: recorrido de TalkBack no ejecutado (ignora la entrada inyectada por `adb`), sin móvil físico ni iOS. Rama `ui-02b2-navegacion`, sin fusionar. Capturas en `docs/capturas/ui-02b2/`.
+- **UI-02B2: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: recorrido de TalkBack no ejecutado (ignora la entrada inyectada por `adb`), sin móvil físico ni iOS. Fusionado en `main` por fast-forward (`17029f6`). Capturas en `docs/capturas/ui-02b2/`.
+- **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Rama `ui-02b3-biblioteca`, sin fusionar. Capturas en `docs/capturas/ui-02b3/`.
 
 ## Última comprobación
 
@@ -36,10 +39,10 @@ Actualizado: 2026-11-07.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 79 de 79 |
+| `mobile/` | `npm test` | 92 de 92 |
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
-| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Navegación y barra en seis combinaciones, sin fallos; véase `UI_02B2_NAVEGACION.md` |
+| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Biblioteca y navegación en seis combinaciones; véase `UI_02B3_BIBLIOTECA.md` |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |
@@ -57,6 +60,7 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono, pantalla de inicio y nombre de la app son provisionales. TINTOMO es el nombre comercial provisional: carpetas, paquetes e identificadores conservan el nombre técnico.
 - La barra inferior ya no limita el texto: con 130 % en 360 dp o 200 % en cualquier ancho, solo la pestaña activa muestra su nombre. A 411 dp y 130 %, «Biblioteca» cabe con 2,3 dp de margen.
-- Con texto al 200 %, Biblioteca y Perfil aún parten palabras en los contadores («Pendie/nte») y limitan los títulos de favoritos: se resolverá en sus etapas.
+- Resuelto en B3 para Biblioteca: sin contadores ni títulos limitados. Perfil aún limita los títulos de favoritos a 200 %.
+- Los bocetos de cubierta son de baja resolución, llevan títulos generados con erratas y no tienen derechos documentados: solo valen para la demo.
 - Resuelto en B2: los nombres de pestaña ya no llevan coma inicial. Falta escucharlos con TalkBack.
 - `tsc` depende de los tipos de rutas de `.expo/types`, que genera `expo start`. Tras crear rutas o en un clon limpio, ejecuta Expo una vez antes de `npm run typecheck`.

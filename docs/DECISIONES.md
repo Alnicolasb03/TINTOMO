@@ -80,6 +80,19 @@ Técnicas de UI-02B2 (2026-11-07):
 - `TabLabel` se reutiliza para la nueva barra; no se borra ningún archivo.
 - Trabajo en la rama `ui-02b2-navegacion`, sin fusionar.
 
+Técnicas de UI-02B3 (2026-11-07):
+
+- Biblioteca en tres vistas de primer nivel: Mis lecturas, Mi colección y Deseados. Cada una lee su propio registro (`ReadingLog`, `Copy`, `WishlistEntry`).
+- Progreso con unidad `chapters` además de tomos y páginas.
+- Sin contadores grandes: el recuento va en los filtros. Explicación de una o dos líneas por vista, al final con texto ampliado.
+- Mi colección en rejilla de dos portadas con texto normal y en filas con texto ampliado, para no partir palabras.
+- Estado de Biblioteca elevado a la pantalla: se conserva al cambiar de vista, abrir una ficha o cambiar de pestaña.
+- Bocetos de cubierta con estado `prototype`, solo para obras ficticias y solo en la etapa `demo`. Nunca pasan la validación de `release`.
+- Las copias para la app recortan la franja de géneros y el marco, a 2:3 y 360 × 540 JPEG. Los originales quedan sin tocar.
+- Procedencia desconocida registrada como `null`, no inventada.
+- `EXPO_PUBLIC_DEMO_ART` (`off` o `broken`) para probar sin imágenes o con fallo de carga.
+- Umbral de texto con margen de 0,01: Android informa 130 % como 1,2999999.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

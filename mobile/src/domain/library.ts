@@ -22,7 +22,8 @@ export const READING_STATUSES: readonly ReadingStatus[] = [
 export interface ReadingProgress {
   current: number;
   total: number;
-  unit: 'volumes' | 'pages';
+  /** Tomos para series, capítulos para lectura por entregas, páginas para obras únicas. */
+  unit: 'volumes' | 'chapters' | 'pages';
 }
 
 export interface ReadingLog {

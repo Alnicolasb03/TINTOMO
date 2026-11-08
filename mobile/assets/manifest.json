@@ -1,0 +1,56 @@
+[
+  {
+    "art_key": "el_ultimo_tranvia_de_kofu",
+    "work_title": "El último tranvía de Kōfu",
+    "genre": "Manga intimista japonés",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/el_ultimo_tranvia_de_kofu.png"
+  },
+  {
+    "art_key": "noche_de_gruas",
+    "work_title": "Noche de grúas",
+    "genre": "Noir industrial",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/noche_de_gruas.png"
+  },
+  {
+    "art_key": "la_cartografa_de_tinta",
+    "work_title": "La cartógrafa de tinta",
+    "genre": "Novela gráfica de fantasía",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/la_cartografa_de_tinta.png"
+  },
+  {
+    "art_key": "mareas_de_oxido",
+    "work_title": "Mareas de óxido",
+    "genre": "Ciencia ficción distópica",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/mareas_de_oxido.png"
+  },
+  {
+    "art_key": "capitana_vertigo",
+    "work_title": "Capitana Vértigo",
+    "genre": "Aventura retrofuturista",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/capitana_vertigo.png"
+  },
+  {
+    "art_key": "faro_de_papel",
+    "work_title": "Faro de papel",
+    "genre": "Novela gráfica poética",
+    "source": "generated composite board (cropped)",
+    "status": "LOW_RES_CONCEPT_NOT_FINAL",
+    "aspect_ratio": "2:3",
+    "file": "demo-covers/faro_de_papel.png"
+  }
+]

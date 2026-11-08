@@ -6,6 +6,7 @@ import { CoverArt } from '@/components/cover-art';
 import { strings } from '@/i18n/es';
 import { columnWidth, shelfCoverWidth, textLevelOf } from '@/theme/layout';
 import { color, COVER_ASPECT, typeScale } from '@/theme/tokens';
+import { demoWorks } from '@/data/demo-catalog';
 import { artFor, validateAsset } from '@/visual/art';
 import { ART_MANIFEST, type ArtAsset } from '@/visual/manifest';
 
@@ -51,6 +52,12 @@ describe('tokens', () => {
     }
   });
 
+  it('los colores de estado de lectura se leen como texto', () => {
+    for (const tint of Object.values(color.state)) {
+      for (const surface of surfaces) expect(contrast(tint, surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('los bordes de control cumplen 3:1 sobre todas las superficies', () => {
     for (const surface of surfaces) expect(contrast(color.line.control, surface)).toBeGreaterThanOrEqual(3);
   });
@@ -70,6 +77,16 @@ describe('disposición', () => {
   it('clasifica el nivel de texto', () => {
     expect(textLevelOf(1)).toBe('normal');
     expect(textLevelOf(1.3)).toBe('large');
+    // Valor real que da React Native en Android con el sistema al 130 %.
+    expect(textLevelOf(1.2999999523162842)).toBe('large');
+    expect(textLevelOf(1.15)).toBe('normal');
+  });
+
+  it('el cambio de nivel tolera imprecisiones decimales sin adelantarse', () => {
+    for (const value of [1.2999999523162842, 1.3, 1.3000001, 1.2995]) expect(textLevelOf(value)).toBe('large');
+    for (const value of [1.6999999, 1.7, 1.7000001, 2, 2.0000001]) expect(textLevelOf(value)).toBe('max');
+    for (const value of [1, 1.0000001, 1.15, 1.28, 1.289]) expect(textLevelOf(value)).toBe('normal');
+    expect(textLevelOf(1.68)).toBe('large');
     expect(textLevelOf(2)).toBe('max');
   });
 
@@ -85,12 +102,72 @@ describe('disposición', () => {
 });
 
 describe('manifiesto de recursos', () => {
-  it('no declara ninguna imagen inexistente', () => {
-    expect(ART_MANIFEST).toEqual([]);
+  it('solo hay bocetos de obras ficticias, con texto alternativo y proporción 2:3', () => {
+    expect(ART_MANIFEST.length).toBe(6);
+    for (const item of ART_MANIFEST) {
+      expect(item.subject.fictional).toBe(true);
+      expect(strings.art[item.altKey]).toBeTruthy();
+      expect(item.height / item.width).toBeCloseTo(COVER_ASPECT);
+    }
   });
 
-  it('todo recurso del manifiesto se puede publicar', () => {
-    for (const item of ART_MANIFEST) expect(validateAsset(item)).toEqual([]);
+  it('cada boceto corresponde a su obra de la demo', () => {
+    const titles = new Map(demoWorks.map((work) => [work.id, work.title]));
+    const files: Record<string, string> = {
+      d1: 'La cartógrafa de tinta', d2: 'Mareas de óxido', d3: 'El último tranvía de Kōfu',
+      d4: 'Capitana Vértigo', d5: 'Faro de papel', d8: 'Noche de grúas',
+    };
+    for (const item of ART_MANIFEST) expect(titles.get(item.subject.id)).toBe(files[item.subject.id]);
+  });
+
+  it('los bocetos valen en la demo y nunca para publicar', () => {
+    for (const item of ART_MANIFEST) {
+      expect(validateAsset(item, 'demo')).toEqual([]);
+      expect(validateAsset(item, 'release')).toContain('no está aprobado');
+    }
+    expect(artFor('cover', 'd3')).not.toBeNull();
+    expect(artFor('cover', 'd3', ART_MANIFEST, 'release')).toBeNull();
+  });
+
+  it('cada boceto apunta a una obra de la demo, nunca a una obra real', () => {
+    const ids = new Set(demoWorks.map((work) => work.id));
+    for (const item of ART_MANIFEST) {
+      expect(ids.has(item.subject.id)).toBe(true);
+      expect(item.status).toBe('prototype');
+      expect(item.provenance.origin).toBe('ai-generated');
+    }
+    // Aunque alguien la asignara a otra obra, la regla la rechaza si no es ficticia.
+    const moved = { ...ART_MANIFEST[0]!, subject: { kind: 'work' as const, id: 'real-1', fictional: false } };
+    expect(validateAsset(moved, 'demo').length).toBeGreaterThan(0);
+    expect(validateAsset(moved, 'release').length).toBeGreaterThan(0);
+  });
+
+  it('los archivos de las cubiertas miden de verdad 360 × 540 (2:3)', () => {
+    const { readdirSync, readFileSync: read } = jest.requireActual<{
+      readdirSync: (path: string) => string[];
+      readFileSync: (path: string) => Uint8Array;
+    }>('fs');
+    const dir = 'assets/demo-covers/app';
+    const files = readdirSync(dir).filter((name) => name.endsWith('.jpg'));
+    expect(files.length).toBe(6);
+    for (const name of files) {
+      const bytes = read(`${dir}/${name}`);
+      // Busca el marcador SOF0/SOF2 de JPEG, que guarda alto y ancho.
+      let size: [number, number] | null = null;
+      for (let i = 2; i < bytes.length - 9; i++) {
+        if (bytes[i] === 0xff && (bytes[i + 1] === 0xc0 || bytes[i + 1] === 0xc2)) {
+          size = [(bytes[i + 7]! << 8) | bytes[i + 8]!, (bytes[i + 5]! << 8) | bytes[i + 6]!];
+          break;
+        }
+      }
+      expect(size).toEqual([360, 540]);
+    }
+  });
+
+  it('un boceto nunca se asigna a algo real', () => {
+    const real = asset({ status: 'prototype', subject: { kind: 'work', id: 'x', fictional: false } });
+    expect(validateAsset(real, 'demo')).toContain('boceto asignado a algo real');
+    expect(artFor('cover', 'x', [real], 'demo')).toBeNull();
   });
 
   it('acepta un recurso completo', () => {
@@ -125,7 +202,7 @@ describe('CoverArt', () => {
   strings.art.coverPrueba = 'Portada de prueba';
 
   it('sin imagen, se anuncia como cubierta provisional', async () => {
-    await render(<CoverArt work={work} width={100} />);
+    await render(<CoverArt work={work} width={100} art={null} />);
     expect(screen.getByLabelText(strings.cover.provisional(work.title))).toBeTruthy();
   });
 
@@ -133,6 +210,18 @@ describe('CoverArt', () => {
     await render(<CoverArt work={work} width={100} art={asset()} />);
     const image = screen.getByLabelText('Portada de prueba');
     expect(StyleSheet.flatten(image.props.style).height).toBe(100 * COVER_ASPECT);
+  });
+
+  it('la imagen llena el marco 2:3 sin deformarse', async () => {
+    await render(<CoverArt work={work} width={88} art={asset()} />);
+    const image = screen.getByLabelText('Portada de prueba');
+    const style = StyleSheet.flatten(image.props.style);
+    expect(style.height / style.width).toBeCloseTo(COVER_ASPECT);
+    expect(image.props.resizeMode).toBe('cover');
+  });
+
+  it('sin manifiesto, todas las obras usan la cubierta provisional', () => {
+    for (const id of ['d1', 'd3', 'd8']) expect(artFor('cover', id, [])).toBeNull();
   });
 
   it('si la imagen falla, vuelve a la cubierta provisional', async () => {

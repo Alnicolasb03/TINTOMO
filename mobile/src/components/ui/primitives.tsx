@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { decimal } from '@/i18n/format';
@@ -9,6 +9,9 @@ import { PressArea } from '@/components/ui/press-area';
 import { color, interaction, radius, space, TOUCH_TARGET } from '@/theme/tokens';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** Alto de línea de la variante `label`, base de la alineación del icono. */
+const TAG_LINE = 16;
 
 export function ProgressBar({ ratio, muted = false }: { ratio: number; muted?: boolean }) {
   const percent = Math.round(ratio * 100);
@@ -36,11 +39,25 @@ export function StatCounter({ value, label }: { value: string | number; label: s
   );
 }
 
-export function Tag({ icon, label, tone = 'plain' }: { icon?: IconName; label: string; tone?: 'plain' | 'alert' }) {
-  const tint = tone === 'alert' ? color.feedback.warning : color.text.secondary;
+interface TagProps {
+  icon?: IconName;
+  label: string;
+  tone?: 'plain' | 'alert';
+  /** Color semántico, por ejemplo el de un estado de lectura. Debe cumplir 4,5:1. */
+  tint?: string;
+}
+
+export function Tag({ icon, label, tone = 'plain', tint: custom }: TagProps) {
+  const tint = custom ?? (tone === 'alert' ? color.feedback.warning : color.text.secondary);
+  // El icono crece con el texto y se alinea con su primera línea, aunque la etiqueta ocupe dos.
+  const { fontScale } = useWindowDimensions();
   return (
     <View style={styles.tag}>
-      {icon ? <Ionicons name={icon} size={13} color={tint} /> : null}
+      {icon ? (
+        <View style={{ height: TAG_LINE * fontScale, justifyContent: 'center' }}>
+          <Ionicons name={icon} size={Math.round(13 * fontScale)} color={tint} />
+        </View>
+      ) : null}
       <AppText variant="label" style={[styles.tagText, { color: tint }]}>
         {label}
       </AppText>
@@ -117,7 +134,7 @@ const styles = StyleSheet.create({
   track: { height: 4, backgroundColor: color.line.subtle, borderRadius: radius.control, overflow: 'hidden' },
   fill: { height: '100%' },
   counter: { flex: 1, gap: space[1] },
-  tag: { flexDirection: 'row', alignItems: 'center', gap: space[1], maxWidth: '100%' },
+  tag: { flexDirection: 'row', alignItems: 'flex-start', gap: space[1], maxWidth: '100%' },
   tagText: { flexShrink: 1 },
   stars: { flexDirection: 'row', gap: 2 },
   button: {

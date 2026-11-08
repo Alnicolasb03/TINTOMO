@@ -9,9 +9,12 @@ export type TextLevel = 'normal' | 'large' | 'max';
 const LARGE_TEXT_FROM = 1.3;
 const MAX_TEXT_FROM = 1.7;
 
+/** Android informa 130 % como 1,2999999: sin margen, el umbral no se alcanzaría nunca. */
+const SCALE_EPSILON = 0.01;
+
 export function textLevelOf(fontScale: number): TextLevel {
-  if (fontScale >= MAX_TEXT_FROM) return 'max';
-  return fontScale >= LARGE_TEXT_FROM ? 'large' : 'normal';
+  if (fontScale >= MAX_TEXT_FROM - SCALE_EPSILON) return 'max';
+  return fontScale >= LARGE_TEXT_FROM - SCALE_EPSILON ? 'large' : 'normal';
 }
 
 /** Ancho de columna dentro del margen de pantalla. */

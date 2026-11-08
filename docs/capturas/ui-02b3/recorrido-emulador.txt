@@ -1,0 +1,237 @@
+## Biblioteca 360-100
+OK    vista Mis lecturas — primera obra a 352 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 352 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 304 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 908 → 908
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Biblioteca 360-130
+OK    vista Mis lecturas — primera obra a 379.4 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 379.4 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 331.4 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 850 → 850
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Biblioteca 360-200
+OK    vista Mis lecturas — primera obra a 402.7 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 402.7 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 354.7 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 500 → 500
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Biblioteca 411-100
+OK    vista Mis lecturas — primera obra a 358.5 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 358.5 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 310.5 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 941 → 941
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Biblioteca 411-130
+OK    vista Mis lecturas — primera obra a 365.3 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 365.3 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 317.3 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 959 → 959
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Biblioteca 411-200
+OK    vista Mis lecturas — primera obra a 409.1 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 409.1 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 361.1 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 841 → 841
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+## Navegación (regresión UI-02B2) 360-100
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 58.7,58.7,58.7,58.7,58.7 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 496, después 496
+OK    Atrás desde Biblioteca — queda en Explorar
+## Navegación (regresión UI-02B2) 360-130
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 63.2,63.2,63.2,63.2,63.2 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 70.1,70.1,80,69.7,70.1 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 568, después 568
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio
+## Navegación (regresión UI-02B2) 360-200
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 70.9,70.9,70.9,70.9,70.9 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 64.8,101,64.8,64.8,64.8 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 60.2,60.2,119.2,60.2,60.2 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 71.2,71.2,71.2,75,71.2 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 637, después 637
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio
+## Navegación (regresión UI-02B2) 411-100
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 58.7,58.7,58.7,58.7,58.7 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 435, después 435
+OK    Atrás desde Biblioteca — queda en Explorar
+## Navegación (regresión UI-02B2) 411-130
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 63.2,63.2,63.2,63.2,63.2 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 447, después 447
+OK    Atrás desde Biblioteca — queda en Explorar
+## Navegación (regresión UI-02B2) 411-200
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 70.9,70.9,70.9,70.9,70.9 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 77.7,101,77.7,77.3,77.7 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 73.1,73.1,118.9,73.1,73.1 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 567, después 567
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio

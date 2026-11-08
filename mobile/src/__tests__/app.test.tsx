@@ -66,8 +66,7 @@ describe('Biblioteca', () => {
     await fireEvent.press(chip('Pendiente de leer', 2));
     expect(screen.queryByRole('button', { name: /^Sótano azul/ })).toBeNull();
 
-    await fireEvent.press(screen.getByRole('tab', { name: 'Mi colección' }));
-    await fireEvent.press(chip('Deseado', 2));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Deseados' }));
 
     // Sótano azul se desea sin estar pendiente; Hijas del monzón es ambas cosas.
     expect(screen.getByRole('button', { name: /^Sótano azul/ })).toBeTruthy();
@@ -77,6 +76,55 @@ describe('Biblioteca', () => {
   it('muestra una obra leída que no está en la colección', async () => {
     await inSession(<LibraryScreen />);
     expect(screen.getByRole('button', { name: 'El herbario mudo. Leído. Sin ejemplar' })).toBeTruthy();
+  });
+
+  it('tiene tres vistas independientes', async () => {
+    await inSession(<LibraryScreen />);
+    const tabs = ['Mis lecturas', 'Mi colección', 'Deseados'];
+    for (const name of tabs) {
+      await fireEvent.press(screen.getByRole('tab', { name }));
+      for (const other of tabs) {
+        expect(screen.getByRole('tab', { name: other }).props.accessibilityState.selected).toBe(other === name);
+      }
+    }
+    // En Deseados no aparece ningún ejemplar ni ninguna lectura sin deseo.
+    expect(screen.queryByRole('button', { name: /^Capitana Vértigo. Integral/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^El herbario mudo/ })).toBeNull();
+    expect(screen.getByText(strings.library.wantedEdition('Hijas del monzón, tomo 1'))).toBeTruthy();
+    expect(screen.getByText(strings.library.wantedEdition(strings.library.wantedAnyEdition))).toBeTruthy();
+  });
+
+  it('un deseado pendiente de leer muestra ambas cosas, sin mezclarlas', async () => {
+    await inSession(<LibraryScreen />);
+    await fireEvent.press(screen.getByRole('tab', { name: 'Deseados' }));
+    const monzon = screen.getByRole('button', { name: /^Hijas del monzón/ });
+    expect(within(monzon).getByText('Pendiente de leer')).toBeTruthy();
+    const sotano = screen.getByRole('button', { name: /^Sótano azul/ });
+    expect(within(sotano).queryByText('Pendiente de leer')).toBeNull();
+  });
+
+  it('muestra el progreso por tomos, capítulos o páginas', async () => {
+    await inSession(<LibraryScreen />);
+    expect(screen.getByText('Tomo 4 de 12')).toBeTruthy();
+    expect(screen.getByText('Página 62 de 148')).toBeTruthy();
+    expect(screen.getByText('Capítulo 7 de 14')).toBeTruthy();
+  });
+
+  it('un recopilatorio dice qué obras incluye y lo digital no se repite', async () => {
+    await inSession(<LibraryScreen />);
+    await fireEvent.press(screen.getByRole('tab', { name: 'Mi colección' }));
+    expect(screen.getByText('Incluye Mareas de óxido y Faro de papel')).toBeTruthy();
+    const digital = screen.getByRole('button', { name: 'Jardín de ceniza, tomo 1. Digital' });
+    expect(within(digital).queryByText(/Digital · Digital/)).toBeNull();
+  });
+
+  it('conserva filtros al cambiar de vista', async () => {
+    await inSession(<LibraryScreen />);
+    await fireEvent.press(chip('Leyendo', 2));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Mi colección' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Mis lecturas' }));
+    expect(chip('Leyendo', 2).props.accessibilityState.selected).toBe(true);
+    expect(screen.queryByRole('button', { name: /^El herbario mudo/ })).toBeNull();
   });
 
   it('los deseados no cuentan como ejemplares', async () => {

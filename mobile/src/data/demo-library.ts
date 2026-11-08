@@ -16,7 +16,7 @@ export const demoReadingLogs: readonly ReadingLog[] = [
   { id: 'rl5', userId: ME, workId: 'd9', status: 'finished', progress: null, visibility: 'private' },
   { id: 'rl6', userId: ME, workId: 'd6', status: 'pending', progress: { current: 0, total: 9, unit: 'volumes' }, visibility: 'private' },
   { id: 'rl7', userId: ME, workId: 'd10', status: 'pending', progress: { current: 0, total: 7, unit: 'volumes' }, visibility: 'private' },
-  { id: 'rl8', userId: ME, workId: 'd11', status: 'paused', progress: { current: 1, total: 2, unit: 'volumes' }, visibility: 'private' },
+  { id: 'rl8', userId: ME, workId: 'd11', status: 'paused', progress: { current: 7, total: 14, unit: 'chapters' }, visibility: 'private' },
   { id: 'rl9', userId: ME, workId: 'd4', status: 'abandoned', progress: { current: 2, total: 6, unit: 'volumes' }, visibility: 'private' },
 
   { id: 'rl20', userId: 'u2', workId: 'd1', status: 'finished', progress: null, visibility: 'public' },
