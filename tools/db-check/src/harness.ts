@@ -3,11 +3,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PGlite } from '@electric-sql/pglite';
+import { pgtap } from '@electric-sql/pglite-pgtap';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..', '..');
 export const MIGRATIONS_DIR = join(root, 'supabase', 'migrations');
 const SEED = join(root, 'supabase', 'seed.sql');
+export const SQL_TESTS_DIR = join(root, 'supabase', 'tests', 'database');
 const SHIM = join(here, '..', 'sql', 'supabase-shim.sql');
 
 /** Usuarios ficticios del seed. */
@@ -37,7 +39,8 @@ export function migrationFiles(): string[] {
 
 /** Base nueva en memoria: imitación de Supabase, migraciones en orden y, si se pide, el seed. */
 export async function createDb({ seed = true } = {}): Promise<PGlite> {
-  const db = await PGlite.create();
+  // pgTAP se carga como en Supabase, para poder ejecutar supabase/tests con la misma base.
+  const db = await PGlite.create({ extensions: { pgtap } });
   await db.exec(readFileSync(SHIM, 'utf8'));
   for (const file of migrationFiles()) {
     try {

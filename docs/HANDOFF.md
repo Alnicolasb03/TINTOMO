@@ -2,6 +2,30 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-10 — DATA-01R
+
+`product-03-data-01` fusionada en `main` por fast-forward (`8c967c1`). Trabajo en la rama `data-01r-design-03a`.
+
+### Hecho
+- Migración correctiva `20261110000900_data01r_revision.sql`: demografías flexibles, diario de lectura, historial de reseñas, favoritos atómicos, perfiles privados, fechas de novedades y privilegios por defecto cerrados.
+- `seed.sql` con salvaguarda.
+- Pruebas pgTAP en `supabase/tests/database/`.
+- `tools/db-check` ejecuta pgTAP con `@electric-sql/pglite-pgtap` y añade `revision.test.ts`.
+- Informe en `docs/DATA_01R_REVISION.md`.
+
+### Comprobado
+`tools/db-check`: 68 de 68. Nada en Supabase real.
+
+### Cuidado
+- `set role` se valida contra el usuario de la sesión: no sirve para probar escaladas.
+- Los disparadores de integridad corren con los permisos de quien escribe, y RLS puede hacerles ver menos filas.
+- Desde 0900, toda tabla o función nueva de `public` nace sin permisos para la app: concédelos en su migración.
+- En Node, al sustituir texto con `$` en `String.replace`, se convierte en `# Handoff entre sesiones
+
+Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
+
+.
+
 ## Sesión 2026-11-09 — PRODUCT-03 y DATA-01
 
 UI-02B3 fusionado en `main` por fast-forward (`3f9f53c`). Trabajo en la rama `product-03-data-01`, sin fusionar.

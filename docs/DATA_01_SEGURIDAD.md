@@ -1,6 +1,6 @@
 # DATA-01 — Seguridad y Row Level Security
 
-Actualizado: 2026-11-09. Implementado en `supabase/migrations/20261109000700_security.sql`. Pruebas en `tools/db-check/src/security.test.ts`.
+Actualizado: 2026-11-09. **Ampliado en DATA-01R:** perfiles privados, privilegios por defecto cerrados, diario e historial de reseñas, salvaguarda del seed y pruebas pgTAP (ver `DATA_01R_REVISION.md`). Implementado en `supabase/migrations/20261109000700_security.sql`. Pruebas en `tools/db-check/src/security.test.ts`.
 
 **Verificado en:** PostgreSQL 18.6 (PGlite) con los roles `anon`, `authenticated` y `service_role`, `auth.uid()` y los privilegios por defecto de Supabase reproducidos en `tools/db-check/sql/supabase-shim.sql`. **Falta repetirlo en una instancia real de Supabase.**
 

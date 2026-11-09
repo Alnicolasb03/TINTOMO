@@ -19,3 +19,5 @@ tools/catalog-audit/cache/
 # Supabase CLI
 supabase/.temp/
 supabase/.branches/
+# Referencias con material protegido: nunca en Git
+docs/referencias/*.png

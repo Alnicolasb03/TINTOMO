@@ -119,6 +119,21 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Capa de repositorios en la app (`mobile/src/data/repositories`), con implementación demo; las pantallas aún no la usan.
 - En la app, `Work.format` se sustituye por `tradition` y `workFormats`, con los mismos slugs que la base de datos.
 
+## Decisiones de DATA-01R (2026-11-10)
+
+- Correcciones en una migración nueva (0900), sin reescribir las ocho anteriores. Consolidar antes del primer push queda como opción de producto.
+- Demografía y tradición sin límite por obra; un único término principal por esquema, con certeza y prioridad.
+- Reseña principal única por persona y obra, con historial de versiones; relecturas como nuevos registros de lectura y diario de eventos con fecha.
+- Favoritos con unicidad diferida y función atómica `set_favorite_works`.
+- Perfiles privados (`is_public`): lo público pasa a ser solo para seguidores autorizados.
+- Novedades con estado de fecha (estimada, anunciada o confirmada) y cancelación.
+- Privilegios por defecto de `public` cerrados para `anon` y `authenticated`: toda tabla o función nueva debe concederse explícitamente.
+- `seed.sql` con salvaguarda contra bases con cuentas reales.
+- Borrado de cuenta en cascada, sin anonimización; se ejecuta desde el servidor.
+- Pruebas pgTAP en `supabase/tests/database/`, ejecutadas también en PGlite con `@electric-sql/pglite-pgtap` (Apache-2.0).
+- La imagen de referencia con material comercial queda excluida en `.gitignore`.
+- Login recomendado para DATA-02: correo con código o enlace mágico. Pendiente de confirmar.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

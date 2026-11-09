@@ -25,7 +25,7 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 8);
+    assert.equal(files.length, 9);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;
@@ -175,20 +175,24 @@ describe('taxonomías', () => {
     assert.equal(n, 0);
   });
 
-  it('una obra no puede tener dos demografías ni dos tradiciones', async () => {
+  it('una obra puede tener varias demografías o tradiciones, pero un solo término principal por esquema', async () => {
+    await isolated(db, async () => {
+      await db.query(
+        `insert into work_terms (work_id, term_id, certainty) select $1, id, 'probable' from taxonomy_terms where scheme_id = 'demography' and slug = 'shonen'`,
+        [WORKS.kofu],
+      );
+      const { n } = await one<{ n: number }>(
+        `select count(*)::int n from work_terms wt join taxonomy_terms t on t.id = wt.term_id where wt.work_id = $1 and t.scheme_id = 'demography'`,
+        [WORKS.kofu],
+      );
+      assert.equal(n, 2);
+    });
     assert.match(
       (await rejects(
-        `insert into work_terms (work_id, term_id) select $1, id from taxonomy_terms where scheme_id = 'demography' and slug = 'shonen'`,
+        `insert into work_terms (work_id, term_id, is_primary) select $1, id, true from taxonomy_terms where scheme_id = 'tradition' and slug = 'manhwa'`,
         [WORKS.kofu],
       )) ?? '',
-      /ya tiene 1 término/,
-    );
-    assert.match(
-      (await rejects(
-        `insert into work_terms (work_id, term_id) select $1, id from taxonomy_terms where scheme_id = 'tradition' and slug = 'manhwa'`,
-        [WORKS.kofu],
-      )) ?? '',
-      /ya tiene 1 término/,
+      /término principal de tradition/,
     );
   });
 

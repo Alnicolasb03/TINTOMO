@@ -3,6 +3,15 @@
 -- Son los mismos datos que usa la app en mobile/src/data, con UUID fijos para las pruebas.
 -- Ninguna edición lleva ISBN: no se inventan identificadores.
 
+-- Salvaguarda: si la base ya tiene alguna cuenta que no sea de la demo, no se aplica nada.
+do $$
+begin
+  if exists (select 1 from auth.users where email is null or email not like '%@demo.invalid') then
+    raise exception 'seed.sql es de demostración: esta base tiene cuentas que no son ficticias. No se aplica.';
+  end if;
+end;
+$$;
+
 insert into public.metadata_sources (id, name, license, requires_attribution, status, terms_reviewed_on, notes) values
   ('tintomo-demo', 'Datos de demostración (ficticios)', 'Datos propios ficticios', false, 'approved', '2026-11-09',
    'Solo para desarrollo local.');
@@ -166,18 +175,18 @@ insert into public.publication_contents (publication_id, work_id, position, is_c
   ('50000000-0000-4000-8000-000000000011', '10000000-0000-4000-8000-000000000003', 1, false,
    '70000000-0000-4000-8000-000000000004', '70000000-0000-4000-8000-000000000004');
 
-insert into public.editions (id, publication_id, publisher_id, imprint_id, country_code, language_code, format_id, released_on, release_status, expected_on, expected_precision, catalog_state) values
-  ('60000000-0000-4000-8000-000000000001', '50000000-0000-4000-8000-000000000001', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2023-05-10', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000002', '50000000-0000-4000-8000-000000000002', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2021-03-02', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000003', '50000000-0000-4000-8000-000000000003', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2024-10-01', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000004', '50000000-0000-4000-8000-000000000004', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2022-09-15', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000005', '50000000-0000-4000-8000-000000000005', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2020-11-20', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000006', '50000000-0000-4000-8000-000000000005', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'digital', '2022-02-01', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000007', '50000000-0000-4000-8000-000000000007', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'digital', '2024-04-04', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000008', '50000000-0000-4000-8000-000000000008', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'hardcover', '2025-01-21', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000009', '50000000-0000-4000-8000-000000000009', '30000000-0000-4000-8000-000000000001', '30000000-0000-4000-8000-000000000003', 'ES', 'es', 'paperback', '2019-06-12', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000010', '50000000-0000-4000-8000-000000000010', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2023-07-07', 'published', null, null, 'published'),
-  ('60000000-0000-4000-8000-000000000011', '50000000-0000-4000-8000-000000000011', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', null, 'announced', '2027-03-01', 'month', 'published');
+insert into public.editions (id, publication_id, publisher_id, imprint_id, country_code, language_code, format_id, released_on, release_status, expected_on, expected_precision, expected_status, catalog_state) values
+  ('60000000-0000-4000-8000-000000000001', '50000000-0000-4000-8000-000000000001', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2023-05-10', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000002', '50000000-0000-4000-8000-000000000002', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2021-03-02', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000003', '50000000-0000-4000-8000-000000000003', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2024-10-01', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000004', '50000000-0000-4000-8000-000000000004', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2022-09-15', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000005', '50000000-0000-4000-8000-000000000005', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'hardcover', '2020-11-20', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000006', '50000000-0000-4000-8000-000000000005', '30000000-0000-4000-8000-000000000001', null, 'ES', 'es', 'digital', '2022-02-01', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000007', '50000000-0000-4000-8000-000000000007', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'digital', '2024-04-04', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000008', '50000000-0000-4000-8000-000000000008', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'hardcover', '2025-01-21', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000009', '50000000-0000-4000-8000-000000000009', '30000000-0000-4000-8000-000000000001', '30000000-0000-4000-8000-000000000003', 'ES', 'es', 'paperback', '2019-06-12', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000010', '50000000-0000-4000-8000-000000000010', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', '2023-07-07', 'published', null, null, null, 'published'),
+  ('60000000-0000-4000-8000-000000000011', '50000000-0000-4000-8000-000000000011', '30000000-0000-4000-8000-000000000002', null, 'ES', 'es', 'paperback', null, 'announced', '2027-03-01', 'month', 'announced', 'published');
 
 -- La edición digital es variante de la integral en papel.
 insert into public.edition_relations (from_edition_id, to_edition_id, kind) values
@@ -186,8 +195,8 @@ insert into public.edition_relations (from_edition_id, to_edition_id, kind) valu
 insert into public.credits (person_id, role_id, edition_id) values
   ('20000000-0000-4000-8000-000000000014', 'translator', '60000000-0000-4000-8000-000000000004');
 
-insert into public.release_announcements (edition_id, source_id, announced_on, expected_on, expected_precision, reported_status, verification, notes) values
-  ('60000000-0000-4000-8000-000000000011', 'tintomo-demo', '2026-10-15', '2027-03-01', 'month', 'announced', 'source_confirmed',
+insert into public.release_announcements (edition_id, source_id, publisher_id, announced_on, expected_on, expected_precision, reported_status, reported_expected_status, verification, notes) values
+  ('60000000-0000-4000-8000-000000000011', 'tintomo-demo', '30000000-0000-4000-8000-000000000002', '2026-10-15', '2027-03-01', 'month', 'announced', 'announced', 'source_confirmed',
    'Anuncio ficticio para probar el calendario.');
 
 -- ─── Cuentas y perfiles ficticios ───────────────────────────────────────────────────────────

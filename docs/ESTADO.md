@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-09.
+Actualizado: 2026-11-10.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -22,6 +22,7 @@ Actualizado: 2026-11-09.
 - [x] PRODUCT-03: clasificación Cómics y Manga, demografías y géneros separados, editoriales destacadas como datos. Detalle en `docs/PRODUCT_03_TAXONOMIAS.md`.
 - [x] DATA-01: esquema PostgreSQL, RLS, datos ficticios y pruebas en local con PGlite. Detalle en `docs/DATA_01_*.md`.
 - [ ] DATA-01 en Supabase real (local con Docker o proyecto de desarrollo): no aplicado. Necesita acción de producto.
+- [x] DATA-01R: revisión del modelo y la seguridad con migración correctiva y pruebas pgTAP. Detalle en `docs/DATA_01R_REVISION.md`.
 - [ ] DATA-02: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -37,7 +38,8 @@ Actualizado: 2026-11-09.
 - **UI-02B2: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %. Salvedades: recorrido de TalkBack no ejecutado (ignora la entrada inyectada por `adb`), sin móvil físico ni iOS. Fusionado en `main` por fast-forward (`17029f6`). Capturas en `docs/capturas/ui-02b2/`.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
-- **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Rama `product-03-data-01`, sin fusionar.
+- **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
+- **DATA-01R: SUPERADO en local.** 68 de 68 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones. Supabase real sigue sin probar.
 
 ## Última comprobación
 
@@ -49,7 +51,7 @@ Actualizado: 2026-11-09.
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Biblioteca y navegación en seis combinaciones; véase `UI_02B3_BIBLIOTECA.md` |
-| `tools/db-check/` | `npm test` | 52 de 52 (31 de integridad y 21 de permisos), PGlite 0.5.15 |
+| `tools/db-check/` | `npm test` | 68 de 68 (integridad, permisos, revisión y pgTAP), PGlite 0.5.15 |
 | `tools/db-check/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |

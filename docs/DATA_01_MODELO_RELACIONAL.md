@@ -1,6 +1,6 @@
 # DATA-01 — Modelo relacional
 
-Actualizado: 2026-11-09. Sustituye la propuesta conceptual de `CAT_01_MODELO_DATOS.md` como referencia. Esquema en `supabase/migrations/`; datos ficticios en `supabase/seed.sql`.
+Actualizado: 2026-11-09. **Revisado en DATA-01R (2026-11-10): ver `DATA_01R_REVISION.md`**, que cambia demografías, diario, reseñas, favoritos, perfiles privados y novedades. Sustituye la propuesta conceptual de `CAT_01_MODELO_DATOS.md` como referencia. Esquema en `supabase/migrations/`; datos ficticios en `supabase/seed.sql`.
 
 **Estado:** las migraciones se han aplicado y probado en PostgreSQL 18.6 (PGlite, WebAssembly) con un entorno que imita a Supabase. **No se han aplicado todavía en Supabase**, ni en local con su CLI ni en un proyecto. Véase el apartado 6.
 
