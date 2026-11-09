@@ -16,3 +16,6 @@ coverage/
 *.pem
 research/cache/
 tools/catalog-audit/cache/
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/

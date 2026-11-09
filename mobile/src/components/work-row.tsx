@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import type { Work } from '@/domain/catalog';
+import { sectionOf } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { PressArea } from '@/components/ui/press-area';
 import { color, space, TOUCH_TARGET } from '@/theme/tokens';
@@ -19,7 +20,7 @@ export function WorkRow({ work, detail }: { work: Work; detail?: string }) {
       <View style={styles.text}>
         <AppText variant="sectionTitle">{work.title}</AppText>
         <AppText variant="meta">
-          {work.creators.join(', ')} · {strings.format[work.format]}
+          {work.creators.join(', ')} · {strings.sectionItem[sectionOf(work) ?? 'other']}
         </AppText>
         {detail ? <AppText variant="label">{detail}</AppText> : null}
       </View>

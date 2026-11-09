@@ -14,6 +14,7 @@ import {
   type ReadingStatus,
   type WishlistEntry,
 } from '@/domain/library';
+import { sectionOf } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { useLayout, type TextLevel } from '@/theme/layout';
 import { color, radius, space } from '@/theme/tokens';
@@ -84,7 +85,7 @@ export function ReadingCard({ log, work, owned, wanted }: ReadingCardProps) {
     <Row work={work} label={`${work.title}. ${status}. ${ownership}`}>
       <AppText variant="cardTitle">{work.title}</AppText>
       <AppText variant="meta">
-        {work.creators.join(', ')} · {strings.format[work.format]}
+        {work.creators.join(', ')} · {strings.sectionItem[sectionOf(work) ?? 'other']}
       </AppText>
       <StatusTag status={log.status} />
       {showBar ? <ProgressBar ratio={ratio} muted={log.status !== 'reading'} /> : null}
@@ -177,7 +178,7 @@ export function WishCard({ entry, work, edition, readingStatus }: WishCardProps)
     <Row work={work} label={`${work.title}. ${strings.library.wantedTag}`}>
       <AppText variant="cardTitle">{work.title}</AppText>
       <AppText variant="meta">
-        {work.creators.join(', ')} · {strings.format[work.format]}
+        {work.creators.join(', ')} · {strings.sectionItem[sectionOf(work) ?? 'other']}
       </AppText>
       <Tag icon="bookmark-outline" label={strings.library.wantedEdition(target)} tone="alert" />
       {readingStatus ? <StatusTag status={readingStatus} /> : null}

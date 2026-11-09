@@ -93,6 +93,32 @@ Técnicas de UI-02B3 (2026-11-07):
 - `EXPO_PUBLIC_DEMO_ART` (`off` o `broken`) para probar sin imágenes o con fallo de carga.
 - Umbral de texto con margen de 0,01: Android informa 130 % como 1,2999999.
 
+## Decisiones de PRODUCT-03 y DATA-01 (2026-11-09)
+
+Aprobadas por producto (encargo):
+
+- Gran apartado «Cómics»; «cómic americano», «cómic europeo» y «novela gráfica» dejan de ser categorías principales y quedan como metadatos.
+- Accesos destacados a Marvel, DC e Image Comics como editoriales, no como géneros.
+- Manga con demografías (shōnen, seinen, shōjo, josei, kodomo) separadas de géneros y temáticas; varias etiquetas por obra.
+- Manhwa, manhua y webtoon clasificados correctamente y sin enumeraciones rígidas.
+
+Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_RELACIONAL.md`, apartado 5):
+
+- Esquema PostgreSQL para Supabase en `supabase/migrations/` (ocho migraciones) y datos ficticios en `supabase/seed.sql`, que solo se aplica en local.
+- UUID internos en catálogo y contenido personal. ISBN en `edition_identifiers`, no único y nunca clave.
+- Lectura → obra; ejemplar → edición; deseo → obra (o edición). Tres tablas independientes.
+- Taxonomías como datos: cinco esquemas (tradición, demografía, género, temática, formato), términos con etiquetas por idioma, secciones de interfaz definidas por reglas sobre términos.
+- Manhwa y manhua no son manga: sección propia, preparada y oculta hasta que producto decida.
+- Editorial original (`work_publishers`) separada de la española (`editions`).
+- Novedades: estado consolidado en `editions` e historial de anuncios por fuente en `release_announcements` con verificación y fecha de comprobación. Sin fuentes conectadas.
+- Recomendaciones: solo estructura. Consentimiento por tipo de dato, desactivado por defecto; motivos guardados para explicar; afinidades entre personas siempre agregadas.
+- Seguridad: privilegios retirados y concedidos de forma explícita más RLS en todas las tablas. Catálogo solo escribible con `service_role` desde servidor. Visibilidad en una única función `private.can_view`. Contenido personal privado por defecto (favoritos, públicos por ser escaparate).
+- Una reseña por persona y obra.
+- Sin `force row level security`: las funciones `security definer` deben poder leer.
+- Verificación local con PGlite (`tools/db-check`, Apache-2.0) y una imitación de Supabase, porque en esta máquina no hay Docker, WSL ni PostgreSQL. No sustituye a probar en Supabase.
+- Capa de repositorios en la app (`mobile/src/data/repositories`), con implementación demo; las pantallas aún no la usan.
+- En la app, `Work.format` se sustituye por `tradition` y `workFormats`, con los mismos slugs que la base de datos.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

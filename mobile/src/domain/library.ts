@@ -1,5 +1,6 @@
-import type { Edition, FormatKey, Work } from '@/domain/catalog';
+import type { Edition, Work } from '@/domain/catalog';
 import { byId } from '@/domain/catalog';
+import { sectionOf, type SectionKey } from '@/domain/taxonomy';
 import type { Visibility } from '@/domain/visibility';
 
 /**
@@ -55,7 +56,8 @@ export interface WishlistEntry {
 }
 
 export type StatusFilter = ReadingStatus | 'all';
-export type FormatFilter = FormatKey | 'all';
+/** Filtro por sección del catálogo (Cómics, Manga). */
+export type SectionFilter = SectionKey | 'all';
 export type CollectionFilter = 'all' | CopyMedium | 'wanted';
 
 export interface LibrarySource {
@@ -78,17 +80,21 @@ export function wishlistOf(source: LibrarySource, userId: string): WishlistEntry
   return source.wishlist.filter((entry) => entry.userId === userId);
 }
 
+function inSection(work: Work | undefined, section: SectionKey): boolean {
+  return work !== undefined && sectionOf(work) === section;
+}
+
 export function filterReadings(
   logs: readonly ReadingLog[],
   works: readonly Work[],
   status: StatusFilter,
-  format: FormatFilter,
+  section: SectionFilter,
 ): ReadingLog[] {
   const index = byId(works);
   return logs.filter(
     (log) =>
       (status === 'all' || log.status === status) &&
-      (format === 'all' || index.get(log.workId)?.format === format),
+      (section === 'all' || inSection(index.get(log.workId), section)),
   );
 }
 
@@ -119,22 +125,22 @@ export function filterCopies(
   source: LibrarySource,
   copies: readonly Copy[],
   medium: CopyMedium | 'all',
-  format: FormatFilter,
+  section: SectionFilter,
 ): Copy[] {
   return copies.filter(
     (copy) =>
       (medium === 'all' || copy.medium === medium) &&
-      (format === 'all' || worksOfCopy(source, copy).some((work) => work.format === format)),
+      (section === 'all' || worksOfCopy(source, copy).some((work) => inSection(work, section))),
   );
 }
 
 export function filterWishlist(
   entries: readonly WishlistEntry[],
   works: readonly Work[],
-  format: FormatFilter,
+  section: SectionFilter,
 ): WishlistEntry[] {
   const index = byId(works);
-  return entries.filter((entry) => format === 'all' || index.get(entry.workId)?.format === format);
+  return entries.filter((entry) => section === 'all' || inSection(index.get(entry.workId), section));
 }
 
 export function ownsWork(source: LibrarySource, userId: string, workId: string): boolean {

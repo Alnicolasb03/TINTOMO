@@ -7,7 +7,8 @@ import { Screen } from '@/components/screen';
 import { FilterChips } from '@/components/ui/filter-chips';
 import { EmptyState } from '@/components/ui/primitives';
 import { SegmentedControl } from '@/components/ui/segmented-control';
-import { byId, type FormatKey } from '@/domain/catalog';
+import { byId } from '@/domain/catalog';
+import { SECTIONS } from '@/domain/taxonomy';
 import {
   copiesOf,
   countByStatus,
@@ -22,7 +23,7 @@ import {
   wishlistOf,
   worksOfCopy,
   type CopyMedium,
-  type FormatFilter,
+  type SectionFilter,
   type StatusFilter,
 } from '@/domain/library';
 import { strings } from '@/i18n/es';
@@ -45,18 +46,17 @@ const HINTS: Record<LibraryView, string> = {
   wishlist: strings.library.wishlistHint,
 };
 
-const FORMATS: readonly FormatKey[] = ['manga', 'us', 'eu', 'graphicNovel'];
-const FORMAT_OPTIONS: readonly { value: FormatFilter; label: string }[] = [
-  { value: 'all', label: strings.common.allFormats },
-  ...FORMATS.map((value) => ({ value, label: strings.format[value] })),
+const SECTION_OPTIONS: readonly { value: SectionFilter; label: string }[] = [
+  { value: 'all', label: strings.common.allSections },
+  ...SECTIONS.map((value) => ({ value, label: strings.section[value] })),
 ];
 
 /** En Mis lecturas, lo que se está leyendo va primero. */
 const STATUS_ORDER = new Map(READING_STATUSES.map((status, index) => [status, index]));
 
 interface FilterProps {
-  format: FormatFilter;
-  onFormatChange: (format: FormatFilter) => void;
+  format: SectionFilter;
+  onFormatChange: (format: SectionFilter) => void;
 }
 
 function Readings({ format, onFormatChange, status, onStatusChange }: FilterProps & {
@@ -79,7 +79,7 @@ function Readings({ format, onFormatChange, status, onStatusChange }: FilterProp
     <>
       <View style={styles.filters}>
         <FilterChips options={options} value={status} onChange={onStatusChange} />
-        <FilterChips options={FORMAT_OPTIONS} value={format} onChange={onFormatChange} />
+        <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
       </View>
       <View style={styles.list}>
         {visible.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
@@ -133,7 +133,7 @@ function Collection({ format, onFormatChange, medium, onMediumChange }: FilterPr
     <>
       <View style={styles.filters}>
         <FilterChips options={options} value={medium} onChange={onMediumChange} />
-        <FilterChips options={FORMAT_OPTIONS} value={format} onChange={onFormatChange} />
+        <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
       </View>
       {items.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
       {grid ? (
@@ -161,7 +161,7 @@ function Wishlist({ format, onFormatChange }: FilterProps) {
 
   return (
     <>
-      <FilterChips options={FORMAT_OPTIONS} value={format} onChange={onFormatChange} />
+      <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
       <View style={styles.list}>
         {visible.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
         {visible.map((entry) => {
@@ -185,7 +185,7 @@ export default function LibraryScreen() {
   const { textLevel } = useLayout();
   // Todo el estado vive aquí: cambiar de vista, abrir una ficha o cambiar de pestaña no lo pierde.
   const [view, setView] = useState<LibraryView>('readings');
-  const [format, setFormat] = useState<FormatFilter>('all');
+  const [format, setFormat] = useState<SectionFilter>('all');
   const [status, setStatus] = useState<StatusFilter>('all');
   const [medium, setMedium] = useState<CopyMedium | 'all'>('all');
   // Con texto ampliado, la explicación va al final: así las obras aparecen antes.

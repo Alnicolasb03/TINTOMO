@@ -1,0 +1,50 @@
+import type { Edition, Work } from '@/domain/catalog';
+import type { Copy, ReadingLog, ReadingStatus, WishlistEntry } from '@/domain/library';
+import type { ReadingList, Review, UserProfile } from '@/domain/social';
+import type { SectionKey } from '@/domain/taxonomy';
+import type { Visibility } from '@/domain/visibility';
+
+/**
+ * Contratos de acceso a datos. Las pantallas dependerán de estas interfaces, no de dónde
+ * vienen los datos: hoy de la demo en memoria, mañana de Supabase (DATA-02).
+ * Todo es asíncrono porque la implementación real lo será.
+ *
+ * Regla: la seguridad la decide el servidor (RLS). Estas interfaces nunca reciben el id de
+ * quien mira para filtrar permisos: lo sabe la sesión.
+ */
+export interface CatalogRepository {
+  listWorks(filter?: { section?: SectionKey }): Promise<Work[]>;
+  getWork(id: string): Promise<Work | null>;
+  editionsOfWork(workId: string): Promise<Edition[]>;
+}
+
+export interface ReadingLogInput {
+  workId: string;
+  status: ReadingStatus;
+  progress: ReadingLog['progress'];
+  visibility: Visibility;
+}
+
+export interface LibraryRepository {
+  /** Lo propio de la sesión. */
+  myReadingLogs(): Promise<ReadingLog[]>;
+  myCopies(): Promise<Copy[]>;
+  myWishlist(): Promise<WishlistEntry[]>;
+  saveReadingLog(input: ReadingLogInput): Promise<ReadingLog>;
+  /** Lo que otra persona permite ver; el servidor filtra. */
+  visibleCopiesOf(userId: string): Promise<Copy[]>;
+}
+
+export interface SocialRepository {
+  profileByHandle(handle: string): Promise<UserProfile | null>;
+  publicReviewsOfWork(workId: string): Promise<Review[]>;
+  listById(id: string): Promise<ReadingList | null>;
+  follow(userId: string): Promise<void>;
+  unfollow(userId: string): Promise<void>;
+}
+
+export interface Repositories {
+  catalog: CatalogRepository;
+  library: LibraryRepository;
+  social: SocialRepository;
+}

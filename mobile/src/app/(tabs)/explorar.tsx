@@ -1,21 +1,20 @@
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { WorkRow } from '@/components/work-row';
-import type { FormatKey } from '@/domain/catalog';
+import { SECTIONS, sectionOf } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
 
-const FORMATS: readonly FormatKey[] = ['manga', 'us', 'eu', 'graphicNovel'];
-
+/** Dos grandes apartados: Cómics y Manga. Origen y formato quedan como metadatos de cada obra. */
 export default function ExploreScreen() {
   const { data } = useDemoSession();
 
   return (
     <Screen title={strings.explore.title} intro={strings.explore.intro}>
-      {FORMATS.map((format) => (
-        <Section key={format} title={strings.format[format]}>
+      {SECTIONS.map((section) => (
+        <Section key={section} title={strings.section[section]}>
           {data.works
-            .filter((work) => work.format === format)
+            .filter((work) => sectionOf(work) === section)
             .map((work) => (
               <WorkRow key={work.id} work={work} />
             ))}

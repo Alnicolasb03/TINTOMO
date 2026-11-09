@@ -8,6 +8,7 @@ import { ProgressBar } from '@/components/ui/primitives';
 import { PressArea } from '@/components/ui/press-area';
 import type { Work } from '@/domain/catalog';
 import { progressRatio, type ReadingLog } from '@/domain/library';
+import { sectionOf } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { useLayout } from '@/theme/layout';
 import { coverSize, space, TOUCH_TARGET } from '@/theme/tokens';
@@ -19,7 +20,7 @@ export function ProgressRow({ log, work }: { log: ReadingLog; work: Work }) {
   const ratio = progressRatio(log);
   const detail = progressText(log);
   const cover = textLevel === 'max' ? coverSize.sm : coverSize.row;
-  const byline = `${work.creators.join(', ')} · ${strings.format[work.format]}`;
+  const byline = `${work.creators.join(', ')} · ${strings.sectionItem[sectionOf(work) ?? 'other']}`;
 
   return (
     <PressArea

@@ -1,6 +1,6 @@
 # CAT-01 — Modelo conceptual de datos
 
-Estado: propuesta conceptual. No hay migraciones ni esquema SQL definitivo: se fijarán cuando se aprueben las fuentes.
+Estado: propuesta conceptual de CAT-01. **Desde DATA-01 la referencia es `DATA_01_MODELO_RELACIONAL.md`**, con el esquema SQL en `supabase/migrations/`.
 
 ## Principios
 

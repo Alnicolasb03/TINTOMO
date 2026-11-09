@@ -1,3 +1,4 @@
+import { sectionOf, SECTION_TRADITIONS } from '@/domain/taxonomy';
 import { demoDataset as data, DEMO_VIEWER_ID as ME } from '@/data/demo';
 import {
   countByStatus,
@@ -90,9 +91,34 @@ describe('filtros y progreso', () => {
     expect(countByStatus(logs)).toEqual({ all: 9, finished: 3, reading: 2, pending: 2, paused: 1, abandoned: 1 });
   });
 
-  it('combinan estado y formato', () => {
+  it('combinan estado y sección', () => {
     expect(filterReadings(logs, data.works, 'pending', 'manga')).toHaveLength(2);
-    expect(filterReadings(logs, data.works, 'pending', 'eu')).toHaveLength(0);
+    expect(filterReadings(logs, data.works, 'pending', 'comics')).toHaveLength(0);
+  });
+});
+
+describe('secciones del catálogo', () => {
+  const logs = readingLogsOf(data, ME);
+
+  it('Cómics agrupa tradiciones distintas; origen y formato siguen siendo metadatos', () => {
+    const comics = data.works.filter((work) => sectionOf(work) === 'comics');
+    expect(new Set(comics.map((work) => work.tradition))).toEqual(new Set(['comic_spanish', 'comic_us', 'bande_dessinee']));
+    expect(comics.filter((work) => work.workFormats.includes('novela_grafica'))).toHaveLength(3);
+    expect(data.works.filter((work) => sectionOf(work) === 'manga')).toHaveLength(3);
+  });
+
+  it('manhwa y manhua no se clasifican como manga', () => {
+    expect(sectionOf({ tradition: 'manhwa' })).toBeNull();
+    expect(sectionOf({ tradition: 'manhua' })).toBeNull();
+    expect(sectionOf({ tradition: 'manga' })).toBe('manga');
+  });
+
+  it('coinciden con las reglas de la base de datos', () => {
+    const { readFileSync } = jest.requireActual<{ readFileSync: (path: string, encoding: string) => string }>('fs');
+    const sql = readFileSync('../supabase/migrations/20261109000800_reference_data.sql', 'utf8');
+    const comicsRule = sql.match(/select 'comics', id from public\.taxonomy_terms\s+where scheme_id = 'tradition' and slug in \(([^)]*)\)/);
+    const slugs = comicsRule?.[1]?.match(/'([a-z_]+)'/g)?.map((value) => value.slice(1, -1));
+    expect(slugs).toEqual([...SECTION_TRADITIONS.comics]);
   });
 
   it('calculan el progreso', () => {

@@ -2,18 +2,18 @@ import type { Edition, Work } from '@/domain/catalog';
 
 /** Obras, autorías y editoriales inventadas. Ningún dato corresponde a una publicación real. */
 export const demoWorks: readonly Work[] = [
-  { id: 'd1', title: 'La cartógrafa de tinta', creators: ['Nerea Prados'], format: 'graphicNovel', ink: 'cyan', volumes: null },
-  { id: 'd2', title: 'Mareas de óxido', creators: ['Iván Lorca'], format: 'eu', ink: 'magenta', volumes: 3 },
-  { id: 'd3', title: 'El último tranvía de Kōfu', creators: ['Aoi Hanamura'], format: 'manga', ink: 'yellow', volumes: 12 },
-  { id: 'd4', title: 'Capitana Vértigo', creators: ['Dana Whitlock'], format: 'us', ink: 'magenta', volumes: 6 },
-  { id: 'd5', title: 'Faro de papel', creators: ['Marta Bellver'], format: 'eu', ink: 'yellow', volumes: null },
-  { id: 'd6', title: 'Jardín de ceniza', creators: ['Ren Tachibana'], format: 'manga', ink: 'cyan', volumes: 9 },
-  { id: 'd7', title: 'Ciudad sin eco', creators: ['Lucía Ferrer', 'Pol Andreu'], format: 'graphicNovel', ink: 'magenta', volumes: null },
-  { id: 'd8', title: 'Noche de grúas', creators: ['Sam Okafor'], format: 'us', ink: 'cyan', volumes: 4 },
-  { id: 'd9', title: 'El herbario mudo', creators: ['Clara Sanz'], format: 'graphicNovel', ink: 'yellow', volumes: null },
-  { id: 'd10', title: 'Hijas del monzón', creators: ['Mei Takara'], format: 'manga', ink: 'magenta', volumes: 7 },
-  { id: 'd11', title: 'Los relojes de sal', creators: ['Hugo Vidal'], format: 'eu', ink: 'cyan', volumes: 2 },
-  { id: 'd12', title: 'Sótano azul', creators: ['Ada Lindqvist'], format: 'us', ink: 'yellow', volumes: null },
+  { id: 'd1', title: 'La cartógrafa de tinta', creators: ['Nerea Prados'], tradition: 'comic_spanish', workFormats: ['novela_grafica'], ink: 'cyan', volumes: null },
+  { id: 'd2', title: 'Mareas de óxido', creators: ['Iván Lorca'], tradition: 'comic_spanish', workFormats: [], ink: 'magenta', volumes: 3 },
+  { id: 'd3', title: 'El último tranvía de Kōfu', creators: ['Aoi Hanamura'], tradition: 'manga', workFormats: [], ink: 'yellow', volumes: 12 },
+  { id: 'd4', title: 'Capitana Vértigo', creators: ['Dana Whitlock'], tradition: 'comic_us', workFormats: [], ink: 'magenta', volumes: 6 },
+  { id: 'd5', title: 'Faro de papel', creators: ['Marta Bellver'], tradition: 'comic_spanish', workFormats: [], ink: 'yellow', volumes: null },
+  { id: 'd6', title: 'Jardín de ceniza', creators: ['Ren Tachibana'], tradition: 'manga', workFormats: [], ink: 'cyan', volumes: 9 },
+  { id: 'd7', title: 'Ciudad sin eco', creators: ['Lucía Ferrer', 'Pol Andreu'], tradition: 'comic_spanish', workFormats: ['novela_grafica'], ink: 'magenta', volumes: null },
+  { id: 'd8', title: 'Noche de grúas', creators: ['Sam Okafor'], tradition: 'comic_us', workFormats: [], ink: 'cyan', volumes: 4 },
+  { id: 'd9', title: 'El herbario mudo', creators: ['Clara Sanz'], tradition: 'comic_spanish', workFormats: ['novela_grafica'], ink: 'yellow', volumes: null },
+  { id: 'd10', title: 'Hijas del monzón', creators: ['Mei Takara'], tradition: 'manga', workFormats: [], ink: 'magenta', volumes: 7 },
+  { id: 'd11', title: 'Los relojes de sal', creators: ['Hugo Vidal'], tradition: 'bande_dessinee', workFormats: [], ink: 'cyan', volumes: 2 },
+  { id: 'd12', title: 'Sótano azul', creators: ['Ada Lindqvist'], tradition: 'comic_us', workFormats: [], ink: 'yellow', volumes: null },
 ];
 
 const PUBLISHER_A = 'Ediciones Albor (ficticia)';

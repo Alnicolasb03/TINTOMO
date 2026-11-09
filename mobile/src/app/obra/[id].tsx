@@ -11,6 +11,7 @@ import { EmptyState, ProgressBar, Tag } from '@/components/ui/primitives';
 import { byId } from '@/domain/catalog';
 import { copiesOf, progressRatio, readingOf, wantsWork } from '@/domain/library';
 import { exploreFeed } from '@/domain/social';
+import { sectionOf } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
 import { space } from '@/theme/tokens';
@@ -45,7 +46,11 @@ export default function WorkScreen() {
             {work.title}
           </AppText>
           <AppText variant="meta">{work.creators.join(', ')}</AppText>
-          <AppText variant="label">{strings.format[work.format]}</AppText>
+          <AppText variant="label">
+            {[strings.sectionItem[sectionOf(work) ?? 'other'], strings.tradition[work.tradition], ...work.workFormats.map((format) => strings.workFormat[format])]
+              .filter((label, index, all) => label && all.indexOf(label) === index)
+              .join(' · ')}
+          </AppText>
         </View>
       </View>
 

@@ -2,6 +2,46 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-09 — PRODUCT-03 y DATA-01
+
+UI-02B3 fusionado en `main` por fast-forward (`3f9f53c`). Trabajo en la rama `product-03-data-01`, sin fusionar.
+
+### Hecho
+
+- **Taxonomías como datos**:
+  - Cinco esquemas: tradición, demografía, género, temática y formato.
+  - Secciones Cómics y Manga, más manhwa y manhua aparte y ocultos.
+  - Accesos Marvel, DC e Image como editoriales.
+  - Detalle en `docs/PRODUCT_03_TAXONOMIAS.md`.
+- **Esquema PostgreSQL para Supabase**: ocho migraciones en `supabase/migrations/` y datos ficticios en `supabase/seed.sql`. Detalle en `docs/DATA_01_MODELO_RELACIONAL.md`.
+- **Seguridad**: privilegios explícitos y RLS en todas las tablas. Detalle en `docs/DATA_01_SEGURIDAD.md`.
+- **Verificador local** `tools/db-check/` con PGlite (PostgreSQL 18.6 en WebAssembly) y una imitación de Supabase.
+- **App**:
+  - `Work.format` sustituido por `tradition` y `workFormats`; Explorar y los filtros de Biblioteca pasan a Cómics y Manga.
+  - Capa de repositorios en `mobile/src/data/repositories/`, que aún no usa ninguna pantalla.
+  - Plan en `docs/DATA_01_PLAN_INTEGRACION.md`.
+
+### Comprobado
+
+- `tools/db-check`: 52 de 52, de ellas 31 de integridad y 21 de permisos. Una prueba de mutación de la política de lecturas hizo fallar 2.
+- App: TypeScript, lint, 103 de 103 pruebas y `expo-doctor` 20 de 20.
+- `catalog-audit`: 53 de 53.
+- Emulador a 360 dp: Biblioteca completa a 100 % y Explorar con Cómics y Manga a 100 y 200 %. A 200 % se recorrieron y capturaron las tres vistas de Biblioteca; el recorrido de filtros y fichas no llegó a ejecutarse porque el script de `adb` falló al localizar el selector (problema del script, pendiente de arreglar). Sin `FATAL` en logcat.
+
+**No probado:** nada en Supabase real, ni local ni en proyecto, porque no hay Docker, WSL ni cuenta. Tampoco 411 dp ni 130 % tras el cambio de clasificación.
+
+### Cuidado
+
+- PGlite: cierra la base con `db.close()` o el proceso de Node no termina.
+- En PGlite, `query()` admite una sola sentencia; para varias, `exec()`.
+- En las pruebas, tras un error esperado dentro de una transacción hay que volver a un `savepoint`. El arnés lo hace.
+- Las migraciones no se editan una vez aplicadas en un proyecto: los cambios van en una migración nueva.
+- `seed.sql` crea usuarios ficticios en `auth.users`: nunca en un proyecto con personas reales.
+
+### Siguiente paso
+
+Producto debe crear el proyecto de desarrollo de Supabase (pasos en `DATA_01_PLAN_INTEGRACION.md`, apartado 4) y decidir el método de autenticación. Después, DATA-02, que no empieza sin autorización.
+
 ## Sesiones 2026-11-07 y 2026-11-08 — UI-02B3
 
 **GATE UI-02B3: SUPERADO** en emulador con Expo Go. UI-02B2 fusionado en `main` por fast-forward (`17029f6`); trabajo en la rama `ui-02b3-biblioteca`, sin fusionar. Detalle en `docs/UI_02B3_BIBLIOTECA.md`.

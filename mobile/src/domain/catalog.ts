@@ -1,16 +1,18 @@
 import type { InkName } from '@/theme/tokens';
 
 /**
- * Identidad bibliográfica. El modelo completo está en docs/CAT_01_MODELO_DATOS.md.
+ * Identidad bibliográfica. El modelo completo está en docs/DATA_01_MODELO_RELACIONAL.md.
  * Una obra no es una edición: una edición puede recopilar varias obras.
  */
-export type FormatKey = 'manga' | 'us' | 'eu' | 'graphicNovel';
 
 export interface Work {
   id: string;
   title: string;
   creators: readonly string[];
-  format: FormatKey;
+  /** Slug del esquema `tradition` (manga, comic_us, bande_dessinee...). Texto: lo define el catálogo. */
+  tradition: string;
+  /** Slugs del esquema `work_format` (novela_grafica, webtoon...). */
+  workFormats: readonly string[];
   ink: InkName;
   /** Tomos publicados, cuando la obra es una serie. */
   volumes: number | null;

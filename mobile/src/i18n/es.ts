@@ -13,7 +13,7 @@ export const es = {
   common: {
     back: 'Volver',
     all: 'Todo',
-    allFormats: 'Todos los formatos',
+    allSections: 'Cómics y manga',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
     sessionOnly: 'Los cambios duran hasta cerrar la app: esta demo no guarda nada.',
   },
@@ -79,12 +79,23 @@ export const es = {
     abandoned: 'Abandonado',
   },
   binding: { hardcover: 'Tapa dura', paperback: 'Rústica', digital: 'Digital' },
-  format: {
+  /** Secciones del catálogo (plural) y nombre de una obra de la sección (singular). */
+  section: { comics: 'Cómics', manga: 'Manga' },
+  sectionItem: { comics: 'Cómic', manga: 'Manga', other: 'Otros' },
+  /** Etiquetas de los términos; en la base de datos están en taxonomy_term_labels. */
+  tradition: {
+    comic_us: 'Cómic estadounidense',
+    bande_dessinee: 'Bande dessinée',
+    comic_spanish: 'Cómic español',
+    fumetto: 'Fumetto',
+    comic_british: 'Cómic británico',
+    comic_latin_american: 'Historieta latinoamericana',
+    comic_other: 'Otros cómics',
     manga: 'Manga',
-    us: 'Cómic americano',
-    eu: 'Cómic europeo',
-    graphicNovel: 'Novela gráfica',
-  },
+    manhwa: 'Manhwa',
+    manhua: 'Manhua',
+  } as Record<string, string>,
+  workFormat: { novela_grafica: 'Novela gráfica', webtoon: 'Webtoon' } as Record<string, string>,
   work: {
     yourReading: 'Tu lectura',
     yourCopies: 'Tus ejemplares',
