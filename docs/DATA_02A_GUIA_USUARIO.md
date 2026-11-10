@@ -1,0 +1,71 @@
+# DATA-02A — Guía para producto
+
+Actualizado: 2026-11-10. Qué hacer tú para que el proyecto avance, sin compartir claves por el chat.
+
+## Opción A (recomendada primero): Supabase local en este PC
+
+Permite probarlo todo sin cuenta, sin coste y sin tocar nada en internet.
+
+1. **Autoriza la instalación** de WSL y Docker Desktop.
+   - Docker Desktop es gratuito para uso personal, educativo y empresas pequeñas. Revisa sus condiciones si la empresa supera ese umbral.
+   - Alternativas que la CLI también acepta: Podman o Rancher Desktop.
+2. Instalación, que necesita permisos de administrador y probablemente reiniciar:
+   - en PowerShell como administrador, `wsl --install`;
+   - instala Docker Desktop desde docker.com con el motor WSL 2;
+   - abre Docker Desktop y espera a que indique que está en marcha.
+3. Avísame. Yo ejecuto `supabase start`, `db reset`, `test db`, `db advisors` y `npm run api-check`, y documento los resultados.
+
+## Opción B: proyecto remoto de desarrollo `tintomo-dev`
+
+### 1. Crear el proyecto (lo haces tú en el navegador)
+1. Entra en `https://supabase.com/dashboard` con tu cuenta.
+2. Crea una **organización nueva solo para desarrollo**, por ejemplo `tintomo-dev`, con el plan **Free**. Así no se mezcla con nada existente.
+   - El plan gratuito permite 2 proyectos activos, 500 MB de base y 50.000 usuarios activos al mes.
+   - Se pausa tras una semana sin uso.
+   - No contrates Pro (desde 25 $ al mes) ni complementos.
+3. **New project**:
+   - nombre `tintomo-dev`;
+   - región en la UE, por ejemplo Frankfurt o París;
+   - contraseña de base generada por el panel. **Guárdala en tu gestor de contraseñas; no me la pases.**
+4. Cuando termine, copia la **referencia** del proyecto: las 20 letras de `https://<ref>.supabase.co`. La referencia no es secreta y sí puedes dármela.
+
+### 2. Credenciales en local, sin pasarlas por el chat
+- **Inicio de sesión de la CLI:**
+  - en una terminal del proyecto: `cd tools/db-check`, luego `npx supabase login`;
+  - se abre el navegador y el token se guarda en tu equipo;
+  - no me lo copies.
+- **Vincular:** `npx supabase link --project-ref <ref> --workdir ../..`. La CLI te pedirá la contraseña de la base en la terminal: escríbela tú.
+- **Claves de API** (*Settings → API Keys* en el panel):
+  - `sb_publishable_…` es pública: es la que usará la app en DATA-02B;
+  - `sb_secret_…` salta toda la seguridad: nunca va en `mobile/`, ni en el repositorio, ni en el chat;
+  - si hiciera falta para el verificador remoto, va solo en `tools/db-check/.env.local`, que Git ignora, y la escribes tú.
+
+### 3. Comprobar que es solo de desarrollo
+Antes de que aplique nada, ejecuta tú o pídeme ejecutar estas órdenes, que solo leen:
+
+```bash
+npx supabase projects list --workdir ../..
+npx supabase migration list --remote --workdir ../..
+```
+
+Lo que debe cumplirse:
+- `projects list` muestra `tintomo-dev` con la referencia vinculada, en la organización de desarrollo;
+- `migration list --remote` muestra **cero** migraciones aplicadas en remoto;
+- el proyecto no tiene usuarios ni tablas propias: compruébalo en *Table Editor* y *Authentication*.
+
+Si algo no cuadra, me detengo.
+
+### 4. Vista previa y aprobación
+
+```bash
+npx supabase db push --remote --dry-run --workdir ../..
+```
+
+Lista las migraciones que se aplicarían sin aplicarlas. Deben ser las nueve de `DATA_02A_SUPABASE.md`, en ese orden.
+
+Después necesito tu aprobación expresa, con un texto como «Apruebo aplicar las 9 migraciones en tintomo-dev (ref …)». Solo entonces ejecutaré `db push --remote`. La CLI vuelve a pedir confirmación.
+
+### Lo que no se hará nunca en remoto
+- `db reset --remote`.
+- `--include-seed`: el seed es solo local y además se niega a ejecutarse si hay cuentas reales.
+- Contratar planes o complementos de pago.

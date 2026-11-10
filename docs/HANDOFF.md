@@ -2,6 +2,33 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-10 — DATA-02A (preparación)
+
+`data-01r-design-03a` fusionada en `main` por fast-forward (`15c9054`). Trabajo en la rama `data-02a-supabase`.
+
+### Hecho
+- **Supabase CLI 3.1.0** como dependencia exacta de `tools/db-check`. Se usa con `npx supabase … --workdir ../..`.
+- **`supabase init`**, probado antes en una copia. Genera `supabase/config.toml`, con `project_id = "tintomo"` y PostgreSQL 17, y `supabase/.gitignore`.
+- **Verificador de API** `tools/db-check/src/api/check-api.ts`:
+  - se lanza con `npm run api-check` y lee `.env.local`; plantilla en `.env.example`;
+  - por defecto solo admite un stack local.
+- **Documentación:** `DATA_02A_SUPABASE.md`, `DATA_02A_PRUEBAS_SEGURIDAD.md` y `DATA_02A_GUIA_USUARIO.md`.
+
+### Comprobado
+- `tools/db-check`, con 72 de 72 en PostgreSQL 18.6 (PGlite 0.5.15).
+- Copia temporal con PGlite 0.3.15 y PostgreSQL 17.5: migraciones, seed y 69 de 69 pruebas, sin pgTAP. La copia está en el scratchpad, no en el repositorio.
+- `npx supabase start` falla porque no hay Docker ni Podman.
+- `api-check`: el tipado es correcto y el freno rechaza un destino remoto sin autorizar. **No se ha ejecutado contra Supabase.**
+
+### Cuidado
+- Al ejecutar el verificador por primera vez, sus expectativas pueden fallar por diferencias reales de Supabase, como estados HTTP o mensajes. Investiga cada fallo antes de tocar la expectativa.
+- No pongas `--remote` en `db reset`, ni `--include-seed` en `db push`.
+
+### Siguiente decisión
+- Autorizar la instalación de WSL y Docker Desktop para el stack local.
+- Crear `tintomo-dev` según la guía.
+- DATA-02B sigue sin autorizar.
+
 ## Sesión 2026-11-10 — DESIGN-03A
 
 Misma rama `data-01r-design-03a`, en un commit aparte de DATA-01R. Sin fusionar en `main` ni subir.

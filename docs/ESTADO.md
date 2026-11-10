@@ -25,7 +25,10 @@ Actualizado: 2026-11-10.
 - [x] DATA-01R: revisión del modelo y la seguridad con migración correctiva y pruebas pgTAP. Detalle en `docs/DATA_01R_REVISION.md`.
 - [x] DESIGN-03A: piloto «Biblioteca nocturna» en Inicio y Biblioteca. Detalle en `docs/DESIGN_03_PILOTO.md`.
 - [ ] DESIGN-03B: extender el sistema B a Explorar, Social, Perfil y fichas. Sin empezar; necesita autorización.
-- [ ] DATA-02: sin empezar; necesita autorización.
+- [x] DATA-02A, preparación: Supabase CLI 3.1.0, `supabase/config.toml`, compatibilidad con PostgreSQL 17 y verificador de API preparado. Detalle en `docs/DATA_02A_SUPABASE.md`.
+- [ ] DATA-02A en Supabase local: bloqueado, sin Docker. Necesita autorización para instalar WSL y Docker Desktop.
+- [ ] DATA-02A en `tintomo-dev`: proyecto sin crear. Pasos en `docs/DATA_02A_GUIA_USUARIO.md`.
+- [ ] DATA-02B: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
 
@@ -41,7 +44,8 @@ Actualizado: 2026-11-10.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
-- **DESIGN-03A: SUPERADO como piloto** en emulador con Expo Go, a 360 y 411 dp y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga: 285 comprobaciones, 0 fallos. Salvedades: dos paletas conviven hasta migrar el resto; TalkBack, móvil físico e iOS sin probar. Sin fusionar. Capturas en `docs/capturas/design-03a/`.
+- **DATA-02A: PARCIAL.** Preparado y comprobado en PGlite con PostgreSQL 18.6 (72 de 72) y 17.5 (69 de 69). Nada en Supabase local ni remoto: falta Docker y falta el proyecto `tintomo-dev`.
+- **DESIGN-03A: SUPERADO como piloto** en emulador con Expo Go, a 360 y 411 dp y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga: 285 comprobaciones, 0 fallos. Salvedades: dos paletas conviven hasta migrar el resto; TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`15c9054`). Capturas en `docs/capturas/design-03a/`.
 - **DATA-01R: SUPERADO en local.** 72 de 72 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones, y pruebas separadas para el disparador de propietario y para RLS (`62ea296`, `af8af9b`). Supabase real sigue sin probar: lista de comprobaciones en `docs/DATA_01R_REVISION.md`, apartado 5 bis.
 
 ## Última comprobación
@@ -56,6 +60,10 @@ Actualizado: 2026-11-10.
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |
 | `tools/db-check/` | `npm test` | 72 de 72 (integridad 31, permisos 21, revisión 17, pgTAP 3), PGlite 0.5.15 |
 | `tools/db-check/` | `npm run typecheck` | Sin errores |
+| `tools/db-check/` | Copia en el scratchpad con PGlite 0.3.15 (PostgreSQL 17.5) | 69 de 69, sin pgTAP |
+| `tools/db-check/` | `npx supabase --version` | 3.1.0 |
+| `tools/db-check/` | `npx supabase start` | Falla: no hay Docker ni Podman |
+| `tools/db-check/` | `npm run api-check` | No ejecutado contra Supabase; el freno rechaza un destino remoto sin autorizar |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |

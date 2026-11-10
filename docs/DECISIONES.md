@@ -146,6 +146,14 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - La barra inferior adopta la paleta de la pestaña activa: se acepta un cambio de tono entre pestañas a cambio de no mezclar paletas en una misma pantalla.
 - Capturas del hito en JPEG de calidad 85 y las individuales a mitad de resolución, para limitar el peso del repositorio.
 
+## Decisiones de DATA-02A (2026-11-10)
+
+- Supabase CLI fijada a 3.1.0 como dependencia de desarrollo de `tools/db-check`, no global ni en la raíz.
+- Supabase local con PostgreSQL 17, como fija `config.toml`; la compatibilidad se comprueba también con PGlite 17.
+- Los permisos por la API se verifican con `fetch` directo a Auth y PostgREST, sin dependencias, para ver estados y códigos reales.
+- El verificador solo se ejecuta en local salvo autorización explícita y nominal del proyecto `tintomo-dev`.
+- Proyecto remoto en una organización propia de desarrollo, plan Free y región de la UE; nunca seed ni `db reset` en remoto.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
