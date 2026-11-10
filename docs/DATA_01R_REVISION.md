@@ -57,9 +57,27 @@ No hay anonimización: lo personal desaparece. Si en el futuro hubiera que conse
 |---|---|
 | `tools/db-check` · integridad | 31 de 31 |
 | `tools/db-check` · permisos | 21 de 21 |
-| `tools/db-check` · revisión DATA-01R | 13 de 13 |
+| `tools/db-check` · revisión DATA-01R | 17 de 17 |
 | `supabase/tests/database/*.test.sql` (pgTAP, ejecutado en PGlite con `@electric-sql/pglite-pgtap`) | 2 archivos, 28 aserciones, todas superadas |
-| **Total** `npm test` en `tools/db-check` | **68 de 68** |
+| **Total** `npm test` en `tools/db-check` | **72 de 72** |
+
+**Migraciones aplicadas en cada ejecución:** las nueve de `supabase/migrations/` (0100 a 0800 y la correctiva 0900), en orden, sobre una base vacía, seguidas de `seed.sql`. Una prueba comprueba además que, sin seed, no queda ninguna obra.
+
+**pgTAP ejecutado de verdad (en PGlite):**
+- `01_esquema.test.sql`, 12 aserciones: RLS en todas las tablas, tablas nuevas, privilegios del catálogo, notas privadas, privilegios por defecto y la función de favoritos.
+- `02_rls.test.sql`, 16 aserciones: anónimo, Bruno e Inés con JWT simulado; actualización a cero filas; favoritos; perfil privado.
+
+### Disparador y RLS: pruebas independientes
+
+Varias tablas tienen dos barreras: un disparador de integridad (el evento o la nota deben ser de quien posee la lectura o el ejemplar) y una política RLS (solo se escribe lo propio). Una prueba anterior aceptaba cualquiera de los dos rechazos y no demostraba cuál funcionaba. Ahora cada mecanismo tiene su prueba:
+
+| Barrera | Cómo se aísla | Tabla |
+|---|---|---|
+| **Solo el disparador** | Se escribe como `service_role`, que se salta RLS: si hay rechazo, viene del disparador | `reading_events`, `copy_notes` |
+| **Solo RLS** | Bruno escribe a nombre de Inés sobre una lectura **pública** o un ejemplar de colección **pública**: el disparador los ve, encuentra autoría coherente y no se opone. El rechazo solo puede venir de la política | `reading_events`, `copy_notes` |
+| **Las dos a la vez** | Con una lectura **privada** ajena frena primero el disparador, porque corre con los permisos de quien escribe y RLS le oculta la lectura. Se documenta como comportamiento esperado | `reading_events` |
+
+**Limitación:** `check_content_chapters`, `check_edition_imprint`, `check_credit_role` y `check_cover_subject` protegen tablas de catálogo que la app no puede escribir. Ahí no hay dos barreras que separar: el privilegio impide escribir y el disparador se prueba como `postgres`.
 
 Los archivos pgTAP son los que ejecutará `supabase test db`. **Se han ejecutado en PGlite, pero no en Supabase.** El segundo necesita los datos de `seed.sql` (`supabase db reset` en local).
 
@@ -74,6 +92,22 @@ Los archivos pgTAP son los que ejecutará `supabase test db`. **Se han ejecutado
 | Storage | No existe | Buckets y políticas para portadas y avatares |
 | Migraciones | Se aplican con `exec` en una sesión | `supabase db push` en transacción por archivo y registro en `supabase_migrations` |
 | pgTAP | Paquete PGlite | Extensión de Supabase en `extensions` |
+
+## 5 bis. Permisos y políticas que deben verificarse en Supabase
+
+Probados aquí con `set role` y un JWT simulado. Hay que repetirlos en `tintomo-dev` con **dos cuentas reales con sesión**, a través de la API (PostgREST) y no solo con SQL:
+
+1. Los privilegios efectivos de `anon` y `authenticated` sobre cada tabla tras `db push`, incluidos los que concede `supabase_admin`, que la migración 0900 no puede revocar.
+2. Lectura de catálogo publicado frente a borrador, y portadas no aprobadas, como anónimo.
+3. Lecturas, ejemplares, notas, deseos, listas y reseñas privados de la cuenta A, invisibles para la cuenta B, y `update` y `delete` de B sobre A con resultado de cero filas sin cambios.
+4. Contenido de seguidores con seguidor autorizado y sin autorizar, y que solo quien es seguido concede la autorización.
+5. Bloqueo en los dos sentidos.
+6. Perfil privado (`is_public = false`) para anónimo, para una cuenta con sesión y para un seguidor autorizado.
+7. `set_favorite_works` por RPC: sesión obligatoria, máximo de cinco, sin repetidos y dos llamadas simultáneas.
+8. `follow_counts` y `release_calendar` por la API, con su visibilidad.
+9. Recomendaciones: solo lectura y descarte de las propias.
+10. Que un JWT con `role` manipulado se rechace por firma. Esto no puede probarse fuera de Supabase.
+11. Los avisos del Security Advisor tras el primer push.
 
 ## 6. Rendimiento de RLS
 

@@ -45,9 +45,48 @@ describe('diario de lectura', () => {
       assert.equal((await as(db, anon, `select id from reading_events`)).length, 1);
       const forged = await failure(as(db, bruno, `insert into reading_events (reading_log_id, user_id, kind) values ($1, $2, 'finished')`, [privateLog, USERS.bruno]));
       assert.match(forged ?? '', /el evento debe ser de quien registra la lectura/);
-      const impersonated = await failure(as(db, bruno, `insert into reading_events (reading_log_id, user_id, kind) values ($1, $2, 'finished')`, [privateLog, USERS.ines]));
-      // Lo frena el disparador (con los permisos de Bruno no ve la lectura) o la política: ambas barreras sirven.
-      assert.match(impersonated ?? '', /row-level security|debe ser de quien registra/);
+    });
+  });
+
+  // Las dos barreras se prueban por separado: cada prueba deja pasar la otra a propósito.
+  it('disparador por sí solo: rechaza un autor distinto del de la lectura aunque se salte RLS', async () => {
+    await isolated(db, async () => {
+      const log = await logOf(USERS.ines, WORKS.kofu);
+      // service_role se salta RLS: si se rechaza, solo puede ser el disparador.
+      const message = await failure(as(db, service, `insert into reading_events (reading_log_id, user_id, kind) values ($1, $2, 'finished')`, [log, USERS.bruno]));
+      assert.match(message ?? '', /el evento debe ser de quien registra la lectura/);
+      assert.doesNotMatch(message ?? '', /row-level security/);
+    });
+  });
+
+  it('RLS por sí sola: rechaza escribir a nombre de otra persona aunque el disparador lo acepte', async () => {
+    await isolated(db, async () => {
+      // Lectura pública de Inés: Bruno la ve, así que el disparador encuentra lectura y autora y no se opone.
+      const publicLog = await logOf(USERS.ines, WORKS.cartografa);
+      const message = await failure(as(db, bruno, `insert into reading_events (reading_log_id, user_id, kind) values ($1, $2, 'finished')`, [publicLog, USERS.ines]));
+      assert.match(message ?? '', /row-level security/);
+      assert.doesNotMatch(message ?? '', /debe ser de quien registra/);
+    });
+  });
+
+  it('notas de ejemplar: disparador y RLS, cada uno por separado', async () => {
+    await isolated(db, async () => {
+      const copy = '80000000-0000-4000-8000-000000000002'; // ejemplar de Inés, colección pública
+      const trigger = await failure(as(db, service, `insert into copy_notes (copy_id, user_id, note) values ($1, $2, 'x')`, [copy, USERS.bruno]));
+      assert.match(trigger ?? '', /la nota debe ser de quien posee el ejemplar/);
+      assert.doesNotMatch(trigger ?? '', /row-level security/);
+      // Bruno ve el ejemplar (colección pública): el disparador acepta autora y ejemplar; frena RLS.
+      const rls = await failure(as(db, bruno, `insert into copy_notes (copy_id, user_id, note) values ($1, $2, 'x')`, [copy, USERS.ines]));
+      assert.match(rls ?? '', /row-level security/);
+      assert.doesNotMatch(rls ?? '', /debe ser de quien posee/);
+    });
+  });
+
+  it('con una lectura privada ajena, el primero en frenar es el disparador, porque RLS le oculta la lectura', async () => {
+    await isolated(db, async () => {
+      const privateLog = await logOf(USERS.ines, WORKS.kofu);
+      const message = await failure(as(db, bruno, `insert into reading_events (reading_log_id, user_id, kind) values ($1, $2, 'finished')`, [privateLog, USERS.ines]));
+      assert.match(message ?? '', /debe ser de quien registra/);
     });
   });
 });
