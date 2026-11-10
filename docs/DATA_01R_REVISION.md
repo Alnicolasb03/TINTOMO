@@ -140,3 +140,7 @@ Sin borrar nada (requiere permiso):
 - **`mobile/assets/demo-covers/*.png`** son los seis bocetos originales, unos 2,5 MB con texto generado erróneo, y la app no los usa: usa las copias de `app/`. Recomendación: sacarlos de Git, a un almacén de originales o con Git LFS, y dejar solo las copias optimizadas. Exige `git rm` y, para que no ocupen en el historial, reescribirlo, cosa que **no se ha hecho**.
 - **`docs/referencias/tintomo_referencia_visual.png`** contiene material comercial. Nunca ha estado en Git; ahora `.gitignore` lo excluye explícitamente.
 - **`docs/TINTOMO_DESIGN_03_BIBLIOTECA_NOCTURNA.md`**: el encargo lo cita como `docs/DESIGN_03_BIBLIOTECA_NOCTURNA.md`. Se ha mantenido el nombre original; renombrarlo queda a tu criterio.
+
+## Nota posterior (DATA-02A, 2026-11-10)
+
+Al inspeccionar Supabase local se vio que la 0900 dejaba `reading_events` y `review_revisions` con todos los privilegios por defecto para `anon` y `authenticated`: crea esas tablas antes de cerrar los privilegios por defecto. RLS impedía las escrituras, pero faltaba la barrera de privilegios. Se corrige en `20261110001000_data02a_privileges.sql` y lo vigila `supabase/tests/database/03_privilegios.test.sql`. Detalle en `docs/DATA_02A_SUPABASE.md` §3.1.

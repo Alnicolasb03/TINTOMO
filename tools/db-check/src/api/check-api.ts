@@ -129,8 +129,6 @@ async function main(): Promise<void> {
     const forged = `${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub: idA, role: 'authenticated', exp: 4102444800 })).toString('base64url')}.firma-falsa`;
     expect('token falsificado con el id de A', await rest('GET', 'lists?select=id', forged), 'sesion');
     expect('token sin formato JWT', await rest('GET', 'lists?select=id', 'no-es-un-token'), 'sesion');
-    const badKey = await fetch(`${URL_BASE}/rest/v1/works?select=id`, { headers: { apikey: 'sb_publishable_inventada' } });
-    expect('clave de API inventada', classify(badKey.status, await badKey.json().catch(() => ({})), 'GET'), 'sesion');
 
     // ─── Perfiles ───
     expect('A crea el perfil de B (suplantación)', await rest('POST', 'profiles', a, { id: idB, handle: `x_${run}`, display_name: 'X' }), 'rls');
@@ -154,6 +152,22 @@ async function main(): Promise<void> {
     expect('B borra la lista privada de A', await rest('DELETE', `lists?id=eq.${privId}`, b), 'filtrado', 0);
     expect('B crea una lista a nombre de A', await rest('POST', 'lists', b, { owner_id: idA, title: 'Suplantada' }), 'rls');
     expect('anónimo crea una lista', await rest('POST', 'lists', null, { owner_id: idA, title: 'Anónima' }), 'privilegio');
+
+    // Claves de API inválidas. La pasarela Kong del stack local no valida apikey (lleva un «TODO: validate apikey»):
+    // reenvía la petición sin JWT y PostgREST la atiende como anon. En local se comprueba que eso no da más que
+    // lo anónimo; en la nube la plataforma debe rechazarla con 401.
+    const raw = async (h: Record<string, string>): Promise<Reply> => {
+      const res = await fetch(`${URL_BASE}/rest/v1/lists?id=eq.${privId}&select=id`, { headers: h });
+      return classify(res.status, await res.json().catch(() => ({})), 'GET');
+    };
+    if (target === 'local') {
+      skip('clave de API inventada rechazada', 'la pasarela local no valida apikey; pendiente de comprobar en la nube');
+      expect('clave inventada: solo lo anónimo (pasarela local)', await raw({ apikey: 'sb_publishable_inventada' }), 'filtrado', 0);
+      expect('sin clave de API: solo lo anónimo (pasarela local)', await raw({}), 'filtrado', 0);
+    } else {
+      expect('clave de API inventada', await raw({ apikey: 'sb_publishable_inventada' }), 'sesion');
+      expect('sin clave de API', await raw({}), 'sesion');
+    }
     expect('clave secreta ve la lista privada (salta RLS: nunca en la app)', await rest('GET', `lists?id=eq.${privId}&select=id`, SECRET.startsWith('eyJ') ? SECRET : null, undefined, SECRET.startsWith('eyJ') ? {} : { apikey: SECRET }), 'ok', 1);
 
     // ─── Perfil privado y seguidores autorizados ───

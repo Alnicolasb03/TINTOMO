@@ -2,7 +2,9 @@
 
 Actualizado: 2026-11-10. Qué hacer tú para que el proyecto avance, sin compartir claves por el chat.
 
-## Opción A (recomendada primero): Supabase local en este PC
+## Opción A: Supabase local en este PC (hecho el 2026-11-10)
+
+Ya instalado y validado: Docker Desktop 29.9.3 con WSL 2. Resultados en `DATA_02A_SUPABASE.md`. Lo que sigue se conserva como referencia.
 
 Permite probarlo todo sin cuenta, sin coste y sin tocar nada en internet.
 
@@ -61,9 +63,9 @@ Si algo no cuadra, me detengo.
 npx supabase db push --remote --dry-run --workdir ../..
 ```
 
-Lista las migraciones que se aplicarían sin aplicarlas. Deben ser las nueve de `DATA_02A_SUPABASE.md`, en ese orden.
+Lista las migraciones que se aplicarían sin aplicarlas. Deben ser las diez de `DATA_02A_SUPABASE.md`, en ese orden.
 
-Después necesito tu aprobación expresa, con un texto como «Apruebo aplicar las 9 migraciones en tintomo-dev (ref …)». Solo entonces ejecutaré `db push --remote`. La CLI vuelve a pedir confirmación.
+Después necesito tu aprobación expresa, con un texto como «Apruebo aplicar las 10 migraciones en tintomo-dev (ref …)». Solo entonces ejecutaré `db push --remote`. La CLI vuelve a pedir confirmación.
 
 ### Lo que no se hará nunca en remoto
 - `db reset --remote`.

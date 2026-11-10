@@ -25,7 +25,7 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 9);
+    assert.equal(files.length, 10);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;

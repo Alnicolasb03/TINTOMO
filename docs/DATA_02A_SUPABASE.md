@@ -1,4 +1,4 @@
-# DATA-02A — Preparación y validación de Supabase
+# DATA-02A — Supabase local: preparación y validación
 
 Actualizado: 2026-11-10. Rama `data-02a-supabase`, creada desde `main` tras fusionar `data-01r-design-03a` por fast-forward (`15c9054`).
 
@@ -6,40 +6,91 @@ Actualizado: 2026-11-10. Rama `data-02a-supabase`, creada desde `main` tras fusi
 
 | Entorno | Qué | Resultado |
 |---|---|---|
-| **PGlite 0.5.15 · PostgreSQL 18.6** | 9 migraciones, seed, 69 pruebas en TypeScript y 2 archivos pgTAP (28 aserciones) | 72 de 72 |
-| **PGlite 0.3.15 · PostgreSQL 17.5** | Las mismas migraciones, el seed y las 69 pruebas en TypeScript; sin pgTAP, porque su extensión solo existe para PGlite 0.5 | 69 de 69 |
-| **Supabase local (CLI + Docker)** | Nada: no hay Docker, Podman ni WSL en esta máquina | **No ejecutado** |
-| **Supabase remoto (`tintomo-dev`)** | Nada: el proyecto no existe y no hay credenciales | **No ejecutado** |
+| **Supabase local**: CLI 3.1.0, Docker 29.9.3, PostgreSQL 17.11 | 10 migraciones y seed desde base limpia (`db reset`) | Sin errores |
+| | `supabase test db`: 3 archivos pgTAP | **36 de 36** |
+| | `db advisors --type security --level info` | **0 avisos** |
+| | `npm run api-check`: Auth y PostgREST con dos usuarios y acceso anónimo | **58 OK, 0 fallos, 1 omitida** |
+| | Privilegios, propietarios y privilegios por defecto, consultados en el catálogo | Revisado; ver §3 |
+| **PGlite 0.5.15 · PostgreSQL 18.6** | Migraciones, seed, pruebas en TypeScript y los 3 archivos pgTAP | 73 de 73 |
+| **PGlite 0.3.15 · PostgreSQL 17.5** | Copia temporal en el scratchpad, sin pgTAP | 69 de 69 |
+| **Supabase remoto (`tintomo-dev`)** | Nada: no existe y no se ha creado | **No ejecutado** |
 
-PGlite no reproduce Supabase: lo imita con `tools/db-check/sql/supabase-shim.sql`. No incluye los roles reales, la propiedad de los esquemas `auth` y `storage`, PostgREST, GoTrue, la pasarela de claves de API, `pg_graphql` ni los privilegios por defecto de `supabase_admin`. Todo lo que dependa de eso sigue sin verificar.
-
-La prueba con PostgreSQL 17 importa porque `supabase/config.toml` fija `major_version = 17`, mientras que hasta ahora todo se había probado en la 18. En la revisión estática no aparece sintaxis exclusiva de la 18. La más reciente que se usa es `unique nulls not distinct`, que existe desde la 15, y `security_invoker` en vistas, también desde la 15.
-
-## 2. Entorno revisado
+## 2. Entorno
 
 | Elemento | Estado |
 |---|---|
-| Supabase CLI | **3.1.0**, la última en npm el 2026-11-10. Instalada como dependencia de desarrollo exacta de `tools/db-check` con `npm install supabase --save-dev`, un método documentado. Se ejecuta con `npx supabase … --workdir ../..`. |
-| Node.js | 22.19.0. La CLI por npm exige Node 20 o superior. |
-| Docker Desktop | **No instalado.** `supabase start` responde: «docker: command not found (podman also not found)». |
-| WSL | No instalado. Docker Desktop en Windows lo usa como motor. |
-| Virtualización | Activada en firmware; hipervisor presente. |
-| Recursos | 31,9 GB de RAM y 264 GB libres en C:, suficientes para el stack local. |
+| Docker | Engine 29.9.3, contexto `desktop-linux`, Compose v5.7.0 y WSL 2. Antes de arrancar no había contenedores, volúmenes ni redes de otros proyectos. |
+| Supabase CLI | 3.1.0, dependencia exacta de `tools/db-check`. Se usa con `npx supabase … --workdir ../..`. |
+| Stack local | 12 contenedores `supabase_*_tintomo`: base en 54322, API en 54321, Studio en 54323 y Mailpit en 54324. |
+| `supabase_vector` | Se reinicia en bucle porque no alcanza el socket de Docker en Windows. Solo recoge registros para Studio; no afecta a la base ni a la API. No se ha cambiado la configuración de Docker para arreglarlo. |
+| `pg_graphql` | **No activado**: `/graphql/v1` responde «pg_graphql extension is not enabled». GraphQL no expone nada. Si se activa, habrá que repetir las pruebas por esa vía. |
 
-No se fue a la raíz del repositorio porque, con un `node_modules` en la raíz, Metro podría empezar a resolver desde allí.
+## 3. Problemas encontrados y correcciones
 
-## 3. Archivos añadidos
+### 3.1 Privilegios de más en `reading_events` y `review_revisions` (corregido)
 
-- `supabase/config.toml`, generado por `supabase init` tras comprobar en una copia que solo añade este archivo, `supabase/.gitignore` y `.temp/`, sin tocar migraciones ni seed.
-  - Único cambio: `project_id = "tintomo"`.
-  - Valores relevantes: PostgreSQL 17; API con los esquemas `public` y `graphql_public` (el esquema `private` no se expone); el seed `./seed.sql` solo se aplica en un `db reset` local.
-- `supabase/.gitignore`, de la CLI, que ignora `.temp`, `.branches` y archivos `.env` locales.
-- `tools/db-check/src/api/check-api.ts`, el verificador de permisos a través de la API, con `npm run api-check`. Se describe en `DATA_02A_PRUEBAS_SEGURIDAD.md`. **Preparado, comprobado su tipado y su freno de destino; no ejecutado contra Supabase.**
-- `tools/db-check/.env.example`, sin secretos.
+**Qué se vio.** Al consultar los privilegios efectivos en Supabase:
+- `anon` y `authenticated` tenían `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `REFERENCES` y `TRIGGER` sobre las dos tablas que crea la 0900;
+- `anon`, además, tenía `SELECT` sobre `review_revisions`.
+
+**Causa.**
+- Supabase concede por defecto todo sobre las tablas nuevas de `public` a `anon` y `authenticated`.
+- La 0900 crea esas tablas antes de cerrar los privilegios por defecto, que se cierran al final del mismo archivo.
+- Solo añadía los `GRANT` previstos, sin revocar los heredados.
+
+**Por qué no lo detectó DATA-01R.** PGlite tenía **el mismo defecto**: la imitación sí reproduce esos privilegios por defecto. Faltaba una prueba. Las existentes comprobaban comportamientos, y RLS frenaba las escrituras porque no hay políticas que las permitan. Ninguna miraba si había privilegios de más. **No es una diferencia entre PGlite y Supabase, sino un hueco de cobertura.**
+
+**Riesgo.** Por la API no era explotable:
+- RLS rechaza las escrituras;
+- RLS deja `review_revisions` vacía para `anon`;
+- PostgREST no ofrece `TRUNCATE`.
+
+Pero `TRUNCATE` no pasa por RLS, y faltaba una de las dos barreras del diseño.
+
+**Corrección.**
+- Migración `20261110001000_data02a_privileges.sql`: revoca todo a `anon` y `authenticated` en las dos tablas y vuelve a conceder solo lo previsto. Queda así:
+  - `reading_events`: `SELECT` para `anon`; `SELECT`, `INSERT`, `UPDATE` y `DELETE` para `authenticated`;
+  - `review_revisions`: `SELECT` solo para `authenticated`.
+- `supabase/tests/database/03_privilegios.test.sql` comprueba invariantes en vez de casos:
+  - `anon` solo tiene `SELECT`, y `authenticated` no tiene `TRUNCATE`, `REFERENCES` ni `TRIGGER`;
+  - `anon` no lee las tablas que solo tienen sentido con sesión;
+  - las funciones de `public` que pueden ejecutar `anon` y `authenticated` son las previstas;
+  - los privilegios por defecto de `postgres` están cerrados;
+  - RLS está activado en todas las tablas;
+  - `release_calendar` usa `security_invoker`.
+- **Comprobación de que la prueba sirve.** Ejecutada antes de aplicar la migración, falló en las tres primeras aserciones, con 12, 6 y 7 privilegios de más. Después pasa, en Supabase y en PGlite.
+
+### 3.2 La pasarela local no valida la clave de API (limitación del entorno)
+
+**Qué se vio.** Una petición con una clave de API inventada, o sin clave, recibe 200.
+
+**Causa.** El `kong.yml` del stack local:
+- traduce a JWT solo las dos claves locales conocidas;
+- reenvía las demás sin cambios;
+- incluye el comentario `# TODO: validate apikey`.
+
+PostgREST, sin JWT válido, atiende como `anon`. Así que es un comportamiento del entorno local, no del esquema.
+
+**Qué se hizo.** No se relajó la prueba:
+- **en local** se marca como omitida, con su motivo;
+- **en local** se comprueba además que, sin clave o con una inventada, solo se obtiene lo que ve un anónimo: la lista privada da 0 filas;
+- **contra un proyecto remoto**, el verificador sigue exigiendo un 401.
+
+### 3.3 `results_eq` y la intercalación de `name` (corregido en la prueba)
+
+`results_eq` fallaba en Supabase al comparar `proname` con un texto («could not determine which collation»). Ese fallo era de la propia prueba, no de la base. Se sustituyó por la comparación de un `array_agg` ordenado.
+
+### 3.4 Lo que no ha cambiado respecto a PGlite
+
+En los dos entornos se cumple lo mismo:
+- las 10 migraciones y el seed se aplican sin errores;
+- `postgres` es dueño de las 49 tablas de `public`; en Supabase no es superusuario, pero tiene `BYPASSRLS`;
+- las 14 funciones `security definer` son de `postgres` y tienen `search_path = ''`;
+- `anon` solo puede ejecutar `follow_counts` entre las funciones de `public`;
+- ninguna tabla de `public` está sin RLS;
+- tras la ejecución del verificador no quedan usuarios de prueba en `auth.users`.
 
 ## 4. Migraciones
-
-Orden lexicográfico por marca de tiempo, el mismo que usa la CLI. Ninguna se ha aplicado en ningún proyecto.
 
 | Migración | Líneas | Tablas | Funciones | Disparadores | Vistas | Políticas | Otras órdenes |
 |---|---|---|---|---|---|---|---|
@@ -52,63 +103,56 @@ Orden lexicográfico por marca de tiempo, el mismo que usa la CLI. Ninguna se ha
 | `20261109000700_security.sql` | 294 | 0 | 10 | 0 | 0 | 74 | 15 |
 | `20261109000800_reference_data.sql` | 170 | 0 | 1 | 0 | 0 | 0 | 15 |
 | `20261110000900_data01r_revision.sql` | 247 | 2 | 9 | 4 | 0 | 6 | 25 |
+| `20261110001000_data02a_privileges.sql` | 13 | 0 | 0 | 0 | 0 | 0 | 4 |
 
-«Otras órdenes» agrupa `alter table`, `insert`, `grant`, `revoke`, `drop policy` y `alter default privileges`. La 0800 inserta datos de referencia (idiomas, países, taxonomías y secciones), que también necesita producción; no son obras ni novedades. **El seed no forma parte de las migraciones.**
+- La 0800 inserta datos de referencia que también necesita producción: idiomas, países, taxonomías y secciones.
+- El seed no forma parte de las migraciones.
+- Ninguna migración crea extensiones.
 
-### Dependencias de Supabase
+## 5. Rendimiento (informativo, sin cambios)
 
-- Esquema `auth` con `auth.users` y `auth.uid()`.
-- Roles `anon`, `authenticated` y `service_role`.
-- La extensión `pgtap`, solo para las pruebas.
+`db advisors --type all --level info` da 85 avisos informativos, todos de rendimiento:
+- **35 índices sin usar.** Es lo esperable en una base recién creada, sin consultas.
+- **50 claves ajenas sin índice.** Casi todas apuntan a tablas de referencia pequeñas, como idiomas, países o fuentes.
 
-No se crea ninguna extensión en las migraciones: `gen_random_uuid()` es nativa desde PostgreSQL 13.
+Merece la pena valorar, antes de tener datos reales, las que afectan a datos de usuario y a borrados en cascada:
+- `copy_notes.user_id`;
+- `review_revisions.author_id`;
+- `reading_logs.edition_id` y `reading_logs.publication_id`;
+- `list_items.work_id`.
 
-### Riesgos al aplicar en Supabase real
+No se tocan en este hito: no son un fallo ni una diferencia de entorno.
 
-1. **Privilegios por defecto de `supabase_admin`.** La 0900 cierra los de `postgres`. Si algo se crea desde el panel como `supabase_admin`, puede nacer con permisos para `anon`. Hay que comprobarlo tras aplicar.
-2. **Propiedad y `BYPASSRLS`.** Las funciones `security definer` de `private` cuentan con que `postgres` sea dueño de las tablas sin `FORCE ROW LEVEL SECURITY`. En Supabase, `postgres` no es superusuario, así que hay que confirmarlo con los recuentos y las pruebas pgTAP.
-3. **`pg_graphql`.** Expone `public` con los mismos permisos y RLS. No se ha probado por GraphQL.
-
-## 5. Procedimiento local, cuando haya Docker
+## 6. Procedimiento local
 
 ```bash
 cd tools/db-check
 npx supabase start --workdir ../..
 npx supabase db reset --workdir ../..
 npx supabase test db --workdir ../..
-npx supabase db advisors --workdir ../..
-npx supabase status --workdir ../..
-npm run api-check
+npx supabase db advisors --type security --level info --workdir ../..
 npx supabase stop --workdir ../..
 ```
 
-- `db reset` es local por defecto: base limpia, migraciones y seed.
-- Antes de `npm run api-check`, copia `.env.example` como `.env.local` con la URL y las claves que imprime `status`.
+- `db reset` es solo local: base limpia, migraciones y seed.
+- Para el verificador de API, genera `tools/db-check/.env.local` a partir de `npx supabase status -o json`, con las claves locales; Git lo ignora. Después ejecuta `npm run api-check`.
+- `supabase stop` conserva los datos; `--no-backup` los borra.
+- **Nunca** añadas `--remote` a `db reset`.
 
-**Nunca** añadas `--remote` a `db reset`.
+## 7. Antes de usar Supabase en la nube
 
-## 6. Proyecto remoto `tintomo-dev`
+Pasos de creación, credenciales y comprobaciones en `DATA_02A_GUIA_USUARIO.md`.
 
-Pasos para crearlo, credenciales y comprobaciones previas en `DATA_02A_GUIA_USUARIO.md`.
-
-### Vista previa: qué se aplicaría
-
-Al no existir el proyecto, estarían pendientes **las nueve migraciones** de la tabla anterior, en ese orden, y nada más:
-- **ni el seed:** solo se carga con `--include-seed`, que no se usará;
-- **ni roles:** solo se crean con `--include-roles`;
-- **ni datos de usuario.**
-
-La vista previa real del proyecto se obtendrá con dos órdenes, que no escriben nada:
-
-```bash
-npx supabase migration list --remote --workdir ../..
-npx supabase db push --remote --dry-run --workdir ../..
-```
-
-**La aplicación real exige tu aprobación expresa:** `npx supabase db push --remote --workdir ../..`. Sin `--yes` ni `SUPABASE_YES`, la CLI pide confirmación antes de cambiar un proyecto alojado.
-
-## 7. Lo que no se ha hecho
-
-- No se ha instalado Docker ni WSL, porque requiere tu autorización, permisos de administrador y, probablemente, reiniciar.
-- No se ha creado ni vinculado ningún proyecto remoto, ni se ha iniciado sesión en Supabase.
-- No se ha tocado la app ni ninguna pantalla.
+1. Crear `tintomo-dev` en una organización de desarrollo, con plan Free y región de la UE.
+2. Vista previa con `migration list --remote` y `db push --remote --dry-run`. Deben salir **las 10 migraciones**, sin seed ni roles.
+3. **Aprobación expresa** antes de `db push --remote`.
+4. En la nube:
+   - repetir `test db --remote` y `db advisors --remote`;
+   - ejecutar el verificador con `API_CHECK_ALLOW_REMOTE=tintomo-dev`, que crea y borra dos usuarios de prueba;
+   - confirmar que una clave inventada recibe 401 (§3.2).
+5. Revisar en el panel lo que no se puede probar en local:
+   - los privilegios por defecto de `supabase_admin` siguen concediendo todo a `anon`, como se ve en local;
+   - por eso no deben crearse tablas desde el panel, sino solo mediante migraciones; o, si se crean, revisar sus permisos;
+   - la confirmación de correo, la URL del sitio y los límites de Auth;
+   - las copias de seguridad del plan Free.
+6. Decidir los índices de §5.

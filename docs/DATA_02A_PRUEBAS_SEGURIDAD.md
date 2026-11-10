@@ -4,13 +4,15 @@ Actualizado: 2026-11-10.
 
 ## 1. Estado por entorno
 
-- **PGlite, nivel SQL:**
-  - ejecutado en PostgreSQL 18.6 (72 de 72) y en 17.5 (69 de 69, sin pgTAP);
-  - los roles se simulan con `set role` y la sesión con `request.jwt.claims`.
-- **Supabase local, nivel API:** preparado en `tools/db-check/src/api/check-api.ts` y **no ejecutado**, porque no hay Docker.
-- **Supabase remoto:** nada.
+| Entorno | Nivel | Resultado |
+|---|---|---|
+| Supabase local (PostgreSQL 17.11) | API: `npm run api-check` contra Auth y PostgREST, con dos usuarios temporales y acceso anónimo | **58 OK, 0 fallos, 1 omitida** (§3) |
+| Supabase local | SQL: `supabase test db`, 3 archivos pgTAP | **36 de 36** |
+| Supabase local | `db advisors --type security --level info` | **0 avisos** |
+| PGlite (PostgreSQL 18.6 y 17.5) | SQL: roles simulados con `set role` y sesión con `request.jwt.claims` | 73 de 73 y 69 de 69 |
+| Supabase remoto | — | Nada |
 
-Ninguna fila de este documento cuenta como verificada en Supabase hasta que `npm run api-check` y `supabase test db` se ejecuten contra un stack real.
+Las dos sesiones son reales: Auth emite los JWT de dos usuarios creados con la API de administración, y PostgREST los valida. Al terminar, el verificador borra ambos usuarios; se comprobó que no queda ninguno en `auth.users`.
 
 ## 2. Cómo se distingue un privilegio SQL de RLS
 
@@ -27,13 +29,13 @@ PostgREST responde 401 a `anon` y 403 a `authenticated` ante el mismo `42501`. P
 
 ## 3. Matriz
 
-Columna «PGlite»: la prueba de `tools/db-check` que cubre el caso a nivel SQL. Columna «API»: la comprobación de `check-api.ts` y el resultado esperado.
+Columna «PGlite»: la prueba de `tools/db-check` que cubre el caso a nivel SQL. Columna «API»: la comprobación de `check-api.ts` y su resultado **obtenido en Supabase local**. En todas las filas coincide con el esperado salvo donde se indica.
 
-| Área | Caso | PGlite (ejecutado) | API (preparado, sin ejecutar) |
+| Área | Caso | PGlite | API en Supabase local |
 |---|---|---|---|
-| Sesión | Token con firma falsa y el id de A | — | `sesion` (401) |
+| Sesión | Token con firma falsa y el id de A | — | `sesion` (401, `PGRST301`) |
 | Sesión | Token sin formato JWT | — | `sesion` |
-| Sesión | Clave de API inventada | — | `sesion` |
+| Sesión | Clave de API inventada o ausente | — | **Omitida en local**: la pasarela local no valida la clave (§3.2 de `DATA_02A_SUPABASE.md`). En su lugar se comprobó que solo da acceso anónimo: 0 filas de lo privado. En la nube debe dar 401 |
 | Perfiles | Crear el perfil de otra persona | «no se pueden crear registros en nombre de otra persona» | `rls` |
 | Perfiles | Anónimo crea un perfil | Privilegios de `anon` | `privilegio` |
 | Perfiles | Cambiar `created_at` (columna sin `GRANT`) | «un perfil solo lo edita su dueño, y nunca cambia su id» | `privilegio` |
@@ -75,10 +77,24 @@ Todas fijan `search_path = ''`.
 
 **Vista:** `public.release_calendar` usa `security_invoker = true`, así que aplica la RLS de quien consulta. Una vista sin esa opción se ejecutaría con los permisos de su dueño y se saltaría RLS.
 
-## 5. Pendiente para Supabase real
+## 5. Privilegios efectivos (nuevo en DATA-02A)
 
-1. Ejecutar `supabase test db` (pgTAP) y `npm run api-check` en local.
-2. Ejecutar `supabase db advisors` y revisar el Security Advisor.
-3. Revisar los privilegios efectivos de `anon` y `authenticated`, incluidos los objetos que cree `supabase_admin`.
-4. Probar GraphQL (`pg_graphql`) con los mismos casos que la API.
-5. Repetir lo anterior en `tintomo-dev`, solo tras tu aprobación. En remoto, el verificador crea y borra dos usuarios de prueba con la clave secreta.
+El verificador por API no detecta un privilegio de más que RLS tape. Por eso `03_privilegios.test.sql` comprueba invariantes sobre el catálogo de PostgreSQL. Gracias a él se encontró y se corrigió que `reading_events` y `review_revisions` concedían `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `REFERENCES` y `TRIGGER` a `anon` y `authenticated`. La corrección está en la migración 1000; el detalle, en §3.1 de `DATA_02A_SUPABASE.md`.
+
+| Invariante | Antes de la 1000 | Después |
+|---|---|---|
+| `anon` solo tiene `SELECT` en `public` | 12 privilegios de más | 0 |
+| `authenticated` sin `TRUNCATE`, `REFERENCES` ni `TRIGGER` | 6 de más | 0 |
+| `anon` no lee tablas que solo tienen sentido con sesión | 7 de más | 0 |
+| Funciones de `public` para `anon`: solo `follow_counts` | Cumple | Cumple |
+| Funciones de `public` para `authenticated`: `follow_counts` y `set_favorite_works` | Cumple | Cumple |
+| Privilegios por defecto de `postgres` cerrados | Cumple | Cumple |
+| RLS en todas las tablas | Cumple | Cumple |
+| `release_calendar` con `security_invoker` | Cumple | Cumple |
+
+## 6. Pendiente para la nube
+
+1. Repetir `test db`, `db advisors` y `api-check` contra `tintomo-dev`, solo tras tu aprobación.
+2. Confirmar que una clave de API inventada recibe 401.
+3. Los privilegios por defecto de `supabase_admin` en `public` conceden todo a `anon`; en local se ha visto que es así. Hay que crear tablas solo con migraciones y repetir `03_privilegios` tras cualquier cambio hecho desde el panel.
+4. Si se activa `pg_graphql`, repetir los casos por GraphQL.

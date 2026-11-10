@@ -153,6 +153,10 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Los permisos por la API se verifican con `fetch` directo a Auth y PostgREST, sin dependencias, para ver estados y códigos reales.
 - El verificador solo se ejecuta en local salvo autorización explícita y nominal del proyecto `tintomo-dev`.
 - Proyecto remoto en una organización propia de desarrollo, plan Free y región de la UE; nunca seed ni `db reset` en remoto.
+- Los privilegios se prueban como invariantes sobre el catálogo (`03_privilegios.test.sql`), no solo con casos de comportamiento, porque RLS puede tapar un `GRANT` de más.
+- Corrección de privilegios en una migración nueva (1000), sin reescribir la 0900.
+- La comprobación de clave de API inválida solo es exigible en la nube: la pasarela local no la valida.
+- Índices de claves ajenas: sin cambios hasta decidirlo con datos; candidatas en `DATA_02A_SUPABASE.md` §5.
 
 ## Pendientes tras CAT-01
 

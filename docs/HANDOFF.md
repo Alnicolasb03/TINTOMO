@@ -2,6 +2,40 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-10 — DATA-02A en Supabase local
+
+Docker Desktop 29.9.3 con WSL 2, instalado por producto. Misma rama `data-02a-supabase`.
+
+### Hecho
+- `supabase start` con la CLI del proyecto. Contenedores `supabase_*_tintomo`; antes no había nada más en Docker.
+- **Defecto encontrado:** `reading_events` y `review_revisions` heredaban todos los privilegios por defecto de Supabase para `anon` y `authenticated`.
+  - Corregido con `20261110001000_data02a_privileges.sql`.
+  - Prueba nueva `supabase/tests/database/03_privilegios.test.sql`, con invariantes de privilegios. Falló antes de la corrección y pasa después.
+  - PGlite tenía el mismo defecto: era un hueco de pruebas, no del entorno.
+- **`check-api.ts`:** la prueba de clave de API inventada se omite en local, porque Kong no valida `apikey`. A cambio se comprueba que esa vía no da más que lo anónimo; en remoto sigue exigiendo 401.
+- **`integrity.test.ts`:** espera 10 migraciones.
+
+### Comprobado
+- **Supabase local:**
+  - `db reset` desde cero con 10 migraciones y seed;
+  - `test db`: 36 de 36;
+  - `db advisors --type security`: 0 avisos;
+  - `api-check`: 58 OK, 0 fallos, 1 omitida.
+- **PGlite:** 73 de 73 en PostgreSQL 18.6; 69 de 69 en 17.5.
+- **`mobile`:** tsc, lint, jest 108 de 108 y expo-doctor 20 de 20.
+- **`catalog-audit`:** tsc, 53 de 53 y validación sin incidencias.
+
+### Cuidado
+- `tools/db-check/.env.local` contiene las claves **locales**, generadas a partir de `supabase status`. Git lo ignora; no lo copies a `mobile/`.
+- `supabase_vector` se reinicia en bucle porque en Windows no alcanza el socket de Docker. Es inofensivo.
+- El stack sigue arrancado. Para pararlo: `npx supabase stop --workdir ../..` desde `tools/db-check`.
+- Toda tabla nueva de `public` creada antes de cerrar los privilegios por defecto los hereda. Revoca y concede explícitamente en su misma migración; `03_privilegios` lo vigila.
+
+### Siguiente decisión
+- Crear `tintomo-dev` y aprobar su migración.
+- Decidir los índices de claves ajenas de usuario (`DATA_02A_SUPABASE.md` §5).
+- DATA-02B sigue sin autorizar.
+
 ## Sesión 2026-11-10 — DATA-02A (preparación)
 
 `data-01r-design-03a` fusionada en `main` por fast-forward (`15c9054`). Trabajo en la rama `data-02a-supabase`.
