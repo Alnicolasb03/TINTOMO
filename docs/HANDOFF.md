@@ -2,6 +2,34 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-10 — DESIGN-03A
+
+Misma rama `data-01r-design-03a`, en un commit aparte de DATA-01R. Sin fusionar en `main` ni subir.
+
+### Hecho
+- Sistema B «Biblioteca nocturna» en `mobile/src/theme/nocturne.ts`. Componentes en `mobile/src/components/nocturne/`.
+- Inicio y Biblioteca rediseñadas con la misma lógica y los mismos nombres accesibles.
+- La barra inferior toma la paleta B solo cuando la pestaña activa es del piloto (`tabBarPalette`).
+- Textos de Inicio: «Continúa leyendo», «Novedades» y «Descubre».
+- Informe en `docs/DESIGN_03_PILOTO.md`; capturas y registro en `docs/capturas/design-03a/`.
+
+### Comprobado
+- `mobile/`:
+  - typecheck y lint sin errores;
+  - jest 108 de 108;
+  - expo-doctor 20 de 20;
+  - `expo export --platform android` generado.
+- Emulador Pixel_7 con Expo Go, en diez combinaciones (ancho, texto e imágenes): 285 comprobaciones, 0 fallos.
+
+### Cuidado
+- Las pantallas sin migrar no deben importar `nocturne` hasta que se autorice extender el diseño; una prueba lo vigila. Al migrarlas, quítalas de esa lista.
+- Las filas cortas de filtros usan `NChips layout="wrap"`; con `scroll` un chip quedaba fuera de pantalla a 360 dp y 200 %.
+- Guiones de emulador en el scratchpad de la sesión, no en el repo: `final03.sh`, `lib.cjs`, `nav.cjs` y `compare03.ps1`.
+
+### Siguiente decisión
+- Producto valora el piloto y decide si se extiende a Explorar, Social, Perfil y fichas (DESIGN-03B).
+- DATA-02 sigue sin autorizar.
+
 ## Sesión 2026-11-10 — DATA-01R
 
 `product-03-data-01` fusionada en `main` por fast-forward (`8c967c1`). Trabajo en la rama `data-01r-design-03a`.

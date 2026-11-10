@@ -1,14 +1,11 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText } from '@/components/app-text';
-import { CopyCard, CopyTile, ReadingCard, WishCard } from '@/components/library/library-cards';
-import { Screen } from '@/components/screen';
-import { FilterChips } from '@/components/ui/filter-chips';
-import { EmptyState } from '@/components/ui/primitives';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { NChips, NDivider, NTabs } from '@/components/nocturne/n-controls';
+import { NScreen } from '@/components/nocturne/n-screen';
+import { NText } from '@/components/nocturne/n-text';
+import { NCopyRow, NCopyTile, NReadingRow, NWishRow } from '@/components/nocturne/n-works';
 import { byId } from '@/domain/catalog';
-import { SECTIONS } from '@/domain/taxonomy';
 import {
   copiesOf,
   countByStatus,
@@ -26,9 +23,11 @@ import {
   type SectionFilter,
   type StatusFilter,
 } from '@/domain/library';
+import { SECTIONS } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
 import { columnWidth, useLayout } from '@/theme/layout';
+import { gutterFor } from '@/theme/nocturne';
 import { space } from '@/theme/tokens';
 
 /** Tres registros distintos: lo que lees, lo que posees y lo que quieres adquirir. */
@@ -59,6 +58,25 @@ interface FilterProps {
   onFormatChange: (format: SectionFilter) => void;
 }
 
+/** Elementos separados por un filete fino, sin una caja por obra. */
+function Rows({ children }: { children: ReactNode[] }) {
+  const items = children.filter(Boolean);
+  return (
+    <View>
+      {items.map((child, index) => (
+        <Fragment key={index}>
+          {index > 0 ? <NDivider /> : null}
+          {child}
+        </Fragment>
+      ))}
+    </View>
+  );
+}
+
+function Empty() {
+  return <NText variant="meta">{strings.library.emptyFilter}</NText>;
+}
+
 function Readings({ format, onFormatChange, status, onStatusChange }: FilterProps & {
   status: StatusFilter;
   onStatusChange: (status: StatusFilter) => void;
@@ -78,15 +96,15 @@ function Readings({ format, onFormatChange, status, onStatusChange }: FilterProp
   return (
     <>
       <View style={styles.filters}>
-        <FilterChips options={options} value={status} onChange={onStatusChange} />
-        <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
+        <NChips options={options} value={status} onChange={onStatusChange} />
+        <NChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} layout="wrap" />
       </View>
-      <View style={styles.list}>
-        {visible.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
+      {visible.length === 0 ? <Empty /> : null}
+      <Rows>
         {visible.map((log) => {
           const work = works.get(log.workId);
           return work ? (
-            <ReadingCard
+            <NReadingRow
               key={log.id}
               log={log}
               work={work}
@@ -95,7 +113,7 @@ function Readings({ format, onFormatChange, status, onStatusChange }: FilterProp
             />
           ) : null;
         })}
-      </View>
+      </Rows>
     </>
   );
 }
@@ -115,39 +133,34 @@ function Collection({ format, onFormatChange, medium, onMediumChange }: FilterPr
     { value: 'physical', label: strings.library.physical, count: physical },
     { value: 'digital', label: strings.library.digital, count: digital },
   ];
-  const visible = filterCopies(data, copies, medium, format);
-  // Rejilla de portadas con texto normal; con texto ampliado, filas, para que ninguna palabra se parta.
+  // Rejilla de portadas con texto normal; con texto ampliado, filas, para no partir palabras.
   const grid = textLevel === 'normal';
-  const tileWidth = columnWidth(width, 2, space[4]);
+  const gutter = gutterFor(width);
+  const tileWidth = columnWidth(width + space[4] * 2 - gutter * 2, 2, space[4]);
 
-  const items = visible.flatMap((copy) => {
+  const items = filterCopies(data, copies, medium, format).flatMap((copy) => {
     const edition = editions.get(copy.editionId);
     const works = worksOfCopy(data, copy);
     const first = works[0];
     if (!edition || !first) return [];
-    const readingStatus = readingOf(data, viewerId, first.id)?.status ?? null;
-    return [{ copy, edition, works, readingStatus }];
+    return [{ copy, edition, works, readingStatus: readingOf(data, viewerId, first.id)?.status ?? null }];
   });
 
   return (
     <>
       <View style={styles.filters}>
-        <FilterChips options={options} value={medium} onChange={onMediumChange} />
-        <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
+        <NChips options={options} value={medium} onChange={onMediumChange} layout="wrap" />
+        <NChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} layout="wrap" />
       </View>
-      {items.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
+      {items.length === 0 ? <Empty /> : null}
       {grid ? (
         <View style={styles.grid}>
           {items.map((item) => (
-            <CopyTile key={item.copy.id} {...item} width={tileWidth} />
+            <NCopyTile key={item.copy.id} {...item} width={tileWidth} />
           ))}
         </View>
       ) : (
-        <View style={styles.list}>
-          {items.map((item) => (
-            <CopyCard key={item.copy.id} {...item} />
-          ))}
-        </View>
+        <Rows>{items.map((item) => <NCopyRow key={item.copy.id} {...item} />)}</Rows>
       )}
     </>
   );
@@ -161,13 +174,13 @@ function Wishlist({ format, onFormatChange }: FilterProps) {
 
   return (
     <>
-      <FilterChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} />
-      <View style={styles.list}>
-        {visible.length === 0 ? <EmptyState text={strings.library.emptyFilter} /> : null}
+      <NChips options={SECTION_OPTIONS} value={format} onChange={onFormatChange} layout="wrap" />
+      {visible.length === 0 ? <Empty /> : null}
+      <Rows>
         {visible.map((entry) => {
           const work = works.get(entry.workId);
           return work ? (
-            <WishCard
+            <NWishRow
               key={entry.id}
               entry={entry}
               work={work}
@@ -176,11 +189,12 @@ function Wishlist({ format, onFormatChange }: FilterProps) {
             />
           ) : null;
         })}
-      </View>
+      </Rows>
     </>
   );
 }
 
+/** Biblioteca · piloto «Biblioteca nocturna». Mismos datos, filtros y estado que antes. */
 export default function LibraryScreen() {
   const { textLevel } = useLayout();
   // Todo el estado vive aquí: cambiar de vista, abrir una ficha o cambiar de pestaña no lo pierde.
@@ -192,31 +206,28 @@ export default function LibraryScreen() {
   const hintFirst = textLevel === 'normal';
 
   return (
-    <Screen title={strings.library.title} gap={space[4]}>
+    <NScreen title={strings.library.title}>
       <View style={styles.head}>
-        <SegmentedControl
-          options={VIEWS}
-          value={view}
-          onChange={setView}
-          layout={textLevel === 'normal' ? 'fill' : 'wrap'}
-        />
-        {hintFirst ? <AppText variant="meta">{HINTS[view]}</AppText> : null}
+        <NTabs options={VIEWS} value={view} onChange={setView} layout={textLevel === 'normal' ? 'fill' : 'wrap'} />
+        {hintFirst ? <NText variant="meta">{HINTS[view]}</NText> : null}
       </View>
-      {view === 'readings' ? (
-        <Readings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
-      ) : view === 'collection' ? (
-        <Collection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
-      ) : (
-        <Wishlist format={format} onFormatChange={setFormat} />
-      )}
-      {hintFirst ? null : <AppText variant="meta">{HINTS[view]}</AppText>}
-    </Screen>
+      <View style={styles.body}>
+        {view === 'readings' ? (
+          <Readings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
+        ) : view === 'collection' ? (
+          <Collection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
+        ) : (
+          <Wishlist format={format} onFormatChange={setFormat} />
+        )}
+      </View>
+      {hintFirst ? null : <NText variant="meta">{HINTS[view]}</NText>}
+    </NScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  head: { gap: space[2] },
+  head: { gap: space[2], marginTop: -space[2] },
+  body: { gap: space[3] },
   filters: { gap: space[2] },
-  list: { gap: space[2] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space[4], rowGap: space[6] },
 });

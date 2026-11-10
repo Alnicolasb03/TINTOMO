@@ -18,9 +18,10 @@ export const es = {
     sessionOnly: 'Los cambios duran hasta cerrar la app: esta demo no guarda nada.',
   },
   home: {
-    continueReading: 'Sigues leyendo',
-    newInSpain: 'Novedades de ejemplo',
-    editorial: 'Para descubrir',
+    continueReading: 'Continúa leyendo',
+    newReleases: 'Novedades',
+    newReleasesCaption: 'Ejemplo con obras ficticias: aún no hay ninguna fuente de novedades conectada.',
+    discover: 'Descubre',
     editorialKicker: 'Selección editorial de demostración',
     editorialNote: 'Elegida a mano para esta demo. No es una recomendación personalizada.',
     coverNote: 'Las cubiertas son bocetos provisionales de obras inventadas: no son portadas oficiales.',

@@ -7,6 +7,8 @@ import { strings } from '@/i18n/es';
 import { columnWidth, shelfCoverWidth, textLevelOf } from '@/theme/layout';
 import { color, COVER_ASPECT, typeScale } from '@/theme/tokens';
 import { demoWorks } from '@/data/demo-catalog';
+import { tabBarPalette } from '@/components/navigation/adaptive-tab-bar';
+import { gutterFor, nocturne } from '@/theme/nocturne';
 import { artFor, validateAsset } from '@/visual/art';
 import { ART_MANIFEST, type ArtAsset } from '@/visual/manifest';
 
@@ -70,6 +72,38 @@ describe('tokens', () => {
 
   it('ningún texto baja de 12 sp', () => {
     for (const style of Object.values(typeScale)) expect(style.fontSize).toBeGreaterThanOrEqual(12);
+  });
+});
+
+describe('sistema B · Biblioteca nocturna', () => {
+  const surfaces = Object.values(nocturne.bg);
+
+  it('todo el texto y los estados cumplen 4,5:1 sobre sus tres superficies', () => {
+    const inks = [nocturne.text.primary, nocturne.text.secondary, nocturne.accent.primary, nocturne.accent.warm, ...Object.values(nocturne.status)];
+    for (const ink of inks) for (const surface of surfaces) expect(contrast(ink, surface)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(nocturne.text.onAccent, nocturne.accent.primary)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('los bordes de control llegan a 3:1; el separador es solo decorativo', () => {
+    for (const surface of surfaces) expect(contrast(nocturne.line.control, surface)).toBeGreaterThanOrEqual(3);
+    expect(contrast(nocturne.line.subtle, nocturne.bg.canvas)).toBeLessThan(3);
+  });
+
+  it('la barra solo adopta la paleta B en las pestañas del piloto', () => {
+    expect(tabBarPalette('index').bg).toBe(nocturne.bg.canvas);
+    expect(tabBarPalette('biblioteca').bg).toBe(nocturne.bg.canvas);
+    for (const route of ['explorar', 'comunidad', 'perfil', undefined]) expect(tabBarPalette(route).bg).toBe(color.bg.base);
+  });
+
+  it('las pantallas sin migrar no importan el sistema B', () => {
+    for (const source of ['src/app/(tabs)/explorar.tsx', 'src/app/(tabs)/comunidad.tsx', 'src/app/(tabs)/perfil.tsx', 'src/app/obra/[id].tsx', 'src/components/screen.tsx']) {
+      expect(readFileSync(source, 'utf8')).not.toMatch(/nocturne/);
+    }
+  });
+
+  it('márgenes de 16 dp hasta 399 dp y 20 dp a partir de 400', () => {
+    expect(gutterFor(360)).toBe(16);
+    expect(gutterFor(411)).toBe(20);
   });
 });
 
@@ -267,6 +301,11 @@ describe('texto ampliado', () => {
       'src/components/work/work-tile.tsx',
       'src/components/work/progress-row.tsx',
       'src/components/home/editorial-feature.tsx',
+      'src/app/(tabs)/biblioteca.tsx',
+      'src/components/nocturne/n-text.tsx',
+      'src/components/nocturne/n-screen.tsx',
+      'src/components/nocturne/n-controls.tsx',
+      'src/components/nocturne/n-works.tsx',
     ];
     for (const source of sources) {
       expect(readFileSync(source, 'utf8')).not.toMatch(/maxFontSizeMultiplier|allowFontScaling|numberOfLines/);

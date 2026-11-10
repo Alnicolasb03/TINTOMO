@@ -23,6 +23,8 @@ Actualizado: 2026-11-10.
 - [x] DATA-01: esquema PostgreSQL, RLS, datos ficticios y pruebas en local con PGlite. Detalle en `docs/DATA_01_*.md`.
 - [ ] DATA-01 en Supabase real (local con Docker o proyecto de desarrollo): no aplicado. Necesita acción de producto.
 - [x] DATA-01R: revisión del modelo y la seguridad con migración correctiva y pruebas pgTAP. Detalle en `docs/DATA_01R_REVISION.md`.
+- [x] DESIGN-03A: piloto «Biblioteca nocturna» en Inicio y Biblioteca. Detalle en `docs/DESIGN_03_PILOTO.md`.
+- [ ] DESIGN-03B: extender el sistema B a Explorar, Social, Perfil y fichas. Sin empezar; necesita autorización.
 - [ ] DATA-02: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -39,6 +41,7 @@ Actualizado: 2026-11-10.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
+- **DESIGN-03A: SUPERADO como piloto** en emulador con Expo Go, a 360 y 411 dp y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga: 285 comprobaciones, 0 fallos. Salvedades: dos paletas conviven hasta migrar el resto; TalkBack, móvil físico e iOS sin probar. Sin fusionar. Capturas en `docs/capturas/design-03a/`.
 - **DATA-01R: SUPERADO en local.** 72 de 72 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones, y pruebas separadas para el disparador de propietario y para RLS (`62ea296`, `af8af9b`). Supabase real sigue sin probar: lista de comprobaciones en `docs/DATA_01R_REVISION.md`, apartado 5 bis.
 
 ## Última comprobación
@@ -47,10 +50,10 @@ Actualizado: 2026-11-10.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 103 de 103 |
+| `mobile/` | `npm test` | 108 de 108 |
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
-| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Biblioteca y navegación en seis combinaciones; véase `UI_02B3_BIBLIOTECA.md` |
+| `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |
 | `tools/db-check/` | `npm test` | 72 de 72 (integridad 31, permisos 21, revisión 17, pgTAP 3), PGlite 0.5.15 |
 | `tools/db-check/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |

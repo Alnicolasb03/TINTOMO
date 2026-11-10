@@ -136,6 +136,16 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Cada barrera de escritura se prueba por separado: el disparador de propietario como `service_role` (sin RLS) y RLS con una fila visible donde el disparador no salta. Una prueba que acepte «cualquiera de las dos» no cuenta como prueba de ninguna.
 - Las escaladas de rol se comprueban con `pg_has_role`, no con `set role`, porque este último se valida contra el usuario de la sesión.
 
+## Decisiones de DESIGN-03A (2026-11-10)
+
+- Dirección B, «Biblioteca nocturna», aprobada por producto. Se pilota solo en Inicio y Biblioteca.
+- El sistema B vive en `theme/nocturne.ts`, separado de `tokens.ts`, para que convivan ambos sin contagio. Una prueba impide que lo importen las pantallas sin migrar.
+- Se añade `line.control` (`#6F8A86`, ≥ 3:1) para contornos de controles. `line.subtle` queda para separadores decorativos.
+- Filtros seleccionados con marca de verificación además del color.
+- Las filas cortas de filtros saltan de línea; las largas se desplazan.
+- La barra inferior adopta la paleta de la pestaña activa: se acepta un cambio de tono entre pestañas a cambio de no mezclar paletas en una misma pantalla.
+- Capturas del hito en JPEG de calidad 85 y las individuales a mitad de resolución, para limitar el peso del repositorio.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

@@ -13,9 +13,22 @@ import {
 import { tabItemFor } from '@/components/navigation/tab-items';
 import { PressArea } from '@/components/ui/press-area';
 import { TabLabel } from '@/components/ui/tab-label';
+import { nocturne } from '@/theme/nocturne';
 import { border, color, radius, space, TOUCH_TARGET } from '@/theme/tokens';
 
 const ICON_SIZE = 24;
+
+/**
+ * Piloto DESIGN-03A: la barra adopta la paleta «Biblioteca nocturna» solo cuando la pestaña activa
+ * ya está migrada, para no mezclar paletas en una misma pantalla. El resto sigue igual.
+ */
+const PILOT_ROUTES = new Set(['index', 'biblioteca']);
+const LEGACY = { bg: color.bg.base, line: color.line.subtle, active: color.accent.primary, idle: color.text.secondary };
+const NOCTURNE = { bg: nocturne.bg.canvas, line: nocturne.line.subtle, active: nocturne.accent.primary, idle: nocturne.text.secondary };
+
+export function tabBarPalette(activeRoute: string | undefined) {
+  return activeRoute && PILOT_ROUTES.has(activeRoute) ? NOCTURNE : LEGACY;
+}
 const HINT_MS = 1500;
 
 /** Anchos naturales medidos, válidos solo para el aumento de texto con que se midieron. */
@@ -89,12 +102,15 @@ export function AdaptiveTabBar({ state, descriptors, emitter, navigateToTab, ins
     });
   };
 
+  const palette = tabBarPalette(state.routes[state.index]?.name);
+
   if (keyboardVisible) return null;
 
   return (
     <View
       style={[
         styles.bar,
+        { backgroundColor: palette.bg, borderTopColor: palette.line },
         { paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right },
       ]}>
       {/* Medidor invisible: el ancho natural de cada etiqueta con el texto actual. */}
@@ -129,7 +145,7 @@ export function AdaptiveTabBar({ state, descriptors, emitter, navigateToTab, ins
         {items.map(({ route, label, icon, iconActive }, index) => {
           const focused = index === state.index;
           const showLabel = mode === 'labels' || focused;
-          const tint = focused ? color.accent.primary : color.text.secondary;
+          const tint = focused ? palette.active : palette.idle;
           return (
             <PressArea
               key={route.key}
@@ -145,7 +161,7 @@ export function AdaptiveTabBar({ state, descriptors, emitter, navigateToTab, ins
                 if (!showLabel) setHint(index);
               }}
               style={[styles.item, { width: widthOf(index) }]}>
-              <View style={[styles.indicator, focused && styles.indicatorActive]} />
+              <View style={[styles.indicator, focused && { backgroundColor: palette.active }]} />
               <Ionicons
                 name={focused ? iconActive : icon}
                 size={ICON_SIZE}
@@ -195,7 +211,6 @@ const styles = StyleSheet.create({
     height: border.focus,
     borderRadius: radius.cover,
   },
-  indicatorActive: { backgroundColor: color.accent.primary },
   hintSlot: { position: 'absolute', bottom: '100%', marginBottom: space[2] },
   hint: {
     paddingHorizontal: space[3],
