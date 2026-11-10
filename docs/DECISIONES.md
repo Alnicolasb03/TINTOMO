@@ -133,6 +133,8 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Pruebas pgTAP en `supabase/tests/database/`, ejecutadas también en PGlite con `@electric-sql/pglite-pgtap` (Apache-2.0).
 - La imagen de referencia con material comercial queda excluida en `.gitignore`.
 - Login recomendado para DATA-02: correo con código o enlace mágico. Pendiente de confirmar.
+- Cada barrera de escritura se prueba por separado: el disparador de propietario como `service_role` (sin RLS) y RLS con una fila visible donde el disparador no salta. Una prueba que acepte «cualquiera de las dos» no cuenta como prueba de ninguna.
+- Las escaladas de rol se comprueban con `pg_has_role`, no con `set role`, porque este último se valida contra el usuario de la sesión.
 
 ## Pendientes tras CAT-01
 

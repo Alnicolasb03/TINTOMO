@@ -39,7 +39,7 @@ Actualizado: 2026-11-10.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
-- **DATA-01R: SUPERADO en local.** 68 de 68 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones. Supabase real sigue sin probar.
+- **DATA-01R: SUPERADO en local.** 72 de 72 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones, y pruebas separadas para el disparador de propietario y para RLS (`62ea296`, `af8af9b`). Supabase real sigue sin probar: lista de comprobaciones en `docs/DATA_01R_REVISION.md`, apartado 5 bis.
 
 ## Última comprobación
 
@@ -51,7 +51,7 @@ Actualizado: 2026-11-10.
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Biblioteca y navegación en seis combinaciones; véase `UI_02B3_BIBLIOTECA.md` |
-| `tools/db-check/` | `npm test` | 68 de 68 (integridad, permisos, revisión y pgTAP), PGlite 0.5.15 |
+| `tools/db-check/` | `npm test` | 72 de 72 (integridad 31, permisos 21, revisión 17, pgTAP 3), PGlite 0.5.15 |
 | `tools/db-check/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |

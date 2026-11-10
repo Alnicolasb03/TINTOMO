@@ -14,17 +14,15 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 - Informe en `docs/DATA_01R_REVISION.md`.
 
 ### Comprobado
-`tools/db-check`: 68 de 68. Nada en Supabase real.
+- `tools/db-check`: 72 de 72 (integridad 31, permisos 21, revisión 17, pgTAP 3). Los archivos pgTAP `01_esquema` (12 aserciones) y `02_rls` (16) se ejecutan en PGlite, no en Supabase.
+- El disparador de propietario y RLS tienen pruebas independientes en `reading_events` y `copy_notes` (commit `af8af9b`). En las tablas de catálogo no hay doble barrera que separar. Detalle y permisos pendientes de verificar en Supabase en `docs/DATA_01R_REVISION.md`, apartados 5 y 5 bis.
+- Nada en Supabase real.
 
 ### Cuidado
 - `set role` se valida contra el usuario de la sesión: no sirve para probar escaladas.
 - Los disparadores de integridad corren con los permisos de quien escribe, y RLS puede hacerles ver menos filas.
 - Desde 0900, toda tabla o función nueva de `public` nace sin permisos para la app: concédelos en su migración.
-- En Node, al sustituir texto con `$` en `String.replace`, se convierte en `# Handoff entre sesiones
-
-Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
-
-.
+- En Node, al sustituir texto con `$` en `String.replace`, la secuencia `$&` o `$$` se interpreta como patrón especial: usa una función de reemplazo. Este mismo apartado se corrompió así y se reparó el 2026-11-10.
 
 ## Sesión 2026-11-09 — PRODUCT-03 y DATA-01
 
