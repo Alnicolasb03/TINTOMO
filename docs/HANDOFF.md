@@ -2,6 +2,34 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-12 — DATA-02A en `tintomo-dev`
+
+Proyecto `tintomo-dev` (`mvaqaojtqvacdaxcahys`, eu-central-1), creado por producto. Rama `data-02a-supabase`.
+
+### Hecho
+- `supabase login`, hecho por producto, y `supabase link`. Ninguna contraseña queda guardada.
+- **Migraciones 0100 a 1000 en remoto**, con autorización expresa: `db push --remote --yes`, sin seed ni roles.
+- **pgTAP remoto** (`test db --remote --yes`) con `01` y `03`: 20 de 20, y el estado remoto queda idéntico antes y después.
+  - Para que funcionara, cada prueba empieza con `set local role postgres; set local search_path = public, extensions;`. La CLI entra como `cli_login_postgres`, sin `USAGE` en `extensions`.
+- **Security Advisor remoto:** 2 avisos de seguridad sobre `follow_counts` que el local no daba.
+- **Migración `20261112001100_data02a_follow_counts.sql`**, solo en local: `follow_counts` con el rol mínimo `tintomo_follow_counter`.
+  - Pruebas: `04_follow_counts.test.sql` y 8 invariantes nuevas en `03`.
+- **Verificador:** filtro de claves y tokens en toda su salida, casos positivos de recuentos y `npm run api-check:remote`, que lee `.env.remote`.
+
+### Comprobado
+- Supabase local con 11 migraciones: pgTAP 56 de 56, advisor sin avisos y API con 62 OK, 0 fallos y 1 omitida.
+- PGlite: 74 de 74 (PostgreSQL 18.6) y 69 de 69 (17.5).
+
+### Pendiente
+- Claves en `tools/db-check/.env.remote`, que escribe producto; después, `npm run api-check:remote`.
+- Autorización para aplicar la 1100 en remoto.
+- **Cómo aplicar la 1100 en remoto:** `db push --remote` aplicará solo la 1100, porque las demás ya figuran en el historial. Después, `test db --remote` con `01`, `03` y `04`, y el advisor.
+
+### Cuidado
+- No se ha instalado ningún gancho `pre-commit`: requiere autorización de producto.
+- En PGlite, la comprobación de que `postgres` no hereda el rol mínimo se omite, porque allí `postgres` es superusuario.
+- Docker Desktop se arrancó desde `%LOCALAPPDATA%\Programs\DockerDesktop`. El stack local sigue en marcha.
+
 ## Sesión 2026-11-10 — DATA-02A en Supabase local
 
 Docker Desktop 29.9.3 con WSL 2, instalado por producto. Misma rama `data-02a-supabase`.

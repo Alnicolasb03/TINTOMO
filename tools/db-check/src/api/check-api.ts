@@ -12,8 +12,19 @@ const SECRET = need('SUPABASE_SECRET_KEY');
 
 function need(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`Falta ${name}. Cópialo de «supabase status» en tools/db-check/.env.local.`);
+  if (!value) throw new Error(`Falta ${name} en el archivo de entorno (.env.local para local, .env.remote para tintomo-dev).`);
   return value;
+}
+
+/** Nada de lo que imprime el verificador puede contener una clave, un token ni una cabecera de autenticación. */
+const tokens = new Set<string>();
+function redact(text: string): string {
+  let out = text;
+  for (const value of [SECRET, PUBLISHABLE, ...tokens]) if (value.length >= 8) out = out.split(value).join('[oculto]');
+  return out
+    .replace(/sb_(secret|publishable)_[A-Za-z0-9_-]{6,}/g, 'sb_$1_[oculto]')
+    .replace(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g, '[jwt oculto]')
+    .replace(/(authorization|apikey)\s*[:=]\s*\S+/gi, '$1: [oculto]');
 }
 
 /** Freno: local siempre; remoto solo si se nombra el proyecto exacto y se autoriza a propósito. */
@@ -91,6 +102,7 @@ async function signIn(email: string, password: string): Promise<string> {
   });
   const json = (await res.json()) as { access_token?: string };
   if (!json.access_token) throw new Error(`No se pudo iniciar sesión con ${email}: ${res.status}`);
+  tokens.add(json.access_token);
   return json.access_token;
 }
 
@@ -113,7 +125,7 @@ async function main(): Promise<void> {
   const password = `${randomUUID()}Aa1!`;
   const emails = { a: `api-a-${run}@demo.invalid`, b: `api-b-${run}@demo.invalid` };
   const ids: string[] = [];
-  console.log(`Destino: ${target} · ejecución ${run}`);
+  console.log(redact(`Destino: ${target} · ejecución ${run}`));
 
   try {
     for (const email of [emails.a, emails.b]) {
@@ -138,6 +150,7 @@ async function main(): Promise<void> {
     expect('A cambia su fecha de alta (columna sin permiso)', await rest('PATCH', `profiles?id=eq.${idA}`, a, { created_at: '2000-01-01T00:00:00Z' }), 'privilegio');
     expect('B edita el perfil de A', await rest('PATCH', `profiles?id=eq.${idA}`, b, { bio: 'intruso' }), 'filtrado', 0);
     expect('anónimo ve el perfil público de A', await rest('GET', `profiles?id=eq.${idA}&select=id`, null), 'ok', 1);
+    expect('anónimo obtiene los recuentos de A (perfil público)', await rpc('follow_counts', null, { profile_id: idA }), 'ok', 1);
 
     // ─── Listas: no necesitan catálogo ───
     const pub = await rest('POST', 'lists', a, { owner_id: idA, title: 'Pública', visibility: 'public' });
@@ -180,6 +193,8 @@ async function main(): Promise<void> {
     expect('B se autoriza a sí mismo', await rest('PATCH', `follows?follower_id=eq.${idB}&followee_id=eq.${idA}`, b, { approved_for_restricted: true }), 'filtrado', 0);
     expect('B sin autorizar sigue sin ver listas', await rest('GET', `lists?owner_id=eq.${idA}&select=id`, b), 'filtrado', 0);
     expect('A autoriza a B', await rest('PATCH', `follows?follower_id=eq.${idB}&followee_id=eq.${idA}`, a, { approved_for_restricted: true }), 'ok', 1);
+    expect('B autorizado obtiene los recuentos de A (perfil privado)', await rpc('follow_counts', b, { profile_id: idA }), 'ok', 1);
+    expect('A obtiene los recuentos de su perfil privado', await rpc('follow_counts', a, { profile_id: idA }), 'ok', 1);
     expect('B autorizado ve la pública y la de seguidores', await rest('GET', `lists?owner_id=eq.${idA}&select=id`, b), 'ok', 2);
     expect('anónimo no obtiene recuentos de A (perfil privado)', await rpc('follow_counts', null, { profile_id: idA }), 'ok', 0);
 
@@ -218,6 +233,7 @@ async function main(): Promise<void> {
     expect(`release_calendar no muestra ediciones ocultas (${leaked.length} filtradas de más)`, { ...calendar, rows: leaked }, ['ok', 'filtrado'], 0);
     expect('esquema private no expuesto por la API', await rest('GET', 'can_view', a, undefined, { 'Accept-Profile': 'private' }), 'no_expuesto');
     expect('función private.can_view no invocable', await rpc('can_view', a, { owner_id: idA, level: 'public' }), 'no_expuesto');
+    expect('función private.follow_counts_for no invocable', await rpc('follow_counts_for', null, { profile_id: idA }), 'no_expuesto');
 
     // ─── Bloqueo ───
     expect('A bloquea a B', await rest('POST', 'blocks', a, { blocker_id: idA, blocked_id: idB }), 'ok');
@@ -230,9 +246,14 @@ async function main(): Promise<void> {
     for (const id of ids) await admin('DELETE', `users/${id}`).catch((e: Error) => results.push(`AVISO no se borró el usuario ${id}: ${e.message}`));
   }
 
-  console.log(results.join('\n'));
+  console.log(redact(results.join('\n')));
   console.log(`\n${results.filter((r) => r.startsWith('OK')).length} OK · ${failures} FALLO · ${results.filter((r) => r.startsWith('OMITIDA')).length} omitidas`);
   process.exitCode = failures ? 1 : 0;
 }
 
-await main();
+try {
+  await main();
+} catch (error) {
+  console.error(redact(`Error: ${(error as Error).message}`));
+  process.exitCode = 1;
+}

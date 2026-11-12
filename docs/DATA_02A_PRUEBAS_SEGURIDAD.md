@@ -10,7 +10,10 @@ Actualizado: 2026-11-10.
 | Supabase local | SQL: `supabase test db`, 3 archivos pgTAP | **36 de 36** |
 | Supabase local | `db advisors --type security --level info` | **0 avisos** |
 | PGlite (PostgreSQL 18.6 y 17.5) | SQL: roles simulados con `set role` y sesión con `request.jwt.claims` | 73 de 73 y 69 de 69 |
-| Supabase remoto | — | Nada |
+| **Supabase remoto `tintomo-dev`** | SQL: `test db --remote` con `01_esquema` y `03_privilegios` | **20 de 20**; foto del estado idéntica antes y después |
+| Supabase remoto | `db advisors --remote` | **2 avisos de seguridad** sobre `follow_counts`; corrección propuesta en la 1100 |
+| Supabase remoto | API (`npm run api-check:remote`) | **Pendiente**: faltan las claves en `.env.remote` |
+| Supabase local con la 1100 | SQL: 4 archivos pgTAP; API | 56 de 56; 62 OK, 0 fallos, 1 omitida |
 
 Las dos sesiones son reales: Auth emite los JWT de dos usuarios creados con la API de administración, y PostgREST los valida. Al terminar, el verificador borra ambos usuarios; se comprobó que no queda ninguno en `auth.users`.
 
@@ -72,7 +75,9 @@ Todas fijan `search_path = ''`.
 | `private.work_visible`, `series_visible`, `publication_visible`, `edition_visible`, `target_visible` | `security definer`, solo lectura | No | Ídem |
 | `private.drop_follows_on_block` | `security definer`, disparador | No | Solo borra seguimientos entre bloqueador y bloqueado |
 | `private.keep_review_revision` | `security definer`, disparador | No | Copia la versión anterior de una reseña propia |
-| `public.follow_counts(uuid)` | `security definer` | **Sí**, RPC para `anon` y `authenticated` | Solo recuentos; vacío si hay bloqueo o el perfil es privado sin acceso |
+| `public.follow_counts(uuid)` | `security definer` hasta la 1000; **`security invoker` con la 1100** | **Sí**, RPC para `anon` y `authenticated` | Solo recuentos; vacío si hay bloqueo o el perfil es privado sin acceso. La nube avisa mientras sea `definer`; ver `DATA_02A_SUPABASE.md` §3.4 |
+| `private.follow_counts_for(uuid)` (1100) | `security definer`, dueño **`tintomo_follow_counter`** | No | El rol dueño solo lee dos columnas de `follows` |
+| `private.can_see_follow_counts(uuid)` (1100) | `security definer`, dueño `postgres` | No; tampoco la ejecutan `anon` ni `authenticated` | Solo devuelve un booleano |
 | `public.set_favorite_works(uuid[])` | `security invoker` | Sí, solo `authenticated` | Pasa por RLS; exige sesión, máximo cinco y sin repetidos |
 
 **Vista:** `public.release_calendar` usa `security_invoker = true`, así que aplica la RLS de quien consulta. Una vista sin esa opción se ejecutaría con los permisos de su dueño y se saltaría RLS.
@@ -92,9 +97,21 @@ El verificador por API no detecta un privilegio de más que RLS tape. Por eso `0
 | RLS en todas las tablas | Cumple | Cumple |
 | `release_calendar` con `security_invoker` | Cumple | Cumple |
 
-## 6. Pendiente para la nube
+## 6. Recuentos de seguimiento (`04_follow_counts.test.sql`, con la 1100)
 
-1. Repetir `test db`, `db advisors` y `api-check` contra `tintomo-dev`, solo tras tu aprobación.
+| Quién | Perfil | Resultado esperado y obtenido en local |
+|---|---|---|
+| Anónimo | Público | Recuentos correctos (2 y 1) |
+| Anónimo | Privado o inexistente | Nada, sin distinguir entre ambos |
+| Seguidora sin autorizar | Privado | Nada |
+| Seguidor autorizado | Privado | Recuentos correctos |
+| Su dueña | Privado | Recuentos correctos |
+| Bloqueada, en cualquier sentido | Cualquiera | Nada |
+| Anónimo | `private.can_see_follow_counts` o `select` en `follows` | `42501` |
+
+## 7. Pendiente para la nube
+
+1. Ejecutar el verificador por API cuando estén las claves; `test db` y `db advisors` ya se han ejecutado.
 2. Confirmar que una clave de API inventada recibe 401.
 3. Los privilegios por defecto de `supabase_admin` en `public` conceden todo a `anon`; en local se ha visto que es así. Hay que crear tablas solo con migraciones y repetir `03_privilegios` tras cualquier cambio hecho desde el panel.
 4. Si se activa `pg_graphql`, repetir los casos por GraphQL.

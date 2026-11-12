@@ -10,7 +10,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
-    "api-check": "node --env-file-if-exists=.env.local --import tsx src/api/check-api.ts"
+    "api-check": "node --env-file-if-exists=.env.local --import tsx src/api/check-api.ts",
+    "api-check:remote": "node --env-file=.env.remote --import tsx src/api/check-api.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",

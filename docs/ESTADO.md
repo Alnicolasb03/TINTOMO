@@ -27,7 +27,9 @@ Actualizado: 2026-11-10.
 - [ ] DESIGN-03B: extender el sistema B a Explorar, Social, Perfil y fichas. Sin empezar; necesita autorización.
 - [x] DATA-02A, preparación: Supabase CLI 3.1.0, `supabase/config.toml`, compatibilidad con PostgreSQL 17 y verificador de API preparado. Detalle en `docs/DATA_02A_SUPABASE.md`.
 - [x] DATA-02A en Supabase local: 10 migraciones desde base limpia, pgTAP 36 de 36, Security Advisor sin avisos y verificador de API con 58 OK, 0 fallos y 1 omitida. Se corrigieron privilegios de más con la migración 1000.
-- [ ] DATA-02A en `tintomo-dev`: proyecto sin crear. Pasos en `docs/DATA_02A_GUIA_USUARIO.md`.
+- [x] DATA-02A en `tintomo-dev`: migraciones 0100 a 1000 aplicadas el 2026-11-12 con autorización, sin seed; pgTAP remoto 20 de 20.
+- [ ] DATA-02A en `tintomo-dev`, verificador por API: pendiente de que producto ponga las claves en `tools/db-check/.env.remote`.
+- [ ] Migración 1100 (`follow_counts` con privilegios mínimos): probada en local y **pendiente de autorización** para aplicarla en remoto.
 - [ ] DATA-02B: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -44,6 +46,7 @@ Actualizado: 2026-11-10.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
+- **DATA-02A en la nube: PARCIAL.** `tintomo-dev` tiene las migraciones 0100 a 1000, con pgTAP 20 de 20 y estado idéntico antes y después. El Security Advisor avisa dos veces de `follow_counts`; la migración 1100 lo corrige y está pendiente de aprobación. Falta el verificador por API.
 - **DATA-02A: SUPERADO en Supabase local** (CLI 3.1.0, PostgreSQL 17.11). Defecto de privilegios en `reading_events` y `review_revisions` encontrado y corregido (migración 1000 y `03_privilegios.test.sql`). La pasarela local no valida claves de API: queda por confirmar en la nube. `tintomo-dev` no se ha creado ni modificado.
 - **DESIGN-03A: SUPERADO como piloto** en emulador con Expo Go, a 360 y 411 dp y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga: 285 comprobaciones, 0 fallos. Salvedades: dos paletas conviven hasta migrar el resto; TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`15c9054`). Capturas en `docs/capturas/design-03a/`.
 - **DATA-01R: SUPERADO en local.** 72 de 72 pruebas en `tools/db-check`, incluidos 2 archivos pgTAP con 28 aserciones, y pruebas separadas para el disparador de propietario y para RLS (`62ea296`, `af8af9b`). Supabase real sigue sin probar: lista de comprobaciones en `docs/DATA_01R_REVISION.md`, apartado 5 bis.
@@ -58,14 +61,16 @@ Actualizado: 2026-11-10.
 | `mobile/` | `npx expo-doctor` | 20 de 20 |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |
-| `tools/db-check/` | `npm test` | 73 de 73 (integridad 31, permisos 21, revisión 17, pgTAP 4), PGlite 0.5.15 |
+| `tools/db-check/` | `npm test` | 74 de 74 (integridad 31, permisos 21, revisión 17, pgTAP 5), PGlite 0.5.15 |
 | `tools/db-check/` | `npm run typecheck` | Sin errores |
 | `tools/db-check/` | Copia en el scratchpad con PGlite 0.3.15 (PostgreSQL 17.5) | 69 de 69, sin pgTAP, con 10 migraciones |
 | `tools/db-check/` | `npx supabase --version` | 3.1.0 |
 | `tools/db-check/` | `npx supabase db reset` (local) | 10 migraciones y seed sin errores, PostgreSQL 17.11 |
-| `tools/db-check/` | `npx supabase test db` (local) | 3 archivos, 36 de 36 |
+| `tools/db-check/` | `npx supabase test db` (local, 11 migraciones) | 4 archivos, 56 de 56 |
+| `tools/db-check/` | `npx supabase test db --remote --yes` (`01` y `03`) | 20 de 20 en `tintomo-dev` |
+| `tools/db-check/` | `npx supabase db advisors --remote` | 2 avisos de seguridad (`follow_counts`) y 94 informativos de rendimiento |
 | `tools/db-check/` | `npx supabase db advisors --type security --level info` (local) | Sin avisos |
-| `tools/db-check/` | `npm run api-check` (local) | 58 OK, 0 fallos, 1 omitida (la pasarela local no valida claves de API) |
+| `tools/db-check/` | `npm run api-check` (local, con la 1100) | 62 OK, 0 fallos, 1 omitida (la pasarela local no valida claves de API) |
 | `tools/catalog-audit/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-audit/` | `npm test` | 53 de 53 |
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |

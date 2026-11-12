@@ -157,6 +157,10 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Corrección de privilegios en una migración nueva (1000), sin reescribir la 0900.
 - La comprobación de clave de API inválida solo es exigible en la nube: la pasarela local no la valida.
 - Índices de claves ajenas: sin cambios hasta decidirlo con datos; candidatas en `DATA_02A_SUPABASE.md` §5.
+- Ninguna función `SECURITY DEFINER` en `public` ejecutable por `anon` o `authenticated`. Lo que necesite saltarse RLS vive en `private` y lo ejecuta un rol con el mínimo permiso (1100: `tintomo_follow_counter`). Una envoltura `INVOKER` que delegue en una función de `postgres` no cuenta como corrección.
+- Las pruebas pgTAP actúan como `postgres` (`set local role`), tanto en local como en la nube, donde la CLI entra con un rol temporal.
+- En la nube, `02_rls` no se ejecuta: necesita el seed. Su comportamiento lo cubre el verificador por API.
+- Claves del verificador remoto en `tools/db-check/.env.remote`, que Git ignora; las escribe producto, y la salida del verificador las oculta.
 
 ## Pendientes tras CAT-01
 

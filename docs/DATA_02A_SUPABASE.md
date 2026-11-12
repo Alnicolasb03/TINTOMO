@@ -13,7 +13,12 @@ Actualizado: 2026-11-10. Rama `data-02a-supabase`, creada desde `main` tras fusi
 | | Privilegios, propietarios y privilegios por defecto, consultados en el catálogo | Revisado; ver §3 |
 | **PGlite 0.5.15 · PostgreSQL 18.6** | Migraciones, seed, pruebas en TypeScript y los 3 archivos pgTAP | 73 de 73 |
 | **PGlite 0.3.15 · PostgreSQL 17.5** | Copia temporal en el scratchpad, sin pgTAP | 69 de 69 |
-| **Supabase remoto (`tintomo-dev`)** | Nada: no existe y no se ha creado | **No ejecutado** |
+| **Supabase remoto `tintomo-dev`** (`mvaqaojtqvacdaxcahys`, eu-central-1, PostgreSQL 17.11) | `db push` de las migraciones 0100 a 1000, autorizado el 2026-11-12; sin seed ni roles | 10 aplicadas, historial correcto |
+| | Objetos frente a lo declarado: 49 tablas, 1 vista, 24 disparadores, 79 políticas, 27 funciones y 108 claves ajenas | Coinciden |
+| | `test db --remote` con `01_esquema` y `03_privilegios`; `02_rls` no, porque necesita el seed | **20 de 20**; sin rastro después (§3.5) |
+| | `db advisors --remote` | **2 avisos de seguridad** sobre `follow_counts` (§3.4) y 94 informativos de rendimiento |
+| | Verificador por API | **Pendiente**: faltan las claves en `.env.remote` |
+| **Migración 1100** (propuesta) | Supabase local: 11 migraciones desde cero, `test db` con 4 archivos, advisor y API | 56 de 56; 0 avisos; 62 OK, 0 fallos, 1 omitida. **No aplicada en remoto** |
 
 ## 2. Entorno
 
@@ -80,7 +85,83 @@ PostgREST, sin JWT válido, atiende como `anon`. Así que es un comportamiento d
 
 `results_eq` fallaba en Supabase al comparar `proname` con un texto («could not determine which collation»). Ese fallo era de la propia prueba, no de la base. Se sustituyó por la comparación de un `array_agg` ordenado.
 
-### 3.4 Lo que no ha cambiado respecto a PGlite
+### 3.4 Advertencias de la nube sobre `follow_counts` (corrección propuesta: migración 1100)
+
+**Qué se vio.** El Security Advisor de la nube marca dos avisos sobre `public.follow_counts(uuid)`:
+- `anon_security_definer_function_executable`;
+- `authenticated_security_definer_function_executable`.
+
+Es `SECURITY DEFINER`, su dueño es `postgres`, y la ejecutan `anon` y `authenticated` por `/rest/v1/rpc/follow_counts`. El advisor local no los daba porque su linter es más antiguo: es una diferencia real entre local y nube.
+
+**Análisis.**
+- **Lo que expone:** solo dos recuentos. De un perfil público, a cualquiera. De uno privado, solo a su dueño o a un seguidor autorizado. Nada si hay bloqueo, y nada si el perfil no existe, así que no sirve para saber si un perfil existe.
+- **El problema real:** el recuento se ejecuta como `postgres`, que en Supabase tiene `BYPASSRLS`, es dueño de todas las tablas y puede crear roles.
+- **Por qué no basta una envoltura:** una función `INVOKER` que delegue en otra `DEFINER` de `postgres` callaría el aviso, pero la cadena efectiva seguiría usando esos privilegios.
+- **Restricción de Supabase:** `postgres` no puede conceder `USAGE` sobre el esquema `auth` a un rol nuevo, así que un rol mínimo no podría llamar a `auth.uid()`.
+
+**Diseño de la 1100.**
+
+| Función | Tipo | Dueño | La ejecutan | Hace |
+|---|---|---|---|---|
+| `public.follow_counts(uuid)` | INVOKER, antes DEFINER | `postgres` | `anon`, `authenticated` y `service_role`, como antes | Delega; misma firma y misma RPC |
+| `private.follow_counts_for(uuid)` | DEFINER | **`tintomo_follow_counter`** | `anon`, `authenticated` y `service_role`; no está expuesta por la API | Cuenta en `follows` |
+| `private.can_see_follow_counts(uuid)` | DEFINER | `postgres` | Solo `tintomo_follow_counter` y `service_role` | Devuelve un booleano: la regla de visibilidad de antes |
+
+`tintomo_follow_counter` está muy acotado:
+- no tiene inicio de sesión, `BYPASSRLS`, herencia, superusuario ni permiso para crear roles o bases;
+- solo puede leer `follower_id` y `followee_id` de `follows`, mediante una política propia (`count_edges`), porque RLS sigue activa;
+- no puede crear objetos;
+- `postgres` conserva sobre él solo la pertenencia `ADMIN` que PostgreSQL 16+ da a quien crea un rol. No puede heredar sus privilegios ni actuar como él.
+
+Las funciones nuevas de `private` se revocan a `PUBLIC` una a una, porque los privilegios por defecto solo se cerraron en `public`.
+
+**Pruebas.**
+- **`04_follow_counts.test.sql`, de comportamiento.** Crea sus datos dentro de la transacción y los deshace. Cubre:
+  - perfil público para un anónimo;
+  - perfil privado para un anónimo, para un seguidor sin autorizar, para uno autorizado y para su dueña;
+  - identificador inexistente;
+  - bloqueo en los dos sentidos;
+  - que un anónimo no pueda llamar a la regla de visibilidad ni leer `follows`.
+- **`03_privilegios.test.sql`, con 8 invariantes nuevas.**
+  - Ninguna función `DEFINER` de `public` ejecutable por `anon` o `authenticated`. Es la regla del linter de la nube, y falló antes de aplicar la 1100.
+  - El dueño del recuento, los atributos y los permisos exactos del rol mínimo.
+  - Que `postgres` no herede el rol mínimo. En PGlite se omite, con su motivo, porque allí `postgres` es superusuario.
+- **El verificador por API** comprueba ahora también los casos positivos: un anónimo ve los recuentos de un perfil público, y un seguidor autorizado y la propia dueña ven los de uno privado. Además comprueba que `follow_counts_for` no se puede invocar por la API.
+
+**Resultados en Supabase local:**
+- las 11 migraciones desde cero, sin errores;
+- pgTAP 56 de 56;
+- Security Advisor sin avisos;
+- verificador por API: 62 OK, 0 fallos, 1 omitida.
+
+**Para modificar o borrar esta función en el futuro** hará falta actuar como su dueño. `postgres` puede concederse de nuevo la pertenencia, porque conserva `ADMIN`; la propia 1100 muestra cómo hacerlo.
+
+### 3.5 pgTAP en la nube: rol y `search_path` (corregido en las pruebas)
+
+**Qué pasaba.** `supabase test db --remote` hace tres cosas:
+1. instala `pgtap` en `extensions`;
+2. ejecuta `pg_prove` como su rol temporal `cli_login_postgres`;
+3. al terminar, ejecuta `drop extension pgtap`.
+
+Ese rol no tiene `USAGE` sobre `extensions` ni el `search_path` de `postgres`, así que `plan()` «no existía». Se diagnosticó con un archivo temporal de solo lectura, fuera del repositorio.
+
+**Corrección.** Cada archivo de prueba empieza con `set local role postgres; set local search_path = public, extensions;`. `cli_login_postgres` es miembro de `postgres`, así que puede hacerlo, y es como se ejecutan en local. En `02_rls`, `reset role` pasa a ser `set local role postgres`, porque en la nube `reset` volvería al rol temporal. No cambia ninguna expectativa.
+
+**Sin rastro.** Se tomó una foto del estado remoto antes y otra después de cada ejecución:
+- huella de los permisos de `public`;
+- número de tablas, funciones y políticas;
+- extensiones y usuarios;
+- historial de migraciones.
+
+Las dos fotos coinciden, y `pgtap` no queda instalada.
+
+### 3.6 La CLI y las confirmaciones en remoto
+
+- Desde Claude Code, la CLI 3.1.0 se niega a modificar un proyecto alojado sin `--yes` («Nothing was changed»). `--yes` se usó solo en los dos comandos autorizados: `db push --remote` y `test db --remote`. `SUPABASE_YES` no se ha configurado.
+- Al conectarse, la CLI crea o renueva en remoto un rol temporal, `cli_login_postgres`, que caduca solo.
+- La CLI llama `production` a la rama principal de cualquier proyecto. Se refiere a `tintomo-dev`.
+
+### 3.7 Lo que no ha cambiado respecto a PGlite
 
 En los dos entornos se cumple lo mismo:
 - las 10 migraciones y el seed se aplican sin errores;
@@ -104,6 +185,7 @@ En los dos entornos se cumple lo mismo:
 | `20261109000800_reference_data.sql` | 170 | 0 | 1 | 0 | 0 | 0 | 15 |
 | `20261110000900_data01r_revision.sql` | 247 | 2 | 9 | 4 | 0 | 6 | 25 |
 | `20261110001000_data02a_privileges.sql` | 13 | 0 | 0 | 0 | 0 | 0 | 4 |
+| `20261112001100_data02a_follow_counts.sql` (**solo local**) | 66 | 0 | 3 (2 nuevas y 1 sustituida) | 0 | 0 | 1 | Rol nuevo y concesiones |
 
 - La 0800 inserta datos de referencia que también necesita producción: idiomas, países, taxonomías y secciones.
 - El seed no forma parte de las migraciones.
@@ -139,20 +221,25 @@ npx supabase stop --workdir ../..
 - `supabase stop` conserva los datos; `--no-backup` los borra.
 - **Nunca** añadas `--remote` a `db reset`.
 
-## 7. Antes de usar Supabase en la nube
+## 7. Estado en la nube y siguientes pasos
 
-Pasos de creación, credenciales y comprobaciones en `DATA_02A_GUIA_USUARIO.md`.
+Hecho en `tintomo-dev`:
+- creación, en eu-central-1;
+- vínculo y verificación de identidad;
+- vista previa;
+- `db push` de las migraciones 0100 a 1000;
+- comprobación de objetos;
+- pgTAP de los archivos `01` y `03`;
+- Security Advisor.
 
-1. Crear `tintomo-dev` en una organización de desarrollo, con plan Free y región de la UE.
-2. Vista previa con `migration list --remote` y `db push --remote --dry-run`. Deben salir **las 10 migraciones**, sin seed ni roles.
-3. **Aprobación expresa** antes de `db push --remote`.
-4. En la nube:
-   - repetir `test db --remote` y `db advisors --remote`;
-   - ejecutar el verificador con `API_CHECK_ALLOW_REMOTE=tintomo-dev`, que crea y borra dos usuarios de prueba;
-   - confirmar que una clave inventada recibe 401 (§3.2).
-5. Revisar en el panel lo que no se puede probar en local:
-   - los privilegios por defecto de `supabase_admin` siguen concediendo todo a `anon`, como se ve en local;
-   - por eso no deben crearse tablas desde el panel, sino solo mediante migraciones; o, si se crean, revisar sus permisos;
+Pendiente:
+1. **Verificador por API en la nube** (`npm run api-check:remote`). Necesita las claves en `tools/db-check/.env.remote`; ver `DATA_02A_GUIA_USUARIO.md`. Debe confirmar:
+   - que una clave inventada recibe 401;
+   - que no quedan usuarios de prueba.
+2. **Migración 1100.** Necesita aprobación expresa para aplicarla en remoto. Después habría que repetir `test db --remote` con `01`, `03` y `04`, el advisor y el verificador.
+3. **`02_rls` en la nube.** Necesita datos y en remoto no hay seed. Su comportamiento lo cubre el verificador por API.
+4. **Revisar en el panel:**
+   - los privilegios por defecto de `supabase_admin` siguen concediendo todo a `anon`, así que hay que crear tablas solo mediante migraciones;
    - la confirmación de correo, la URL del sitio y los límites de Auth;
    - las copias de seguridad del plan Free.
-6. Decidir los índices de §5.
+5. **Decidir los índices** de §5.

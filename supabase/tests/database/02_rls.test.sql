@@ -3,6 +3,10 @@
 -- Inés: a…001 · Bruno: a…002 · Leo: a…003 · Noa: a…004.
 begin;
 create extension if not exists pgtap with schema extensions;
+-- En la nube, `supabase test db --remote` entra como cli_login_postgres, sin USAGE en extensions ni el
+-- search_path de postgres. Se actúa como postgres, igual que en local, durante la transacción.
+set local role postgres;
+set local search_path = public, extensions;
 select plan(16);
 
 -- ─── Anónimo ───────────────────────────────────────────────────────────────────────────────
@@ -17,7 +21,7 @@ select throws_ok($$ insert into public.works (canonical_title) values ('Intrusa'
   'anon no escribe en el catálogo');
 
 -- ─── Bruno ─────────────────────────────────────────────────────────────────────────────────
-reset role;
+set local role postgres;
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"a0000000-0000-4000-8000-000000000002","role":"authenticated"}';
 
@@ -39,7 +43,7 @@ select ok(
   'ni authenticated ni anon pertenecen a service_role');
 
 -- ─── Inés ──────────────────────────────────────────────────────────────────────────────────
-reset role;
+set local role postgres;
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}';
 
@@ -61,7 +65,7 @@ select throws_ok($$ select public.set_favorite_works(array[
   '23514', null, 'no admite más de cinco favoritos');
 
 -- ─── Perfil privado ────────────────────────────────────────────────────────────────────────
-reset role;
+set local role postgres;
 update public.profiles set is_public = false where id = 'a0000000-0000-4000-8000-000000000001';
 set local role anon;
 set local request.jwt.claims to '{"role":"anon"}';
@@ -70,6 +74,6 @@ select is((select count(*)::int from public.profiles where id = 'a0000000-0000-4
 select is((select count(*)::int from public.reading_logs where user_id = 'a0000000-0000-4000-8000-000000000001'), 0,
   'lo público de un perfil privado deja de verse');
 
-reset role;
+set local role postgres;
 select * from finish();
 rollback;

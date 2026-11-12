@@ -71,3 +71,29 @@ Después necesito tu aprobación expresa, con un texto como «Apruebo aplicar la
 - `db reset --remote`.
 - `--include-seed`: el seed es solo local y además se niega a ejecutarse si hay cuentas reales.
 - Contratar planes o complementos de pago.
+
+## Claves para el verificador remoto (`tintomo-dev`)
+
+El archivo `tools/db-check/.env.remote` ya existe:
+- Git lo ignora con la regla `.env.*` de `.gitignore`, y nunca ha estado en ningún commit;
+- ya contiene la URL del proyecto y los dos frenos (`API_CHECK_ALLOW_REMOTE=tintomo-dev` y `API_CHECK_REMOTE_REF=mvaqaojtqvacdaxcahys`);
+- solo faltan las dos claves.
+
+1. En el panel de Supabase, abre `tintomo-dev` → **Project Settings** → **API Keys**.
+2. Abre `tools/db-check/.env.remote` en tu editor; no hace falta pasar por la terminal.
+3. Copia la **publishable key** (`sb_publishable_…`) detrás de `SUPABASE_PUBLISHABLE_KEY=`.
+4. Copia la **secret key** (`sb_secret_…`) detrás de `SUPABASE_SECRET_KEY=`. Si el panel la oculta, usa su botón de revelar o copiar.
+5. Guarda el archivo y avísame. No pegues ninguna clave en el chat.
+
+### Qué no se hace nunca con la clave secreta
+- No se copia a `mobile/`, a `app.json` o `app.config.*`, ni a ninguna variable `EXPO_PUBLIC_*`.
+- No se guarda en ningún archivo versionado.
+
+### Qué hace el verificador con ella
+Con la clave secreta crea dos usuarios `api-…@demo.invalid` y, al terminar, los borra, también si algo falla a mitad. Toda su salida pasa por un filtro que oculta claves, tokens y cabeceras `Authorization` y `apikey`.
+
+### Cuando termine
+Puedes vaciar las dos claves del archivo o, si quieres más seguridad, rotar la clave secreta desde el mismo panel.
+
+### Protección opcional
+Un gancho local de Git (`.git/hooks/pre-commit`) podría rechazar cualquier commit con archivos `.env.*` o con texto que parezca una clave secreta, incluso con `git add -f`. No está instalado: requiere tu autorización.

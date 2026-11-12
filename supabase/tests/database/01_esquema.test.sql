@@ -2,6 +2,10 @@
 -- Se ejecuta con `supabase test db` (local, con Docker) o con tools/db-check (PGlite).
 begin;
 create extension if not exists pgtap with schema extensions;
+-- En la nube, `supabase test db --remote` entra como cli_login_postgres, sin USAGE en extensions ni el
+-- search_path de postgres. Se actúa como postgres, igual que en local, durante la transacción.
+set local role postgres;
+set local search_path = public, extensions;
 select plan(12);
 
 select is(
