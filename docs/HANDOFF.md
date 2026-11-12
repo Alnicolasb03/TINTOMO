@@ -2,6 +2,33 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-12 — Cierre de DATA-02A
+
+### Hecho
+- **Claves de `.env.remote`:** las puso producto. Están presentes y no aparecen en Git, en el historial ni en las salidas de la sesión.
+- **Migración 1100:** aplicada en `tintomo-dev` con `--yes` solo para ese `db push`.
+  - Antes se comprobó: el destino; las 10 migraciones previas en el historial; que la vista previa solo mostraba la 1100; la revisión de escalada (`DATA_02A_SUPABASE.md` §3.8); y que el estado remoto coincidía con la foto anterior.
+- **Prueba nueva `05_privacidad_personal.test.sql`:** lecturas, colección, deseos, favoritos y bloqueo, con datos propios dentro de la transacción.
+
+### Comprobado en `tintomo-dev`
+- Historial con 11 migraciones.
+- pgTAP 56 de 56 (`01`, `03`, `04` y `05`), con el estado idéntico antes y después.
+- Security Advisor: 0 avisos de seguridad.
+- `api-check:remote`: 47 OK, 0 fallos, 1 omitida (sin catálogo). Las claves inválidas reciben 401.
+- 0 usuarios y 0 datos restantes.
+
+### Comprobado en el resto del proyecto
+- **Local:** pgTAP 72 de 72.
+- **PGlite:** 75 de 75 (PostgreSQL 18.6) y 69 de 69 (17.5).
+- **`mobile/`:** tsc, lint y jest 108 de 108. **expo-doctor da 19 de 20** por parches nuevos de Expo; la app no ha cambiado.
+- **`catalog-audit`:** 53 de 53.
+
+### Siguiente decisión
+- DATA-02B, cuando se autorice.
+- Actualizar los parches de Expo.
+- Índices de §5.
+- Gancho `pre-commit` opcional.
+
 ## Sesión 2026-11-12 — DATA-02A en `tintomo-dev`
 
 Proyecto `tintomo-dev` (`mvaqaojtqvacdaxcahys`, eu-central-1), creado por producto. Rama `data-02a-supabase`.

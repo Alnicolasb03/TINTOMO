@@ -11,9 +11,10 @@ Actualizado: 2026-11-10.
 | Supabase local | `db advisors --type security --level info` | **0 avisos** |
 | PGlite (PostgreSQL 18.6 y 17.5) | SQL: roles simulados con `set role` y sesión con `request.jwt.claims` | 73 de 73 y 69 de 69 |
 | **Supabase remoto `tintomo-dev`** | SQL: `test db --remote` con `01_esquema` y `03_privilegios` | **20 de 20**; foto del estado idéntica antes y después |
-| Supabase remoto | `db advisors --remote` | **2 avisos de seguridad** sobre `follow_counts`; corrección propuesta en la 1100 |
-| Supabase remoto | API (`npm run api-check:remote`) | **Pendiente**: faltan las claves en `.env.remote` |
-| Supabase local con la 1100 | SQL: 4 archivos pgTAP; API | 56 de 56; 62 OK, 0 fallos, 1 omitida |
+| Supabase remoto | `db advisors --remote` | Antes de la 1100: 2 avisos de seguridad sobre `follow_counts`. **Después: 0** |
+| Supabase remoto, tras la 1100 | SQL: `01`, `03`, `04` y `05` | **56 de 56**; sin datos ni usuarios restantes |
+| Supabase remoto | API: `npm run api-check:remote`, con dos usuarios temporales | **47 OK, 0 fallos, 1 omitida**. Las claves inventadas o ausentes reciben **401**. Usuarios borrados |
+| Supabase local con la 1100 | SQL: 5 archivos pgTAP; API | 72 de 72; 62 OK, 0 fallos, 1 omitida |
 
 Las dos sesiones son reales: Auth emite los JWT de dos usuarios creados con la API de administración, y PostgREST los valida. Al terminar, el verificador borra ambos usuarios; se comprobó que no queda ninguno en `auth.users`.
 
@@ -38,7 +39,7 @@ Columna «PGlite»: la prueba de `tools/db-check` que cubre el caso a nivel SQL.
 |---|---|---|---|
 | Sesión | Token con firma falsa y el id de A | — | `sesion` (401, `PGRST301`) |
 | Sesión | Token sin formato JWT | — | `sesion` |
-| Sesión | Clave de API inventada o ausente | — | **Omitida en local**: la pasarela local no valida la clave (§3.2 de `DATA_02A_SUPABASE.md`). En su lugar se comprobó que solo da acceso anónimo: 0 filas de lo privado. En la nube debe dar 401 |
+| Sesión | Clave de API inventada o ausente | — | **Omitida en local**: la pasarela local no valida la clave (§3.2 de `DATA_02A_SUPABASE.md`); allí solo da acceso anónimo. **En la nube: 401 en ambos casos** |
 | Perfiles | Crear el perfil de otra persona | «no se pueden crear registros en nombre de otra persona» | `rls` |
 | Perfiles | Anónimo crea un perfil | Privilegios de `anon` | `privilegio` |
 | Perfiles | Cambiar `created_at` (columna sin `GRANT`) | «un perfil solo lo edita su dueño, y nunca cambia su id» | `privilegio` |
@@ -109,9 +110,20 @@ El verificador por API no detecta un privilegio de más que RLS tape. Por eso `0
 | Bloqueada, en cualquier sentido | Cualquiera | Nada |
 | Anónimo | `private.can_see_follow_counts` o `select` en `follows` | `42501` |
 
-## 7. Pendiente para la nube
+## 7. Privacidad personal en la nube (`05_privacidad_personal.test.sql`)
 
-1. Ejecutar el verificador por API cuando estén las claves; `test db` y `db advisors` ya se han ejecutado.
+El verificador por API omite lecturas, colección y deseos cuando no hay catálogo publicado, y en la nube no lo hay. `05` crea dentro de su transacción una obra, una edición y tres personas ficticias, y lo deshace al terminar. Comprueba:
+- anónimo: no ve lecturas privadas ni de seguidores, y no puede fijar favoritos;
+- otra persona: no ve lecturas, deseos ni colección; no escribe a nombre ajeno (RLS); su `UPDATE` no cambia nada;
+- seguidora autorizada: ve la lectura de seguidores pero no la privada; no ve deseos privados; ve la colección solo cuando se comparte, y nunca las notas;
+- dueña: lo ve todo y fija sus favoritos;
+- bloqueo: oculta lecturas, colección y favoritos.
+
+Resultado: 16 de 16 en local y en `tintomo-dev`.
+
+## 8. Pendiente para la nube
+
+1. `02_rls` necesita el seed; en la nube lo sustituyen `05` y el verificador por API.
 2. Confirmar que una clave de API inventada recibe 401.
 3. Los privilegios por defecto de `supabase_admin` en `public` conceden todo a `anon`; en local se ha visto que es así. Hay que crear tablas solo con migraciones y repetir `03_privilegios` tras cualquier cambio hecho desde el panel.
 4. Si se activa `pg_graphql`, repetir los casos por GraphQL.

@@ -17,8 +17,11 @@ Actualizado: 2026-11-10. Rama `data-02a-supabase`, creada desde `main` tras fusi
 | | Objetos frente a lo declarado: 49 tablas, 1 vista, 24 disparadores, 79 políticas, 27 funciones y 108 claves ajenas | Coinciden |
 | | `test db --remote` con `01_esquema` y `03_privilegios`; `02_rls` no, porque necesita el seed | **20 de 20**; sin rastro después (§3.5) |
 | | `db advisors --remote` | **2 avisos de seguridad** sobre `follow_counts` (§3.4) y 94 informativos de rendimiento |
-| | Verificador por API | **Pendiente**: faltan las claves en `.env.remote` |
-| **Migración 1100** (propuesta) | Supabase local: 11 migraciones desde cero, `test db` con 4 archivos, advisor y API | 56 de 56; 0 avisos; 62 OK, 0 fallos, 1 omitida. **No aplicada en remoto** |
+| | **Migración 1100**, autorizada el 2026-11-12, tras revisar la escalada de privilegios (§3.4) | Aplicada; historial con **11 migraciones** |
+| | `test db --remote` tras la 1100: `01`, `03`, `04` y `05`; `02` no, porque necesita el seed | **56 de 56** (12 + 16 + 12 + 16); 0 usuarios y 0 datos restantes |
+| | `db advisors --remote` tras la 1100 | **0 avisos de seguridad**; 93 informativos de rendimiento |
+| | `npm run api-check:remote`: dos usuarios temporales y acceso anónimo | **47 OK, 0 fallos, 1 omitida** (sin catálogo; lo cubre `05`). Claves inventadas o ausentes rechazadas con **401** |
+| Supabase local con la 1100 | 11 migraciones desde cero; `test db` con 5 archivos; advisor; API | 72 de 72; 0 avisos; 62 OK, 0 fallos, 1 omitida |
 
 ## 2. Entorno
 
@@ -85,7 +88,7 @@ PostgREST, sin JWT válido, atiende como `anon`. Así que es un comportamiento d
 
 `results_eq` fallaba en Supabase al comparar `proname` con un texto («could not determine which collation»). Ese fallo era de la propia prueba, no de la base. Se sustituyó por la comparación de un `array_agg` ordenado.
 
-### 3.4 Advertencias de la nube sobre `follow_counts` (corrección propuesta: migración 1100)
+### 3.4 Advertencias de la nube sobre `follow_counts` (corregido: migración 1100, aplicada)
 
 **Qué se vio.** El Security Advisor de la nube marca dos avisos sobre `public.follow_counts(uuid)`:
 - `anon_security_definer_function_executable`;
@@ -185,7 +188,7 @@ En los dos entornos se cumple lo mismo:
 | `20261109000800_reference_data.sql` | 170 | 0 | 1 | 0 | 0 | 0 | 15 |
 | `20261110000900_data01r_revision.sql` | 247 | 2 | 9 | 4 | 0 | 6 | 25 |
 | `20261110001000_data02a_privileges.sql` | 13 | 0 | 0 | 0 | 0 | 0 | 4 |
-| `20261112001100_data02a_follow_counts.sql` (**solo local**) | 66 | 0 | 3 (2 nuevas y 1 sustituida) | 0 | 0 | 1 | Rol nuevo y concesiones |
+| `20261112001100_data02a_follow_counts.sql` | 66 | 0 | 3 (2 nuevas y 1 sustituida) | 0 | 0 | 1 | Rol nuevo y concesiones |
 
 - La 0800 inserta datos de referencia que también necesita producción: idiomas, países, taxonomías y secciones.
 - El seed no forma parte de las migraciones.
@@ -221,25 +224,32 @@ npx supabase stop --workdir ../..
 - `supabase stop` conserva los datos; `--no-backup` los borra.
 - **Nunca** añadas `--remote` a `db reset`.
 
+### 3.8 Revisión de escalada antes de aplicar la 1100
+
+Se revisó antes de aplicar la migración:
+- **Pertenencias:** ni `anon`, ni `authenticated`, ni `authenticator` pueden usar o adoptar `tintomo_follow_counter` ni `postgres`. El único miembro del rol mínimo es `postgres`, con solo `ADMIN`: sin herencia y sin `SET`.
+- **Creación de objetos:** ninguno de los tres roles puede crear objetos en `public` ni en `private`, así que no pueden suplantar funciones ni tablas.
+- **Funciones de la cadena:** las seis son SQL, con `search_path` vacío y sin SQL dinámico.
+- **Permisos del rol mínimo:** solo `SELECT` de dos columnas de `follows`, `EXECUTE` de las dos funciones de la cadena y su política.
+- **Funciones de `private` ejecutables por `anon`:** lo son las `security definer` porque las políticas RLS las llaman en nombre de quien consulta. No están expuestas por la API, que solo publica `public` y `graphql_public`: el verificador comprueba `406` y `404`. Dos de ellas son de disparador y no se pueden invocar.
+
 ## 7. Estado en la nube y siguientes pasos
 
-Hecho en `tintomo-dev`:
+Hecho en `tintomo-dev`, todo el 2026-11-12 y con autorización expresa en cada paso:
 - creación, en eu-central-1;
 - vínculo y verificación de identidad;
 - vista previa;
-- `db push` de las migraciones 0100 a 1000;
+- `db push` de las migraciones 0100 a 1000 y, después, de la 1100;
 - comprobación de objetos;
-- pgTAP de los archivos `01` y `03`;
-- Security Advisor.
+- pgTAP de `01`, `03`, `04` y `05`;
+- Security Advisor, sin avisos de seguridad;
+- verificador por API, 47 OK y 0 fallos.
 
 Pendiente:
-1. **Verificador por API en la nube** (`npm run api-check:remote`). Necesita las claves en `tools/db-check/.env.remote`; ver `DATA_02A_GUIA_USUARIO.md`. Debe confirmar:
-   - que una clave inventada recibe 401;
-   - que no quedan usuarios de prueba.
-2. **Migración 1100.** Necesita aprobación expresa para aplicarla en remoto. Después habría que repetir `test db --remote` con `01`, `03` y `04`, el advisor y el verificador.
-3. **`02_rls` en la nube.** Necesita datos y en remoto no hay seed. Su comportamiento lo cubre el verificador por API.
+1. **`02_rls` en la nube.** Necesita el seed, que no se carga en remoto. Lo cubren `05_privacidad_personal` y el verificador por API.
+2. **Avisos informativos de rendimiento:** 50 claves ajenas sin índice y 43 índices sin usar. Decidir con datos reales (§5).
+3. **`expo-doctor`:** 19 de 20. Expo ha publicado parches del SDK 58 (`expo` 58.0.24 y otros seis paquetes) después de la última comprobación. Afecta a la app, no a DATA-02A; actualizar con `npx expo install --check` cuando se autorice.
 4. **Revisar en el panel:**
    - los privilegios por defecto de `supabase_admin` siguen concediendo todo a `anon`, así que hay que crear tablas solo mediante migraciones;
    - la confirmación de correo, la URL del sitio y los límites de Auth;
    - las copias de seguridad del plan Free.
-5. **Decidir los índices** de §5.

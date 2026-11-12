@@ -161,6 +161,8 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Las pruebas pgTAP actúan como `postgres` (`set local role`), tanto en local como en la nube, donde la CLI entra con un rol temporal.
 - En la nube, `02_rls` no se ejecuta: necesita el seed. Su comportamiento lo cubre el verificador por API.
 - Claves del verificador remoto en `tools/db-check/.env.remote`, que Git ignora; las escribe producto, y la salida del verificador las oculta.
+- Las pruebas pgTAP que deben correr en la nube crean sus propios datos ficticios dentro de la transacción (`04` y `05`), en vez de depender del seed.
+- La 1100 se aplica en `tintomo-dev` solo después de revisar la escalada de privilegios de toda la cadena (`DATA_02A_SUPABASE.md` §3.8).
 
 ## Pendientes tras CAT-01
 
