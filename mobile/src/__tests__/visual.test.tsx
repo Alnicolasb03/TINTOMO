@@ -306,6 +306,15 @@ describe('texto ampliado', () => {
       'src/components/nocturne/n-screen.tsx',
       'src/components/nocturne/n-controls.tsx',
       'src/components/nocturne/n-works.tsx',
+      // DATA-02B1: acceso y lecturas con cuenta.
+      'src/components/nocturne/n-forms.tsx',
+      'src/components/library/account-readings.tsx',
+      'src/app/cuenta/index.tsx',
+      'src/app/cuenta/recuperar.tsx',
+      'src/app/cuenta/nueva-contrasena.tsx',
+      'src/app/auth/callback.tsx',
+      'src/app/lecturas/anadir.tsx',
+      'src/app/lecturas/[workId].tsx',
     ];
     for (const source of sources) {
       expect(readFileSync(source, 'utf8')).not.toMatch(/maxFontSizeMultiplier|allowFontScaling|numberOfLines/);

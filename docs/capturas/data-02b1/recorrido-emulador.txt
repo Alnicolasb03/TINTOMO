@@ -1,0 +1,344 @@
+DATA-02B1 - recorrido en emulador Pixel_7, Android 16, Expo Go, contra Supabase LOCAL (Docker, PostgreSQL 17.11).
+2026-11-12. Puertos con adb reverse: 8082 (Metro), 54321 (API), 54324 (Mailpit). Correo real en Mailpit; enlaces abiertos en Chrome del emulador.
+Resultados transcritos en orden, con los fallos reales encontrados y su repeticion tras corregir.
+
+== Flujo de cuenta y lecturas (411 dp, texto 100 %)
+OK    Biblioteca sin sesion: invitacion a entrar, sin demo en Mis lecturas
+OK    registro: pide confirmar el correo (tras pulsar el boton, no la pestana homonima)
+HALLAZGO el correo volvia a comicapp://auth/callback (Expo Go SDK 58 se identifica como "bare"). Corregido: deteccion por Constants.expoGoConfig
+HALLAZGO adb shell corto la URL en el primer & ("Verify requires a verification type"). Repetido con la URL entre comillas
+OK    registro ana.b3: pide confirmar el correo; redirect_to=exp://127.0.0.1:8082/--/auth/callback
+OK    enlace de confirmacion abierto en Chrome -> Expo Go: "Correo confirmado. Ya has entrado." y sesion iniciada
+OK    Mis lecturas vacio para la cuenta nueva
+FALLO anadir: la primera lectura de una cuenta nueva fallo con 23503 (reading_logs.user_id -> profiles, sin perfil). La app mostro error, no exito. Corregido: perfil propio privado antes de la primera lectura
+OK    anadir: abre la lectura con "Guardado en tu cuenta"
+OK    editar: estado Leyendo y tomo 3 de 12 guardados (comprobado en la base: lector_..., is_public=f, reading, volume 3/12, private)
+OK    tras cerrar y reabrir: sesion conservada
+OK    tras cerrar y reabrir: la lectura sigue con su progreso
+OK    filtro Leyendo con recuento 1
+OK    filtros Leyendo + Manga muestran la lectura
+OK    abre la edicion de la lectura
+OK    al volver, Leyendo y Manga siguen seleccionados
+OK    cerrar sesion: vuelve al formulario de acceso
+OK    tras reabrir sigue sin sesion y sin datos de la cuenta
+OK    registro bea: pide confirmar el correo
+OK    bea: confirmada por enlace y con sesion
+OK    segunda cuenta: no ve las lecturas de la primera
+OK    contrasena incorrecta: error claro y sin sesion
+OK    inicio de sesion con contrasena
+OK    tras entrar, las lecturas de Ana
+PRUEBA MAL MONTADA quitar adb reverse no corta conexiones abiertas: el guardado llego al servidor y la app mostro "Guardado" (correcto, la base dijo paused). Repetido parando supabase_kong_tintomo
+OK    sin conexion al guardar: lo dice y no muestra "Guardado"
+OK    sin conexion al abrir: Mis lecturas lo dice, ofrece reintentar y no muestra la demo
+OK    al volver la conexion, Reintentar recupera las lecturas; el cambio fallido no se aplico
+OK    sin catalogo: la lectura sigue visible como obra no disponible
+OK    sin catalogo: Anadir lo explica y no ofrece obras  (12 obras despublicadas y restauradas por id)
+OK    recuperar: confirma el envio sin revelar si existe la cuenta
+OK    enlace de recuperacion: abre "Elige una contrasena nueva"
+OK    contrasena nueva guardada
+OK    entra con la contrasena nueva
+FALLO sesion caducada (jwt_expiry local = 60 s, sesiones revocadas): la app mostraba "Entra para..." en vez de "sesion caducada". Corregido: clave de almacenamiento fija y deteccion de sesion guardada
+OK    sesion caducada: lo dice y ofrece volver a entrar
+OK    sesion caducada: no muestra datos de la cuenta ni la demo
+OK    pantalla de cuenta explica la caducidad
+OK    tras caducar, volver a entrar recupera las lecturas
+(jwt_expiry local devuelto a 3600)
+
+== Privacidad por API con las dos cuentas reales creadas desde la app (Supabase local)
+OK    Bea no lee la lectura de Ana - 200 []
+OK    Bea no cambia la lectura de Ana (cero filas) - 200 []
+OK    Bea no borra la lectura de Ana (cero filas) - 200 []
+OK    Bea no registra lecturas a nombre de Ana (RLS) - 403 42501
+OK    token falso: rechazado - 401 PGRST301
+OK    sin sesion: solo lecturas publicas y ninguna de Ana (1 fila: lectura publica de Ines, del seed local)
+OK    Bea: solo lo suyo o lo publico, nada privado de Ana
+(la lectura de Ana siguio en reading 3/12 tras los intentos)
+
+== 360-100 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== 360-130 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== 360-200 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== 411-100 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== 411-130 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== 411-200 (pantallas con cuenta o navegacion UI-02B2)
+OK    Mis lecturas con cuenta
+OK    Mis lecturas: nada pulsable fuera de pantalla
+OK    Mis lecturas: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    filtro Manga: la lectura sigue
+OK    filtro Cómics: explica que no hay nada
+OK    edición abierta
+OK    Editar lectura: nada pulsable fuera de pantalla
+OK    Editar lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    editar: Guardar alcanzable
+OK    al volver, filtro Cómics y manga activo
+OK    añadir abierto con catálogo
+OK    Añadir lectura: nada pulsable fuera de pantalla
+OK    Añadir lectura: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+OK    cuenta abierta
+OK    Tu cuenta: nada pulsable fuera de pantalla
+OK    Tu cuenta: todo lo pulsable tiene nombre accesible — 0 sin nombre (la rueda de Expo Go cuenta 1)
+
+== nav-360-100 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 58.7,58.7,58.7,58.7,58.7 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 804, después 804
+OK    Atrás desde Biblioteca — queda en Explorar
+
+== nav-360-130 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 63.2,63.2,63.2,63.2,63.2 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 70.1,70.1,80,69.7,70.1 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 1030, después 1030
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio
+
+== nav-360-200 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 72,72,72,72,72 dp, altos 70.9,70.9,70.9,70.9,70.9 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 64.8,101,64.8,64.8,64.8 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 60.2,60.2,119.2,60.2,60.2 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 71.2,71.2,71.2,75,71.2 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 72,72,72,72,72 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 119, después 119
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 1358, después 1358
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio
+
+== nav-411-100 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 58.7,58.7,58.7,58.7,58.7 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 756, después 756
+OK    Atrás desde Biblioteca — queda en Explorar
+
+== nav-411-130 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 63.2,63.2,63.2,63.2,63.2 dp, margen inferior 24 dp
+OK    barra: modo — cinco etiquetas
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio/Explorar/Biblioteca/Social/Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 768, después 768
+OK    Atrás desde Biblioteca — queda en Explorar
+
+== nav-411-200 (pantallas con cuenta o navegacion UI-02B2)
+OK    barra: cinco destinos — Inicio, Explorar, Biblioteca, Social, Perfil
+OK    barra: dentro de pantalla — anchos 82.3,82.3,82.3,82.3,82.3 dp, altos 70.9,70.9,70.9,70.9,70.9 dp, margen inferior 24 dp
+OK    barra: modo — solo activa (Inicio)
+OK    barra: activa marcada — selected=Inicio
+OK    barra: nombres sin coma inicial
+OK    pestaña Explorar — activa=Explorar, etiquetas=Explorar, anchos 77.7,101,77.7,77.3,77.7 dp, una línea=true, dentro=true
+OK    pestaña Biblioteca — activa=Biblioteca, etiquetas=Biblioteca, anchos 73.1,73.1,118.9,73.1,73.1 dp, una línea=true, dentro=true
+OK    pestaña Social — activa=Social, etiquetas=Social, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Perfil — activa=Perfil, etiquetas=Perfil, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    pestaña Inicio — activa=Inicio, etiquetas=Inicio, anchos 82.3,82.3,82.3,82.3,82.3 dp, una línea=true, dentro=true
+OK    obra: abre — sin barra inferior
+OK    obra: Atrás vuelve a Inicio
+OK    obra: Inicio conserva desplazamiento — y antes 136, después 136
+OK    lista: abre
+OK    lista: Volver devuelve a Inicio
+OK    perfil ajeno: abre
+OK    perfil ajeno: Volver devuelve a Social
+OK    editar perfil: abre
+OK    editar perfil: Atrás devuelve a Perfil
+OK    Biblioteca: conserva Mi colección
+OK    Biblioteca: conserva desplazamiento — y antes 1228, después 1228
+OK    Atrás desde Biblioteca — queda en Explorar
+OK    pulsación larga: no cambia de pestaña — nombre mostrado: Inicio
+
+== demo sin Supabase, lib-360-200
+OK    vista Mis lecturas — primera obra a 452.2 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 504.4 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 404.2 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 1 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 768 → 768
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados
+
+== demo sin Supabase, lib-411-100
+OK    vista Mis lecturas — primera obra a 396.6 dp
+OK    vista Mis lecturas (desplazada)
+OK    vista Mi colección — primera obra a 396.6 dp
+OK    vista Mi colección (desplazada)
+OK    vista Deseados — primera obra a 348.6 dp
+OK    vista Deseados (desplazada)
+OK    filtro Leyendo — 2 visibles de 2
+OK    filtro Manga + Leyendo
+OK    ficha de obra
+OK    vuelta: filtros conservados
+OK    cambio de pestaña: vista y desplazamiento — «El último tranvía de Kōfu, t» y 1041 → 1041
+OK    ficha desde Mi colección
+OK    vuelta a Mi colección
+OK    ficha desde Deseados
+OK    vuelta a Deseados

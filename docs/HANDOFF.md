@@ -2,6 +2,40 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-12 — DATA-02B1 (autenticación y primera lectura persistente)
+
+`data-02a-supabase` fusionada en `main` por fast-forward (`c63e273`). Trabajo en la rama `data-02b1-auth-lecturas`.
+
+### Hecho
+- **Expo SDK 58:** parches con `npx expo install --fix`, de 19 a 20 en expo-doctor. Se añadieron `@supabase/supabase-js`, `react-native-url-polyfill` y `expo-sqlite`.
+- **Cliente y sesión:** `mobile/src/data/supabase/` y `mobile/src/state/auth.tsx`.
+- **Lecturas:** `mobile/src/data/repositories/supabase.ts` y `mobile/src/state/my-readings.tsx`.
+- **Pantallas:** `cuenta/`, `auth/callback`, `lecturas/anadir` y `lecturas/[workId]`; en Biblioteca, `components/library/account-readings.tsx`.
+- **Componentes:** `n-forms.tsx` (campo, botón y aviso). `NScreen` admite `demo={false}` y `back`.
+- **Supabase local** (`supabase/config.toml`): confirmación de correo activa y retornos `exp://127.0.0.1:8082/**` y `comicapp://**`.
+- **Catálogo de prueba para `tintomo-dev`:** `supabase/dev-data/`, sin aplicar en remoto.
+- **Documentación:** `DATA_02B1_AUTENTICACION.md`, `DATA_02B1_LECTURAS.md` y `DATA_02B1_PRUEBAS.md`.
+
+### Comprobado
+- **`mobile/`:**
+  - tsc y lint sin errores;
+  - Jest 143 de 143;
+  - expo-doctor 20 de 20;
+  - exportación Android sin claves secretas en el paquete.
+- **Emulador contra Supabase local:** todos los recorridos de `DATA_02B1_PRUEBAS.md`, en 6 tamaños, más la regresión de navegación y la demo.
+
+### Cuidado
+- `mobile/.env.local` apunta a Supabase local; Git lo ignora. Para usar la demo sin Supabase: `EXPO_NO_DOTENV=1 npx expo start`.
+- La sesión se guarda con la clave `tintomo-auth`. Un cambio de clave obliga a volver a entrar.
+- En la base local hay cuentas de prueba (`ana.b1`, `ana.b2` sin confirmar, `ana.b3` y `bea.b1`, todas `@demo.invalid`). La contraseña de `ana.b3` es la del recorrido de recuperación; no tiene valor fuera de local.
+- Los retornos en Expo Go dependen de `Constants.expoGoConfig`. En una compilación propia hay que comprobar `comicapp://auth/callback`.
+
+### Siguiente decisión
+- Autorizar el catálogo de prueba en `tintomo-dev` (`supabase/dev-data/tintomo-dev-catalogo.sql`).
+- Autorizar las direcciones de retorno de Auth en `tintomo-dev`.
+- Producto escribe la URL y la clave **publicable** de `tintomo-dev` en `mobile/.env.local`, o en un `.env.development.local` aparte.
+- Perfil público en DATA-02B2.
+
 ## Sesión 2026-11-12 — Cierre de DATA-02A
 
 ### Hecho

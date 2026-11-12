@@ -4,7 +4,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AuthProvider } from '@/state/auth';
 import { DemoSessionProvider } from '@/state/demo-session';
+import { MyReadingsProvider } from '@/state/my-readings';
 import { fontAssets } from '@/theme/fonts';
 import { useMetricsLog } from '@/theme/layout';
 import { color } from '@/theme/tokens';
@@ -27,6 +29,8 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
+    <AuthProvider>
+      <MyReadingsProvider>
     <DemoSessionProvider>
       <StatusBar style="light" />
       {/* Fichas de detalle a pantalla completa, sin barra inferior: obra, lista, perfil ajeno, colección y edición. */}
@@ -34,5 +38,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
       </Stack>
     </DemoSessionProvider>
+      </MyReadingsProvider>
+    </AuthProvider>
   );
 }

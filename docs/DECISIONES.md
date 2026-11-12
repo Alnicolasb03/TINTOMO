@@ -164,6 +164,20 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - Las pruebas pgTAP que deben correr en la nube crean sus propios datos ficticios dentro de la transacción (`04` y `05`), en vez de depender del seed.
 - La 1100 se aplica en `tintomo-dev` solo después de revisar la escalada de privilegios de toda la cadena (`DATA_02A_SUPABASE.md` §3.8).
 
+## Decisiones de DATA-02B1 (2026-11-12)
+
+- **Expo SDK 58:** solo parches de mantenimiento con `npx expo install --fix` (`expo` 58.0.24 y seis paquetes más). No se fuerza `npm audit fix`, que cambiaría versiones mayores; las vulnerabilidades moderadas ya existían y bajan de 31 a 30.
+- **Cliente oficial** `@supabase/supabase-js`, con `expo-sqlite/localStorage` y `react-native-url-polyfill`, como en la guía de Supabase para Expo. Renovación del token solo en primer plano.
+- **Variables de la app:** solo `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. El cliente rechaza claves secretas, y una prueba de Jest vigila `mobile/`.
+- **Sin las dos variables**, la app sigue en modo demostración. Con ellas, solo Mis lecturas pasa a la cuenta; colección, deseos y lo social siguen en la demo y lo indican.
+- **Acceso solo con correo y contraseña**, con confirmación de correo. Sin proveedores sociales.
+- **Sesión caducada:** clave de almacenamiento fija (`tintomo-auth`) para distinguir «sesión caducada» de «sin sesión».
+- **Enlaces del correo:** en Expo Go se construyen con `Constants.expoGoConfig`, porque Expo Go del SDK 58 se presenta como `bare`. En compilaciones propias, `comicapp://auth/callback`.
+- **Perfil privado y genérico** (`lector_…`, «Lector») creado por la app antes de la primera lectura. El perfil público se decide en DATA-02B2.
+- **Una escritura solo es un éxito si el servidor devuelve la fila.** Un `UPDATE` filtrado por RLS (cero filas) es un error de permisos.
+- **Catálogo de prueba de `tintomo-dev`** en `supabase/dev-data/`, fuera de migraciones y seed: dos obras marcadas `is_fictional_demo`, con identificadores fijos, aplicadas a mano y con autorización.
+- **Supabase local con confirmación de correo** y retornos `exp://127.0.0.1:8082/**` y `comicapp://**`, para probar los enlaces como en la nube.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

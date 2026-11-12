@@ -27,7 +27,8 @@ const STATUS: Record<ReadingStatus, { icon: React.ComponentProps<typeof NLabel>[
   abandoned: { icon: 'close-circle-outline', tint: nocturne.text.secondary },
 };
 
-const byline = (work: Work) => `${work.creators.join(', ')} · ${strings.sectionItem[sectionOf(work) ?? 'other']}`;
+const byline = (work: Work) =>
+  [work.creators.join(', '), strings.sectionItem[sectionOf(work) ?? 'other']].filter(Boolean).join(' · ');
 
 function useOpen(workId: string) {
   const router = useRouter();
@@ -35,11 +36,11 @@ function useOpen(workId: string) {
 }
 
 /** Fila con portada a la izquierda y separador debajo, sin caja. La portada es decorativa. */
-function Row({ work, label, children }: { work: Work; label: string; children: ReactNode }) {
+function Row({ work, label, children, onPress }: { work: Work; label: string; children: ReactNode; onPress?: () => void }) {
   const open = useOpen(work.id);
   const { textLevel } = useLayout();
   return (
-    <NPress accessibilityRole="button" accessibilityLabel={label} onPress={open} style={styles.row}>
+    <NPress accessibilityRole="button" accessibilityLabel={label} onPress={onPress ?? open} style={styles.row}>
       <CoverArt work={work} width={ROW_COVER[textLevel]} decorative />
       <View style={styles.rowText}>{children}</View>
     </NPress>
@@ -76,11 +77,21 @@ export function NContinueRow({ log, work }: { log: ReadingLog; work: Work }) {
 }
 
 /** Biblioteca · Mis lecturas: estado con icono, progreso y, si la hay, la propiedad. */
-export function NReadingRow({ log, work, owned, wanted }: { log: ReadingLog; work: Work; owned: boolean; wanted: boolean }) {
+/**
+ * `owned` y `wanted` en null cuando no se conocen (la colección de la cuenta aún no está conectada):
+ * entonces la fila no afirma nada sobre la propiedad. `onPress` sustituye a abrir la ficha.
+ */
+export function NReadingRow({ log, work, owned, wanted, onPress }: {
+  log: ReadingLog;
+  work: Work;
+  owned: boolean | null;
+  wanted: boolean | null;
+  onPress?: () => void;
+}) {
   const status = strings.readingStatus[log.status];
-  const ownership = owned ? strings.library.owned : strings.library.notOwned;
+  const ownership = owned === null ? null : owned ? strings.library.owned : strings.library.notOwned;
   return (
-    <Row work={work} label={`${work.title}. ${status}. ${ownership}`}>
+    <Row work={work} onPress={onPress} label={[work.title, status, ownership].filter(Boolean).join('. ')}>
       <NText variant="workTitle">{work.title}</NText>
       <NText variant="meta">{byline(work)}</NText>
       <NStatus status={log.status} />

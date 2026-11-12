@@ -22,6 +22,9 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
       async getWork(id) {
         return byId(data.works).get(id) ?? null;
       },
+      async worksByIds(ids) {
+        return data.works.filter((work) => ids.includes(work.id));
+      },
       async editionsOfWork(workId) {
         return data.editions.filter((edition) => edition.workIds.includes(workId));
       },

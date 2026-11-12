@@ -30,7 +30,9 @@ Actualizado: 2026-11-10.
 - [x] DATA-02A en `tintomo-dev`: migraciones 0100 a 1000 aplicadas el 2026-11-12 con autorización, sin seed; pgTAP remoto 20 de 20.
 - [x] DATA-02A en `tintomo-dev`, verificador por API: 47 OK, 0 fallos; claves inválidas rechazadas con 401; usuarios de prueba borrados.
 - [x] Migración 1100 (`follow_counts` con privilegios mínimos) aplicada en `tintomo-dev`: 11 migraciones en el historial y Security Advisor sin avisos de seguridad.
-- [ ] DATA-02B: sin empezar; necesita autorización.
+- [x] DATA-02B1 con Supabase local: acceso con correo y contraseña, confirmación y recuperación por enlace, sesión persistente y caducada, y Mis lecturas persistente. Probado en el emulador. Detalle en `docs/DATA_02B1_*.md`.
+- [ ] DATA-02B1 en `tintomo-dev`: pendiente del catálogo de prueba y de las direcciones de retorno de Auth. Ambas necesitan autorización.
+- [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
 
@@ -46,6 +48,10 @@ Actualizado: 2026-11-10.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
+- **DATA-02B1: PARCIAL.**
+  - Superado contra Supabase local en el emulador: 10 recorridos obligatorios, recuperación y caducidad; 6 tamaños con 16 de 16; navegación sin fallos.
+  - Jest: 143 de 143.
+  - Sin probar contra `tintomo-dev`, porque no tiene catálogo ni direcciones de retorno, y ambas cosas necesitan autorización.
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.
@@ -59,8 +65,9 @@ Actualizado: 2026-11-10.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 108 de 108 |
-| `mobile/` | `npx expo-doctor` | 19 de 20: Expo ha publicado parches del SDK 58 (`expo` 58.0.24 y seis paquetes más); sin cambios en la app |
+| `mobile/` | `npm test` | 143 de 143 |
+| `mobile/` | `npx expo-doctor` | 20 de 20, tras los parches del SDK 58 (`expo` 58.0.24 y seis paquetes más) |
+| `mobile/` | Emulador con Supabase local (DATA-02B1) | 302 comprobaciones correctas; los 2 fallos reales se corrigieron y se repitieron. Véase `DATA_02B1_PRUEBAS.md` |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |
 | `tools/db-check/` | `npm test` | 75 de 75 (integridad 31, permisos 21, revisión 17, pgTAP 6), PGlite 0.5.15 |

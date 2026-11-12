@@ -15,6 +15,8 @@ import type { Visibility } from '@/domain/visibility';
 export interface CatalogRepository {
   listWorks(filter?: { section?: SectionKey }): Promise<Work[]>;
   getWork(id: string): Promise<Work | null>;
+  /** Varias obras de una vez (las de mis lecturas), sin cargar el catálogo entero. */
+  worksByIds(ids: readonly string[]): Promise<Work[]>;
   editionsOfWork(workId: string): Promise<Edition[]>;
 }
 

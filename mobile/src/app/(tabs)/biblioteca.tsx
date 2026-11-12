@@ -1,7 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountReadings } from '@/components/library/account-readings';
 import { NChips, NDivider, NTabs } from '@/components/nocturne/n-controls';
+import { NNotice } from '@/components/nocturne/n-forms';
 import { NScreen } from '@/components/nocturne/n-screen';
 import { NText } from '@/components/nocturne/n-text';
 import { NCopyRow, NCopyTile, NReadingRow, NWishRow } from '@/components/nocturne/n-works';
@@ -24,6 +26,7 @@ import {
   type StatusFilter,
 } from '@/domain/library';
 import { SECTIONS } from '@/domain/taxonomy';
+import { isSupabaseConfigured } from '@/data/supabase/client';
 import { strings } from '@/i18n/es';
 import { useDemoSession } from '@/state/demo-session';
 import { columnWidth, useLayout } from '@/theme/layout';
@@ -212,8 +215,14 @@ export default function LibraryScreen() {
         {hintFirst ? <NText variant="meta">{HINTS[view]}</NText> : null}
       </View>
       <View style={styles.body}>
+        {/* Con Supabase, Mis lecturas son las de la cuenta; colección y deseos siguen en la demo y lo dicen. */}
+        {isSupabaseConfigured && view !== 'readings' ? <NNotice tone="info">{strings.readings.demoViews}</NNotice> : null}
         {view === 'readings' ? (
-          <Readings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
+          isSupabaseConfigured ? (
+            <AccountReadings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
+          ) : (
+            <Readings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
+          )
         ) : view === 'collection' ? (
           <Collection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
         ) : (
