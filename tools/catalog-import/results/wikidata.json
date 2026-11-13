@@ -81,8 +81,8 @@
     },
     {
       "key": "invincible",
-      "qid": "Q55614601",
-      "firstPublishedYear": 2021,
+      "qid": null,
+      "firstPublishedYear": null,
       "publisherLabel": null
     },
     {
@@ -303,13 +303,11 @@
     },
     {
       "key": "invincible",
-      "query": "Invincible",
-      "decision": "aceptado por autoría: Robert Kirkman",
-      "qid": "Q55614601",
-      "instanceOf": [
-        "Q117467246"
-      ],
-      "label": "Invencible"
+      "query": "Invincible comic Kirkman",
+      "decision": "sin candidatos para «Invincible comic Kirkman» (es)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
     },
     {
       "key": "watchmen",

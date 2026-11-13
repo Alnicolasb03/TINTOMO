@@ -16,7 +16,7 @@ No se ha inventado ni un dato. Cada campo procede de una de estas tres vías:
 
 Lo que no se pudo verificar **se queda vacío**. El importador lo trata como aviso, no como error.
 
-**Resultado de la verificación contra Wikidata:** 22 de 29 aceptadas por el programa, de las que **una se rechazó a mano** (ver §4). Quedan **21 obras con identificador** y **20 con año**. Las otras ocho se importan sin año ni identificador.
+**Resultado de la verificación contra Wikidata:** **21 obras con identificador** y **20 con año**. Las otras ocho se importan sin año ni identificador.
 
 ## 2. Las 29 obras
 
@@ -103,13 +103,15 @@ El importador respeta la separación del modelo:
 Ocho obras se importan **sin año ni identificador**. No es un fallo del dato, sino de la búsqueda: `wbsearchentities` busca por etiqueta y alias, no por texto libre, y para estas no devolvió ningún elemento cuya autoría coincidiera.
 
 - **Monster**, **Saga**, **The Walking Dead**, **Batman de Scott Snyder**, **Increíbles Spiderman y Lobezno**, **Juez Dredd** y **Hierba**: sin candidato con autoría coincidente.
-- **Invencible: rechazada a mano.** El programa la aceptó, pero el único elemento con la autoría de Robert Kirkman era **la serie de televisión**, no el cómic. Se descubrió revisando los resultados. Queda anotado en `seleccion.json` con el motivo, y la obra se importa sin año ni identificador.
+- **Invencible:** caso aparte, y el más instructivo. En la primera pasada el programa la **aceptó por error**: el único elemento con la autoría de Robert Kirkman era **la serie de televisión**, no el cómic. Se descubrió revisando los resultados a mano, no por una prueba.
 
-**Lo que enseña este caso:** coincidir en autoría no basta para identificar una obra, porque las adaptaciones comparten autor. El verificador ya descarta clases de adaptación conocidas, pero no todas, así que **la revisión a mano sigue siendo obligatoria** antes de importar.
+**Qué se cambió a raíz de eso:** el verificador descarta ahora los elementos cuya clase es una adaptación, por lista de clases conocidas **y por la etiqueta de la clase** (televisión, cine, anime, videojuego, animación). Con ese filtro, Invencible se rechaza sola. Además queda anotada en `seleccion.json` con el motivo, para que ningún cambio futuro del verificador vuelva a colarla sin revisión.
+
+**Lo que enseña:** coincidir en autoría **no basta** para identificar una obra, porque las adaptaciones comparten autor. La revisión a mano antes de importar sigue siendo obligatoria.
 
 ### Discrepancias de año detectadas
 
-- **Arrugas:** Wikidata dice 1980 para Maus y **2008** para Arrugas, mientras que la edición española de CAT-01 es de **2007**. No se corrige ninguno de los dos: son datos distintos, el año de la obra y el de esa edición, y así se guardan.
+- **Arrugas:** Wikidata declara **2008** y la edición española verificada en CAT-01 es de **2007**. No se corrige ninguno: son datos distintos, el año de la obra y el de esa edición, y así se guardan por separado. Conviene revisarlo a mano.
 - **Corto Maltés:** identificador confirmado, pero Wikidata no declara año. Se importa vacío.
 
 Cada obra deja filas en `field_provenance` diciendo qué fuente sostiene cada campo, y cada edición registra las páginas donde se comprobó, con su fecha.
@@ -161,7 +163,7 @@ PostgreSQL 17.11 en Docker, con las once migraciones y el seed de demostración.
 | Prueba | Resultado |
 |---|---|
 | `npm test` del importador | **27 de 27** |
-| Verificación contra Wikidata | 21 identificadores y 20 años, tras rechazar uno a mano |
+| Verificación contra Wikidata | 21 identificadores y 20 años; las adaptaciones a televisión o cine se rechazan |
 | `npm run typecheck` | Sin errores |
 | Aplicar `importar.sql` | **29 obras**, 41 personas, 12 editoriales y 29 ediciones, en una transacción |
 | Repetir la importación | **0 filas nuevas**: es idempotente |
