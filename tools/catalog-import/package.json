@@ -1,0 +1,22 @@
+{
+  "name": "catalog-import",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Importador reproducible del primer catálogo real de TINTOMO. Valida, genera SQL idempotente y su deshacer. No escribe en ninguna base por sí mismo.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "validate": "tsx src/cli.ts validate",
+    "build-sql": "tsx src/cli.ts build-sql",
+    "verify-wikidata": "tsx src/cli.ts verify-wikidata"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

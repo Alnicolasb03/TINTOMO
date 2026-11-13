@@ -1,0 +1,537 @@
+{
+  "version": "0.1.0",
+  "note": "Decisiones editoriales de TINTOMO. Los datos de edición española NO están aquí: se toman de la muestra verificada de CAT-01 por sampleId. El año de primera publicación y la editorial original se rellenan verificándolos contra Wikidata.",
+  "works": [
+    {
+      "key": "one-piece",
+      "sampleId": "MAN-001",
+      "canonicalTitle": "One Piece",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "ongoing",
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": ["aventura", "accion", "fantasia"],
+      "titles": [
+        { "title": "ワンピース", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "One Piece", "languageCode": "ja", "kind": "romanized" },
+        { "title": "One Piece", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Eiichiro Oda", "role": "creator", "nativeName": "尾田 栄一郎", "countryCode": "JP" }],
+      "wikidataQuery": "One Piece manga"
+    },
+    {
+      "key": "dragon-ball",
+      "sampleId": "MAN-002",
+      "canonicalTitle": "Dragon Ball",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": ["aventura", "accion", "comedia"],
+      "titles": [
+        { "title": "ドラゴンボール", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Dragon Ball", "languageCode": "ja", "kind": "romanized" },
+        { "title": "Dragon Ball", "languageCode": "es", "kind": "localized", "isPrimary": true },
+        { "title": "Dragon Ball Serie Roja", "languageCode": "es", "kind": "alternative" }
+      ],
+      "credits": [{ "name": "Akira Toriyama", "role": "creator", "nativeName": "鳥山 明", "countryCode": "JP" }],
+      "wikidataQuery": "Dragon Ball manga"
+    },
+    {
+      "key": "monster",
+      "sampleId": "MAN-004",
+      "canonicalTitle": "Monster",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "seinen",
+      "genres": ["misterio", "drama", "policiaco"],
+      "titles": [
+        { "title": "MONSTER", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Monster", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Naoki Urasawa", "role": "creator", "nativeName": "浦沢 直樹", "countryCode": "JP" }],
+      "wikidataQuery": "Monster Urasawa manga"
+    },
+    {
+      "key": "nana",
+      "sampleId": "MAN-006",
+      "canonicalTitle": "Nana",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "hiatus",
+      "tradition": "manga",
+      "demography": "shojo",
+      "genres": ["romance", "drama", "slice_of_life"],
+      "titles": [
+        { "title": "NANA", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Nana", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Ai Yazawa", "role": "creator", "nativeName": "矢沢 あい", "countryCode": "JP" }],
+      "wikidataQuery": "Nana manga Yazawa"
+    },
+    {
+      "key": "sailor-moon",
+      "sampleId": "MAN-009",
+      "canonicalTitle": "Bishōjo Senshi Sailor Moon",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "shojo",
+      "genres": ["fantasia", "accion", "romance"],
+      "titles": [
+        { "title": "美少女戦士セーラームーン", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Bishōjo Senshi Sailor Moon", "languageCode": "ja", "kind": "romanized" },
+        { "title": "Sailor Moon", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Naoko Takeuchi", "role": "creator", "nativeName": "武内 直子", "countryCode": "JP" }],
+      "wikidataQuery": "Sailor Moon manga"
+    },
+    {
+      "key": "akira",
+      "sampleId": "MAN-012",
+      "canonicalTitle": "Akira",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "seinen",
+      "genres": ["ciencia_ficcion", "accion"],
+      "titles": [
+        { "title": "アキラ", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Akira", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Katsuhiro Otomo", "role": "creator", "nativeName": "大友 克洋", "countryCode": "JP" }],
+      "wikidataQuery": "Akira manga Otomo"
+    },
+    {
+      "key": "berserk",
+      "sampleId": "MAN-014",
+      "canonicalTitle": "Berserk",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "ongoing",
+      "tradition": "manga",
+      "demography": "seinen",
+      "genres": ["fantasia", "accion", "terror"],
+      "titles": [
+        { "title": "ベルセルク", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Berserk", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Kentaro Miura", "role": "creator", "nativeName": "三浦 建太郎", "countryCode": "JP" }],
+      "wikidataQuery": "Berserk manga Miura"
+    },
+    {
+      "key": "chainsaw-man",
+      "sampleId": "MAN-016",
+      "canonicalTitle": "Chainsaw Man",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "ongoing",
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": ["accion", "terror", "fantasia"],
+      "titles": [
+        { "title": "チェンソーマン", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Chainsaw Man", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Tatsuki Fujimoto", "role": "creator", "nativeName": "藤本 タツキ", "countryCode": "JP" }],
+      "wikidataQuery": "Chainsaw Man manga"
+    },
+    {
+      "key": "kimetsu-no-yaiba",
+      "sampleId": "MAN-018",
+      "canonicalTitle": "Kimetsu no Yaiba",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": ["accion", "fantasia", "historico"],
+      "titles": [
+        { "title": "鬼滅の刃", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Kimetsu no Yaiba", "languageCode": "ja", "kind": "romanized" },
+        { "title": "Guardianes de la noche", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Koyoharu Gotouge", "role": "creator", "nativeName": "吾峠 呼世晴", "countryCode": "JP" }],
+      "wikidataQuery": "Kimetsu no Yaiba manga"
+    },
+    {
+      "key": "slam-dunk",
+      "sampleId": "MAN-021",
+      "canonicalTitle": "Slam Dunk",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": ["deportes", "comedia", "drama"],
+      "titles": [
+        { "title": "スラムダンク", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Slam Dunk", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Takehiko Inoue", "role": "creator", "nativeName": "井上 雄彦", "countryCode": "JP" }],
+      "wikidataQuery": "Slam Dunk manga"
+    },
+    {
+      "key": "fruits-basket",
+      "sampleId": "MAN-022",
+      "canonicalTitle": "Fruits Basket",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "status": "completed",
+      "tradition": "manga",
+      "demography": "shojo",
+      "genres": ["romance", "drama", "comedia"],
+      "titles": [
+        { "title": "フルーツバスケット", "languageCode": "ja", "kind": "original", "isPrimary": true },
+        { "title": "Fruits Basket", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Natsuki Takaya", "role": "creator", "nativeName": "高屋 奈月", "countryCode": "JP" }],
+      "wikidataQuery": "Fruits Basket manga"
+    },
+    {
+      "key": "saga",
+      "sampleId": "USA-001",
+      "canonicalTitle": "Saga",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "ongoing",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["ciencia_ficcion", "fantasia", "drama"],
+      "titles": [
+        { "title": "Saga", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Saga", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Brian K. Vaughan", "role": "writer", "countryCode": "US" },
+        { "name": "Fiona Staples", "role": "artist", "countryCode": "CA" }
+      ],
+      "wikidataQuery": "Saga comic Vaughan"
+    },
+    {
+      "key": "the-walking-dead",
+      "sampleId": "USA-021",
+      "canonicalTitle": "The Walking Dead",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["terror", "drama"],
+      "titles": [
+        { "title": "The Walking Dead", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "The Walking Dead", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Robert Kirkman", "role": "writer", "countryCode": "US" },
+        { "name": "Tony Moore", "role": "artist", "countryCode": "US" },
+        { "name": "Charlie Adlard", "role": "artist", "countryCode": "GB" }
+      ],
+      "wikidataQuery": "The Walking Dead comic Kirkman"
+    },
+    {
+      "key": "invincible",
+      "sampleId": "USA-020",
+      "canonicalTitle": "Invincible",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["superheroes", "accion"],
+      "titles": [
+        { "title": "Invincible", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Invencible", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Robert Kirkman", "role": "writer", "countryCode": "US" },
+        { "name": "Ryan Ottley", "role": "artist", "countryCode": "US" }
+      ],
+      "wikidataQuery": "Invincible comic Kirkman",
+      "wikidataRechazado": "El único elemento con autoría coincidente (Q55614601) es la serie de televisión, no el cómic. Se importa sin año ni identificador hasta comprobarlo a mano."
+    },
+    {
+      "key": "watchmen",
+      "sampleId": "USA-009",
+      "canonicalTitle": "Watchmen",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["superheroes", "ciencia_ficcion", "misterio"],
+      "titles": [
+        { "title": "Watchmen", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Watchmen", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Alan Moore", "role": "writer", "countryCode": "GB" },
+        { "name": "Dave Gibbons", "role": "artist", "countryCode": "GB" }
+      ],
+      "wikidataQuery": "Watchmen comic"
+    },
+    {
+      "key": "batman-year-one",
+      "sampleId": "USA-007",
+      "canonicalTitle": "Batman: Year One",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["superheroes", "policiaco"],
+      "titles": [
+        { "title": "Batman: Year One", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Batman: Año Uno", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Frank Miller", "role": "writer", "countryCode": "US" },
+        { "name": "David Mazzucchelli", "role": "artist", "countryCode": "US" }
+      ],
+      "wikidataQuery": "Batman: Year One"
+    },
+    {
+      "key": "batman-snyder-capullo",
+      "sampleId": "USA-023",
+      "canonicalTitle": "Batman (Scott Snyder y Greg Capullo)",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["superheroes", "terror"],
+      "titles": [
+        { "title": "Batman", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Batman de Scott Snyder", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Scott Snyder", "role": "writer", "countryCode": "US" },
+        { "name": "Greg Capullo", "role": "artist", "countryCode": "US" }
+      ],
+      "wikidataQuery": "Batman Scott Snyder Greg Capullo"
+    },
+    {
+      "key": "astonishing-spiderman-wolverine",
+      "sampleId": "USA-022",
+      "canonicalTitle": "Astonishing Spider-Man & Wolverine",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["superheroes", "accion"],
+      "titles": [
+        { "title": "Astonishing Spider-Man & Wolverine", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Increíbles Spiderman y Lobezno", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Jason Aaron", "role": "writer", "countryCode": "US" },
+        { "name": "Adam Kubert", "role": "artist", "countryCode": "US" }
+      ],
+      "wikidataQuery": "Astonishing Spider-Man and Wolverine"
+    },
+    {
+      "key": "maus",
+      "sampleId": "NGR-004",
+      "canonicalTitle": "Maus",
+      "originalLanguage": "en",
+      "countryOfOrigin": "US",
+      "status": "completed",
+      "tradition": "comic_us",
+      "demography": null,
+      "genres": ["historico", "belico", "drama"],
+      "titles": [
+        { "title": "Maus: A Survivor's Tale", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Maus", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Art Spiegelman", "role": "creator", "countryCode": "US" }],
+      "wikidataQuery": "Maus Spiegelman"
+    },
+    {
+      "key": "blacksad",
+      "sampleId": "EUR-005",
+      "canonicalTitle": "Blacksad",
+      "originalLanguage": "fr",
+      "countryOfOrigin": "FR",
+      "status": "ongoing",
+      "tradition": "bande_dessinee",
+      "demography": null,
+      "genres": ["policiaco", "drama"],
+      "titles": [
+        { "title": "Blacksad", "languageCode": "fr", "kind": "original", "isPrimary": true },
+        { "title": "Blacksad", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Juan Díaz Canales", "role": "writer", "countryCode": "ES" },
+        { "name": "Juanjo Guarnido", "role": "artist", "countryCode": "ES" }
+      ],
+      "wikidataQuery": "Blacksad"
+    },
+    {
+      "key": "corto-maltes-balada",
+      "sampleId": "EUR-007",
+      "canonicalTitle": "Una ballata del mare salato",
+      "originalLanguage": "it",
+      "countryOfOrigin": "IT",
+      "status": "completed",
+      "tradition": "fumetto",
+      "demography": null,
+      "genres": ["aventura", "historico"],
+      "titles": [
+        { "title": "Una ballata del mare salato", "languageCode": "it", "kind": "original", "isPrimary": true },
+        { "title": "Corto Maltés. La balada del mar salado", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Hugo Pratt", "role": "creator", "countryCode": "IT" }],
+      "wikidataQuery": "Una ballata del mare salato Pratt"
+    },
+    {
+      "key": "asterix-le-gaulois",
+      "sampleId": "EUR-025",
+      "canonicalTitle": "Astérix le Gaulois",
+      "originalLanguage": "fr",
+      "countryOfOrigin": "FR",
+      "status": "completed",
+      "tradition": "bande_dessinee",
+      "demography": null,
+      "genres": ["comedia", "aventura", "historico"],
+      "titles": [
+        { "title": "Astérix le Gaulois", "languageCode": "fr", "kind": "original", "isPrimary": true },
+        { "title": "Astérix el galo", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "René Goscinny", "role": "writer", "countryCode": "FR" },
+        { "name": "Albert Uderzo", "role": "artist", "countryCode": "FR" }
+      ],
+      "wikidataQuery": "Astérix le Gaulois"
+    },
+    {
+      "key": "persepolis",
+      "sampleId": "NGR-006",
+      "canonicalTitle": "Persepolis",
+      "originalLanguage": "fr",
+      "countryOfOrigin": "FR",
+      "status": "completed",
+      "tradition": "bande_dessinee",
+      "demography": null,
+      "genres": ["historico", "drama"],
+      "titles": [
+        { "title": "Persepolis", "languageCode": "fr", "kind": "original", "isPrimary": true },
+        { "title": "Persépolis", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Marjane Satrapi", "role": "creator" }],
+      "nota": "Sin país: Marjane Satrapi es iraní y francesa, e «IR» no está entre los países sembrados. Antes que inventar uno, se deja vacío. Pendiente: ampliar public.countries.",
+      "wikidataQuery": "Persepolis Satrapi"
+    },
+    {
+      "key": "judge-dredd-vs-death",
+      "sampleId": "EUR-022",
+      "canonicalTitle": "Judge Dredd: Dredd vs. Death",
+      "originalLanguage": "en",
+      "countryOfOrigin": "GB",
+      "status": "completed",
+      "tradition": "comic_british",
+      "demography": null,
+      "genres": ["ciencia_ficcion", "accion"],
+      "titles": [
+        { "title": "Judge Dredd: Dredd vs. Death", "languageCode": "en", "kind": "original", "isPrimary": true },
+        { "title": "Juez Dredd: Dredd vs Muerte", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "John Wagner", "role": "writer", "countryCode": "GB" },
+        { "name": "Alan Grant", "role": "writer", "countryCode": "GB" },
+        { "name": "Brian Bolland", "role": "artist", "countryCode": "GB" }
+      ],
+      "wikidataQuery": "Judge Dredd comic"
+    },
+    {
+      "key": "paracuellos",
+      "sampleId": "NGR-020",
+      "canonicalTitle": "Paracuellos",
+      "originalLanguage": "es",
+      "countryOfOrigin": "ES",
+      "status": "completed",
+      "tradition": "comic_spanish",
+      "demography": null,
+      "genres": ["historico", "drama"],
+      "titles": [{ "title": "Paracuellos", "languageCode": "es", "kind": "original", "isPrimary": true }],
+      "credits": [{ "name": "Carlos Giménez", "role": "creator", "countryCode": "ES" }],
+      "wikidataQuery": "Paracuellos Carlos Giménez"
+    },
+    {
+      "key": "arrugas",
+      "sampleId": "NGR-001",
+      "canonicalTitle": "Arrugas",
+      "originalLanguage": "es",
+      "countryOfOrigin": "ES",
+      "status": "completed",
+      "tradition": "comic_spanish",
+      "demography": null,
+      "genres": ["drama", "slice_of_life"],
+      "titles": [{ "title": "Arrugas", "languageCode": "es", "kind": "original", "isPrimary": true }],
+      "credits": [{ "name": "Paco Roca", "role": "creator", "countryCode": "ES" }],
+      "wikidataQuery": "Arrugas Paco Roca"
+    },
+    {
+      "key": "mortadelo-sulfato-atomico",
+      "sampleId": "EUR-019",
+      "canonicalTitle": "El sulfato atómico",
+      "originalLanguage": "es",
+      "countryOfOrigin": "ES",
+      "status": "completed",
+      "tradition": "comic_spanish",
+      "demography": null,
+      "genres": ["comedia", "aventura"],
+      "titles": [
+        { "title": "El sulfato atómico", "languageCode": "es", "kind": "original", "isPrimary": true },
+        { "title": "Mortadelo y Filemón. El sulfato atómico", "languageCode": "es", "kind": "alternative" }
+      ],
+      "credits": [{ "name": "Francisco Ibáñez", "role": "creator", "countryCode": "ES" }],
+      "wikidataQuery": "El sulfato atómico Ibáñez"
+    },
+    {
+      "key": "hierba",
+      "sampleId": "NGR-012",
+      "canonicalTitle": "풀",
+      "originalLanguage": "ko",
+      "countryOfOrigin": "KR",
+      "status": "completed",
+      "tradition": "manhwa",
+      "demography": null,
+      "genres": ["historico", "drama"],
+      "titles": [
+        { "title": "풀", "languageCode": "ko", "kind": "original", "isPrimary": true },
+        { "title": "Pul", "languageCode": "ko", "kind": "romanized" },
+        { "title": "Hierba", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [{ "name": "Keum Suk Gendry-Kim", "role": "creator", "countryCode": "KR" }],
+      "wikidataQuery": "Grass Keum Suk Gendry-Kim"
+    },
+    {
+      "key": "solo-leveling",
+      "sampleId": "NGR-009",
+      "canonicalTitle": "Solo Leveling",
+      "originalLanguage": "ko",
+      "countryOfOrigin": "KR",
+      "status": "completed",
+      "tradition": "manhwa",
+      "demography": null,
+      "genres": ["accion", "fantasia"],
+      "titles": [
+        { "title": "나 혼자만 레벨업", "languageCode": "ko", "kind": "original", "isPrimary": true },
+        { "title": "Na Honjaman Level Up", "languageCode": "ko", "kind": "romanized" },
+        { "title": "Solo Leveling", "languageCode": "es", "kind": "localized", "isPrimary": true }
+      ],
+      "credits": [
+        { "name": "Chugong", "role": "original_story", "countryCode": "KR" },
+        { "name": "Dubu", "role": "artist", "countryCode": "KR" }
+      ],
+      "wikidataQuery": "Solo Leveling manhwa"
+    }
+  ]
+}

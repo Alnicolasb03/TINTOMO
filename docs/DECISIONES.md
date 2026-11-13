@@ -178,6 +178,24 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - **Catálogo de prueba de `tintomo-dev`** en `supabase/dev-data/`, fuera de migraciones y seed: dos obras marcadas `is_fictional_demo`, con identificadores fijos, aplicadas a mano y con autorización.
 - **Supabase local con confirmación de correo** y retornos `exp://127.0.0.1:8082/**` y `comicapp://**`, para probar los enlaces como en la nube.
 
+## Decisiones de CAT-02 (2026-11-13)
+
+Aprobada por producto:
+
+- **El catálogo visible de TINTOMO contiene publicaciones reales.** Las obras ficticias quedan para la demostración, las pruebas locales y las pruebas automáticas. **El catálogo ficticio de `supabase/dev-data/` no se aplicará a `tintomo-dev`.**
+
+Técnicas, propuestas en `CAT_02A_FUENTES.md` y `CAT_02B_PRIMER_CATALOGO.md`:
+
+- **Primer catálogo por verificación manual, no por conector.** Ninguna fuente abierta cubre las ediciones españolas, así que las 29 obras salen de la muestra verificada de CAT-01, de decisiones editoriales y de Wikidata.
+- **Wikidata es la única fuente automática aprobada hoy**, por ser CC0. Solo aporta año de primera publicación, identificador y editorial original, y **solo si coincide algún autor**.
+- **Un dato no verificado se importa vacío.** Nunca se inventa un ISBN, un año ni una fecha. Un ISBN-10 no se convierte a ISBN-13.
+- **El importador no escribe en ninguna base**: genera `importar.sql` y `deshacer.sql`, que se aplican a mano y con autorización.
+- **Identificadores UUID v5 deterministas** desde una clave natural, con `on conflict do nothing`: repetir la importación no duplica nada.
+- **El deshacer nunca borra datos de personas.** Una obra con lectura, favorito, reseña, deseado, ejemplar o lista se retira (`withdrawn`), no se borra.
+- **Sin cubiertas de terceros y sin bocetos de IA en obras reales.** Respaldo tipográfico con el título real hasta que haya derechos documentados.
+- **Correcciones a CAT-01:** GCD rige bajo CC BY-SA 4.0, no CC BY-NC-SA; la tarifa de 3.600 € de DILVE no existe hoy; Google Books prohíbe crear bases permanentes, no mezclar resultados; **ECC Ediciones está en concurso y liquidación**; Metron no tiene ninguna editorial española.
+- **Un solo `.env.local` en `mobile/`**, porque en Expo SDK 58 gana sobre `.env.development`. Las dos configuraciones se guardan en archivos que Expo no lee (`.env.local.supabase-local` y `.env.local.tintomo-dev`) y se copia la que toque.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

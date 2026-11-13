@@ -1,0 +1,461 @@
+{
+  "checkedOn": "2026-11-13",
+  "confirmations": [
+    {
+      "key": "one-piece",
+      "qid": "Q28667972",
+      "firstPublishedYear": 1997,
+      "publisherLabel": "Jump Comics"
+    },
+    {
+      "key": "dragon-ball",
+      "qid": "Q2020",
+      "firstPublishedYear": 1984,
+      "publisherLabel": null
+    },
+    {
+      "key": "monster",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "nana",
+      "qid": "Q423658",
+      "firstPublishedYear": 2000,
+      "publisherLabel": "Ribon Mascot Comics"
+    },
+    {
+      "key": "sailor-moon",
+      "qid": "Q1643098",
+      "firstPublishedYear": 1991,
+      "publisherLabel": null
+    },
+    {
+      "key": "akira",
+      "qid": "Q91486",
+      "firstPublishedYear": 1988,
+      "publisherLabel": null
+    },
+    {
+      "key": "berserk",
+      "qid": "Q18558978",
+      "firstPublishedYear": 1989,
+      "publisherLabel": "Hakusensha"
+    },
+    {
+      "key": "chainsaw-man",
+      "qid": "Q65240543",
+      "firstPublishedYear": 2018,
+      "publisherLabel": "Jump Comics"
+    },
+    {
+      "key": "kimetsu-no-yaiba",
+      "qid": "Q24862683",
+      "firstPublishedYear": 2016,
+      "publisherLabel": "Jump Comics"
+    },
+    {
+      "key": "slam-dunk",
+      "qid": "Q714760",
+      "firstPublishedYear": 1990,
+      "publisherLabel": "Jump Comics"
+    },
+    {
+      "key": "fruits-basket",
+      "qid": "Q216204",
+      "firstPublishedYear": 1998,
+      "publisherLabel": "Hakusensha"
+    },
+    {
+      "key": "saga",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "the-walking-dead",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "invincible",
+      "qid": "Q55614601",
+      "firstPublishedYear": 2021,
+      "publisherLabel": null
+    },
+    {
+      "key": "watchmen",
+      "qid": "Q128444",
+      "firstPublishedYear": 1986,
+      "publisherLabel": "DC Comics"
+    },
+    {
+      "key": "batman-year-one",
+      "qid": "Q383811",
+      "firstPublishedYear": 1987,
+      "publisherLabel": "DC Comics"
+    },
+    {
+      "key": "batman-snyder-capullo",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "astonishing-spiderman-wolverine",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "maus",
+      "qid": "Q59696",
+      "firstPublishedYear": 1980,
+      "publisherLabel": null
+    },
+    {
+      "key": "blacksad",
+      "qid": "Q29626",
+      "firstPublishedYear": 2000,
+      "publisherLabel": "Dargaud"
+    },
+    {
+      "key": "corto-maltes-balada",
+      "qid": "Q3206375",
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "asterix-le-gaulois",
+      "qid": "Q42490",
+      "firstPublishedYear": 1959,
+      "publisherLabel": "Dargaud"
+    },
+    {
+      "key": "persepolis",
+      "qid": "Q756604",
+      "firstPublishedYear": 2000,
+      "publisherLabel": "L'Association"
+    },
+    {
+      "key": "judge-dredd-vs-death",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "paracuellos",
+      "qid": "Q3363218",
+      "firstPublishedYear": 1975,
+      "publisherLabel": null
+    },
+    {
+      "key": "arrugas",
+      "qid": "Q3431724",
+      "firstPublishedYear": 2008,
+      "publisherLabel": "Astiberri Ediciones"
+    },
+    {
+      "key": "mortadelo-sulfato-atomico",
+      "qid": "Q3729233",
+      "firstPublishedYear": 1969,
+      "publisherLabel": "Editorial Bruguera"
+    },
+    {
+      "key": "hierba",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "solo-leveling",
+      "qid": "Q65551313",
+      "firstPublishedYear": 2016,
+      "publisherLabel": "D&C Media"
+    }
+  ],
+  "log": [
+    {
+      "key": "one-piece",
+      "query": "One Piece",
+      "decision": "aceptado por autoría: Eiichirō Oda",
+      "qid": "Q28667972",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "One Piece"
+    },
+    {
+      "key": "dragon-ball",
+      "query": "Dragon Ball",
+      "decision": "aceptado por autoría: Akira Toriyama, Akira Toriyama",
+      "qid": "Q2020",
+      "instanceOf": [
+        "Q196600"
+      ],
+      "label": "Dragon Ball"
+    },
+    {
+      "key": "monster",
+      "query": "Monster Urasawa manga",
+      "decision": "sin candidatos para «Monster Urasawa manga» (es)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "nana",
+      "query": "Nana",
+      "decision": "aceptado por autoría: Ai Yazawa",
+      "qid": "Q423658",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Nana"
+    },
+    {
+      "key": "sailor-moon",
+      "query": "Bishōjo Senshi Sailor Moon",
+      "decision": "aceptado por autoría: Naoko Takeuchi",
+      "qid": "Q1643098",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Sailor Moon"
+    },
+    {
+      "key": "akira",
+      "query": "Akira",
+      "decision": "aceptado por autoría: Katsuhiro Ōtomo",
+      "qid": "Q91486",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Akira"
+    },
+    {
+      "key": "berserk",
+      "query": "Berserk",
+      "decision": "aceptado por autoría: Kentaro Miura, Kōji Mori",
+      "qid": "Q18558978",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Berserk"
+    },
+    {
+      "key": "chainsaw-man",
+      "query": "Chainsaw Man",
+      "decision": "aceptado por autoría: Tatsuki Fujimoto",
+      "qid": "Q65240543",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Chainsaw Man"
+    },
+    {
+      "key": "kimetsu-no-yaiba",
+      "query": "Kimetsu no Yaiba",
+      "decision": "aceptado por autoría: Koyoharu Gotōge",
+      "qid": "Q24862683",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Demon Slayer: Kimetsu no Yaiba"
+    },
+    {
+      "key": "slam-dunk",
+      "query": "Slam Dunk",
+      "decision": "aceptado por autoría: Takehiko Inoue",
+      "qid": "Q714760",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Slam Dunk"
+    },
+    {
+      "key": "fruits-basket",
+      "query": "Fruits Basket",
+      "decision": "aceptado por autoría: Natsuki Takaya",
+      "qid": "Q216204",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Fruits Basket"
+    },
+    {
+      "key": "saga",
+      "query": "Saga comic Vaughan",
+      "decision": "sin candidatos para «Saga comic Vaughan» (en)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "the-walking-dead",
+      "query": "The Walking Dead comic Kirkman",
+      "decision": "sin candidatos para «The Walking Dead comic Kirkman» (en)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "invincible",
+      "query": "Invincible",
+      "decision": "aceptado por autoría: Robert Kirkman",
+      "qid": "Q55614601",
+      "instanceOf": [
+        "Q117467246"
+      ],
+      "label": "Invencible"
+    },
+    {
+      "key": "watchmen",
+      "query": "Watchmen",
+      "decision": "aceptado por autoría: Alan Moore, Dave Gibbons",
+      "qid": "Q128444",
+      "instanceOf": [
+        "Q3297186",
+        "Q7725634"
+      ],
+      "label": "Watchmen"
+    },
+    {
+      "key": "batman-year-one",
+      "query": "Batman: Year One",
+      "decision": "aceptado por autoría: Frank Miller",
+      "qid": "Q383811",
+      "instanceOf": [
+        "Q115378877"
+      ],
+      "label": "Batman: año uno"
+    },
+    {
+      "key": "batman-snyder-capullo",
+      "query": "Batman Scott Snyder Greg Capullo",
+      "decision": "sin candidatos para «Batman Scott Snyder Greg Capullo» (en)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "astonishing-spiderman-wolverine",
+      "query": "Astonishing Spider-Man and Wolverine",
+      "decision": "sin candidatos para «Astonishing Spider-Man and Wolverine» (es)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "maus",
+      "query": "Maus",
+      "decision": "aceptado por autoría: Art Spiegelman",
+      "qid": "Q59696",
+      "instanceOf": [
+        "Q725377",
+        "Q7725634",
+        "Q3297186"
+      ],
+      "label": "Maus"
+    },
+    {
+      "key": "blacksad",
+      "query": "Blacksad",
+      "decision": "aceptado por autoría: Juan Díaz Canales, Juan Díaz Canales, Juanjo Guarnido",
+      "qid": "Q29626",
+      "instanceOf": [
+        "Q14406742"
+      ],
+      "label": "Blacksad"
+    },
+    {
+      "key": "corto-maltes-balada",
+      "query": "Una ballata del mare salato",
+      "decision": "aceptado por autoría: Hugo Pratt",
+      "qid": "Q3206375",
+      "instanceOf": [
+        "Q2831984"
+      ],
+      "label": "La balada del mar salado"
+    },
+    {
+      "key": "asterix-le-gaulois",
+      "query": "Astérix le Gaulois",
+      "decision": "aceptado por autoría: René Goscinny, Albert Uderzo",
+      "qid": "Q42490",
+      "instanceOf": [
+        "Q14406742"
+      ],
+      "label": "Astérix el Galo"
+    },
+    {
+      "key": "persepolis",
+      "query": "Persepolis",
+      "decision": "aceptado por autoría: Marjane Satrapi",
+      "qid": "Q756604",
+      "instanceOf": [
+        "Q14406742",
+        "Q725377"
+      ],
+      "label": "Persépolis"
+    },
+    {
+      "key": "judge-dredd-vs-death",
+      "query": "Judge Dredd comic",
+      "decision": "sin candidatos para «Judge Dredd comic» (es)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "paracuellos",
+      "query": "Paracuellos",
+      "decision": "aceptado por autoría: Carlos Giménez",
+      "qid": "Q3363218",
+      "instanceOf": [
+        "Q1004"
+      ],
+      "label": "Paracuellos"
+    },
+    {
+      "key": "arrugas",
+      "query": "Arrugas",
+      "decision": "aceptado por autoría: Paco Roca",
+      "qid": "Q3431724",
+      "instanceOf": [
+        "Q2831984"
+      ],
+      "label": "Arrugas"
+    },
+    {
+      "key": "mortadelo-sulfato-atomico",
+      "query": "El sulfato atómico",
+      "decision": "aceptado por autoría: Francisco Ibáñez",
+      "qid": "Q3729233",
+      "instanceOf": [
+        "Q2831984"
+      ],
+      "label": "El sulfato atómico"
+    },
+    {
+      "key": "hierba",
+      "query": "Grass Keum Suk Gendry-Kim",
+      "decision": "sin candidatos para «Grass Keum Suk Gendry-Kim» (en)",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "solo-leveling",
+      "query": "Solo Leveling",
+      "decision": "aceptado por autoría: Chugong",
+      "qid": "Q65551313",
+      "instanceOf": [
+        "Q1667921"
+      ],
+      "label": "Solo leveling"
+    }
+  ]
+}

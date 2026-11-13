@@ -33,6 +33,9 @@ Actualizado: 2026-11-13.
 - [x] Migración 1100 (`follow_counts` con privilegios mínimos) aplicada en `tintomo-dev`: 11 migraciones en el historial y Security Advisor sin avisos de seguridad.
 - [x] DATA-02B1 con Supabase local: acceso con correo y contraseña, confirmación y recuperación por enlace, sesión persistente y caducada, y Mis lecturas persistente. Probado en el emulador. Detalle en `docs/DATA_02B1_*.md`.
 - [ ] DATA-02B1 en `tintomo-dev`: pendiente del catálogo de prueba y de las direcciones de retorno de Auth. Ambas necesitan autorización.
+- [x] CAT-02A: condiciones de uso de once fuentes, consultadas el 2026-11-13, con correcciones a CAT-01. Detalle en `docs/CAT_02A_FUENTES.md`. Ninguna cubre ediciones españolas con licencia clara; DILVE sigue sin contrato a la vista.
+- [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
+- [ ] Primera importación a `tintomo-dev`: **sin hacer**; necesita autorización. Se proponen 8 obras.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -87,6 +90,12 @@ Actualizado: 2026-11-13.
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |
 | `tools/catalog-audit/` | `npm run audit -- --providers=openlibrary,wikidata` | Repetida en el cierre: 239 peticiones, 0 errores; solo cambia USA-021 |
 | `tools/catalog-audit/` | `npm run review` | Recuento coincidente, 0 incidencias de integridad |
+| `tools/catalog-import/` | `npm test` | 27 de 27 |
+| `tools/catalog-import/` | `npm run typecheck` | Sin errores |
+| `tools/catalog-import/` | `importar.sql` en Supabase local | 29 obras, 41 personas, 12 editoriales y 29 ediciones, en una transacción |
+| `tools/catalog-import/` | Segunda pasada de `importar.sql` | 0 filas nuevas: idempotente |
+| `tools/catalog-import/` | `deshacer.sql` con una lectura de por medio | Conserva y retira esa obra, borra las otras 28, lecturas intactas |
+| `tools/catalog-import/` | `deshacer.sql` completo | La base vuelve exactamente a su estado inicial |
 | Raíz | Auditoría de secretos en los 17 commits y en los archivos actuales | 0 hallazgos; los valores reales de los tres `.env` no aparecen en el historial |
 | Raíz | `git ls-remote --heads origin` | `main` `c63e273` y `data-02b1-auth-lecturas` `d6d1aea`, idénticos a los locales; 0 commits pendientes |
 | Raíz | API de GitHub sin sesión sobre `Alnicolasb03/TINTOMO` | HTTP 404 antes y después de la subida: el repositorio no es público |

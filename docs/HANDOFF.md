@@ -2,6 +2,40 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-13 — CAT-02A y CAT-02B (catálogo real)
+
+Cambio de orden del plan aprobado por producto: el catálogo visible será real. Trabajo en la rama `data-02b1-auth-lecturas`, sin tocar lo ya hecho de autenticación y lecturas.
+
+### Hecho
+- **`docs/CAT_02A_FUENTES.md`:** condiciones de uso de DILVE, BNE, Agencia del ISBN, Tebeosfera, editoriales, Wikidata, GCD, Metron, Open Library, Comic Vine y Google Books, consultadas el 2026-11-13, con correcciones a CAT-01.
+- **`docs/CAT_02B_PRIMER_CATALOGO.md`:** 29 obras reales con edición española verificada, criterios, calidad, cubiertas, diseño del importador y plan de importación.
+- **`tools/catalog-import/`:** importador nuevo, Node 22 y TypeScript estricto. Valida, compone y genera `importar.sql` y `deshacer.sql`. **No escribe en ninguna base.**
+  - `data/seleccion.json`: decisiones editoriales de las 29 obras.
+  - La edición española sale de la muestra verificada de CAT-01; el año y el identificador, de Wikidata.
+  - `src/comprobar.sql`: ocho comprobaciones posteriores a la importación.
+
+### Comprobado en Supabase local
+- `npm test` del importador: **27 de 27**; `typecheck` sin errores.
+- Importación en una transacción: 29 obras, 41 personas, 12 editoriales, 29 ediciones.
+- **Idempotencia:** la segunda pasada insertó 0 filas.
+- Sin ISBN repetidos, sin personas ni editoriales duplicadas, sin obras sin procedencia.
+- **Deshacer con una lectura de por medio:** conservó esa obra y la retiró; borró las otras 28; las lecturas quedaron intactas.
+- **Deshacer completo:** la base volvió exactamente a su estado inicial.
+
+### Cuidado
+- **En `tintomo-dev` no se ha escrito nada.** La primera importación necesita tu autorización.
+- El catálogo ficticio de `supabase/dev-data/` queda **solo para local**. El importador se niega a actuar si esas dos obras están publicadas en el destino.
+- Invencible (Aleta, 2007) tiene ISBN-10 y se importa **sin ISBN**: no se convierte.
+- Marjane Satrapi se importa **sin país**: «IR» no está en `public.countries`.
+- Wikidata limitó las peticiones (429) en la primera pasada. El verificador agrupa hasta 50 elementos por llamada, espera 2,5 s y respeta `Retry-After`.
+- El User-Agent dice «contacto pendiente de definir» y **no lleva ningún dato personal**.
+
+### Siguiente decisión
+- Autorizar la primera importación a `tintomo-dev`: ocho obras propuestas, o las que elijas.
+- ¿Entra Saga, que solo tiene una página de procedencia?
+- Ampliar `public.countries` (migración nueva).
+- Las de `CAT_02A_FUENTES.md`: DILVE, revisión legal y cubiertas.
+
 ## Sesión 2026-11-13 — Copia de seguridad en GitHub
 
 Primera subida del proyecto al repositorio **privado** `Alnicolasb03/TINTOMO`. Sin cambios de código.
