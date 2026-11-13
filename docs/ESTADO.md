@@ -1,10 +1,11 @@
 # Estado verificable
 
-Actualizado: 2026-11-10.
+Actualizado: 2026-11-13.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
 - [x] Repositorio Git local en `main`. Primer hito en el commit `eab63ab`; UX-01 en `43a8564`.
+- [x] Copia de seguridad en GitHub, repositorio **privado** `Alnicolasb03/TINTOMO`, remoto `origin` por HTTPS. Subidas el 2026-11-13 `main` (`c63e273`) y `data-02b1-auth-lecturas` (`d6d1aea`), con rama remota asociada y sin reescribir el historial. Auditoría previa sin secretos; los `.env` reales y la imagen de referencia protegida siguen fuera del repositorio.
 - [x] Expo TypeScript creado y ejecutado en emulador Android mediante Expo Go.
 - [ ] Compilación nativa Android (APK o `expo run:android`): no probada, no hay JDK actual.
 - [ ] Prueba en dispositivo físico o en iOS: no realizada.
@@ -86,6 +87,9 @@ Actualizado: 2026-11-10.
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |
 | `tools/catalog-audit/` | `npm run audit -- --providers=openlibrary,wikidata` | Repetida en el cierre: 239 peticiones, 0 errores; solo cambia USA-021 |
 | `tools/catalog-audit/` | `npm run review` | Recuento coincidente, 0 incidencias de integridad |
+| Raíz | Auditoría de secretos en los 17 commits y en los archivos actuales | 0 hallazgos; los valores reales de los tres `.env` no aparecen en el historial |
+| Raíz | `git ls-remote --heads origin` | `main` `c63e273` y `data-02b1-auth-lecturas` `d6d1aea`, idénticos a los locales; 0 commits pendientes |
+| Raíz | API de GitHub sin sesión sobre `Alnicolasb03/TINTOMO` | HTTP 404 antes y después de la subida: el repositorio no es público |
 
 ## Versiones
 

@@ -2,6 +2,32 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-13 — Copia de seguridad en GitHub
+
+Primera subida del proyecto al repositorio **privado** `Alnicolasb03/TINTOMO`. Sin cambios de código.
+
+### Hecho
+- **Remoto `origin`** por HTTPS: `https://github.com/Alnicolasb03/TINTOMO.git`. Es el único remoto.
+- **Autenticación:** Git Credential Manager 2.5.0 por navegador, configurado solo en este repositorio (`.git/config`): `credential.helper=manager` y `credential.https://github.com.gitHubAuthModes=browser`. Las credenciales quedan en el almacén de Windows, nunca en el repositorio.
+- **Subidas:** `main` (`c63e273`, 16 commits) y `data-02b1-auth-lecturas` (`d6d1aea`, 17 commits), ambas con rama remota asociada. Sin `--force` y sin reescribir el historial.
+- **No subidas:** `data-02a-supabase`, `data-01r-design-03a`, `product-03-data-01`, `ui-02b1-fundamentos`, `ui-02b2-navegacion` y `ui-02b3-biblioteca`. Son puntos anteriores de `main` y su contenido ya está en el remoto.
+- **Sin fusionar:** DATA-02B1 sigue pendiente de validación contra `tintomo-dev`.
+
+### Comprobado
+- **Auditoría de secretos** sobre los 17 commits y los archivos actuales: ninguna clave de Supabase, token, contraseña ni cabecera de autorización. La única cadena parecida es `sb_publishable_inventada`, deliberada en el verificador de API.
+- **Valores reales de los tres `.env` locales** (incluidas las claves secretas local y de `tintomo-dev`): no aparecen en ningún blob ni mensaje de commit. Comprobado sin imprimirlos.
+- **No están en el remoto:** `mobile/.env.local`, `tools/db-check/.env.local`, `tools/db-check/.env.remote`, `docs/referencias/tintomo_referencia_visual.png`, `node_modules/`, `.expo/`, `supabase/.temp/` ni `supabase/.branches/`. Solo viajan los tres `.env.example` vacíos.
+- **Privacidad:** sin sesión, la API de GitHub responde 404 para el repositorio y el usuario figura con 0 repositorios públicos, antes y después de la subida.
+- **Integridad:** `git ls-remote --heads origin` devuelve exactamente los dos SHA locales; 0 commits pendientes en ambas ramas.
+
+### Cuidado
+- El correo `alfonsonicolasbotia@gmail.com` figura como autor de los 17 commits y es visible para quien tenga acceso al repositorio.
+- Lo que se sube incluye 181 capturas de la app (datos ficticios, cuentas `@demo.invalid`) y los 6 bocetos de cubierta generados con IA, cuyos derechos siguen sin documentar: valen para la demo, no para distribución.
+- Un `git push` nuevo puede volver a abrir el navegador si caduca la credencial.
+
+### Siguiente decisión
+- Las mismas de DATA-02B1, abajo. La subida no las cambia.
+
 ## Sesión 2026-11-12 — DATA-02B1 (autenticación y primera lectura persistente)
 
 `data-02a-supabase` fusionada en `main` por fast-forward (`c63e273`). Trabajo en la rama `data-02b1-auth-lecturas`.
