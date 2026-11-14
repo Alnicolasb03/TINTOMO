@@ -2,6 +2,36 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-14 — CAT-02B: nueve obras listas para `tintomo-dev`
+
+Ajustes pedidos por producto antes de importar. Sin escribir nada en Supabase Cloud.
+
+### Hecho
+- **Subconjuntos en el importador:** `--subconjunto primera-importacion` genera el SQL de nueve obras con los mismos identificadores, así que no choca con el conjunto completo.
+- **Saga añadida y verificada entera:** original de Image Comics del 14-III-2012; edición española «Saga nº 01» de **Planeta DeAgostini**, 2012, ISBN 9788468478876, que recopila #1-6. El año de la obra sale de la ficha del editor, no de Wikidata.
+- **Serie y tomo separados.** Antes la serie heredaba el título del tomo. Ahora `series.title` y `publications.title` son distintos: «Marvel Essentials» / «Marvel Essentials 34…», «Berserk Maximum» / «Berserk Maximum 1».
+- **Batman de Snyder y Capullo:** confirmado que es el **volumen 1 de una colección abierta**, no un tomo suelto ni la colección entera. Contenido y páginas sin acuerdo entre la BNE y Tebeosfera: anotado como `pendiente`, y no se importa ninguno de los dos datos.
+- **Increíbles Spiderman y Lobezno:** confirmado como tomo 34 de «Marvel Essentials», con *Astonishing Spider-Man & Wolverine* #1-6. El prefijo 979-13 es correcto.
+- **ISBN-10 e Invencible:** el ISBN-10 se guarda como tal y nunca se convierte. El del tomo 6 de Invencible está **publicado** en el registro del Ministerio junto a su ISBN-13, que coincide con el cálculo, así que se guardan los dos.
+- **Selector de entorno** (`tools/db-check`): `npm run app-env` y `app-env:usar local|dev`. Un solo `.env.local` cargable y dos plantillas que Expo no lee. Rechaza claves secretas y cualquier proyecto que no sea `tintomo-dev`, y no imprime ninguna clave.
+- **CAT-02A:** tabla completa de tarifas de DILVE, la discrepancia de los 3.600 € declarada sin resolver, y la separación entre hechos, datos con licencia y material protegido.
+
+### Comprobado
+- Importador **29 de 29**; `db-check` **83 de 83**; app **143 de 143**; tipos y lint sin errores.
+- Importación de las nueve en local, segunda pasada con **0 filas nuevas**.
+- **Datos de personas intactos** y el SQL no nombra sus tablas.
+- Deshacer con una lectura: conserva y retira esa obra, borra las ocho restantes, lecturas intactas. Deshacer completo: la base vuelve a su estado inicial.
+
+### Cuidado
+- **La cifra de 3.600 € de DILVE no aparece en su web**, revisada dos veces página por página. Hace falta la URL o el correo donde producto la vio.
+- Las condiciones reales de DILVE no son públicas: **no se puede suponer que los 400 € habiliten el modelo de negocio**.
+- `mobile/.env.local.tintomo-dev` existe pero está **vacío**: lo rellena producto.
+
+### Siguiente decisión
+- Autorizar la primera importación de las nueve obras a `tintomo-dev`.
+- Añadir las dos direcciones de retorno en Auth.
+- Poner la URL y la clave publicable de `tintomo-dev`.
+
 ## Sesión 2026-11-13 — CAT-02A y CAT-02B (catálogo real)
 
 Cambio de orden del plan aprobado por producto: el catálogo visible será real. Trabajo en la rama `data-02b1-auth-lecturas`, sin tocar lo ya hecho de autenticación y lecturas.

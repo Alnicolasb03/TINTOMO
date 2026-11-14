@@ -193,8 +193,12 @@ Técnicas, propuestas en `CAT_02A_FUENTES.md` y `CAT_02B_PRIMER_CATALOGO.md`:
 - **Identificadores UUID v5 deterministas** desde una clave natural, con `on conflict do nothing`: repetir la importación no duplica nada.
 - **El deshacer nunca borra datos de personas.** Una obra con lectura, favorito, reseña, deseado, ejemplar o lista se retira (`withdrawn`), no se borra.
 - **Sin cubiertas de terceros y sin bocetos de IA en obras reales.** Respaldo tipográfico con el título real hasta que haya derechos documentados.
-- **Correcciones a CAT-01:** GCD rige bajo CC BY-SA 4.0, no CC BY-NC-SA; la tarifa de 3.600 € de DILVE no existe hoy; Google Books prohíbe crear bases permanentes, no mezclar resultados; **ECC Ediciones está en concurso y liquidación**; Metron no tiene ninguna editorial española.
-- **Un solo `.env.local` en `mobile/`**, porque en Expo SDK 58 gana sobre `.env.development`. Las dos configuraciones se guardan en archivos que Expo no lee (`.env.local.supabase-local` y `.env.local.tintomo-dev`) y se copia la que toque.
+- **Correcciones a CAT-01:** GCD rige bajo CC BY-SA 4.0, no CC BY-NC-SA; Google Books prohíbe crear bases permanentes, no mezclar resultados; **ECC Ediciones está en concurso y liquidación**; Metron no tiene ninguna editorial española.
+- **Tarifas de DILVE, sin cerrar (2026-11-14):** sus páginas publican 200 € y 400 € para «otros consumidores» y «consúltanos» para desarrolladores. **La cifra de 3.600 € por extracción comercial que señala producto no se encuentra en la web**, revisada dos veces página por página; puede venir de una oferta privada, ya que las condiciones reales no son públicas. **No se supone que los 400 € habiliten el modelo de negocio.**
+- **Tres clases de contenido, que no se mezclan:** hechos bibliográficos verificados, datos tomados con licencia, y material protegido como sinopsis y cubiertas. **De lo tercero no entra nada** en el catálogo.
+- **Un solo `.env.local` en `mobile/`**, porque en Expo SDK 58 gana sobre `.env.development`. Las dos configuraciones se guardan en archivos que Expo no lee (`.env.local.supabase-local` y `.env.local.tintomo-dev`) y las copia `npm run app-env:usar` en `tools/db-check`, que rechaza claves secretas y cualquier proyecto que no sea `tintomo-dev`.
+- **La serie no es el tomo.** `series.title` y `publications.title` son campos distintos: la serie es «Marvel Essentials» y el tomo, «Marvel Essentials 34. Increíbles Spiderman y Lobezno».
+- **Un ISBN-13 calculado desde un ISBN-10 no se guarda** salvo que una fuente lo publique. El ISBN-10 se guarda en su propio esquema.
 
 ## Pendientes tras CAT-01
 

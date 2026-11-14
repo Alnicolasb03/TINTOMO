@@ -256,7 +256,9 @@ $$;`);
             'catalog_state',
             'is_fictional_demo',
           ],
-          values: [seriesId, edition.title, publisherId, 'ES', 'es', 'published', false],
+          // La serie, no el tomo: si no se conoce su título comercial, se usa el
+          // del tomo, que es lo único verificado.
+          values: [seriesId, edition.seriesTitle ?? edition.title, publisherId, 'ES', 'es', 'published', false],
           conflict: '(id)',
         }),
       );

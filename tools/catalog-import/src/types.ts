@@ -81,6 +81,13 @@ export interface SpanishEdition {
   readonly publicationKind: PublicationKind;
   readonly numberLabel: string | null;
   readonly numberSort: number | null;
+  /**
+   * Título de la SERIE española, que no es el del tomo: la serie es
+   * «Marvel Essentials» y el tomo es «Marvel Essentials 34. Increíbles
+   * Spiderman y Lobezno».
+   */
+  readonly seriesTitle?: string;
+  /** Título del tomo o número concreto. */
   readonly title: string;
   readonly year: number | null;
   readonly isbn13: string | null;

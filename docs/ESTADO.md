@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-13.
+Actualizado: 2026-11-14.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -32,10 +32,10 @@ Actualizado: 2026-11-13.
 - [x] DATA-02A en `tintomo-dev`, verificador por API: 47 OK, 0 fallos; claves inválidas rechazadas con 401; usuarios de prueba borrados.
 - [x] Migración 1100 (`follow_counts` con privilegios mínimos) aplicada en `tintomo-dev`: 11 migraciones en el historial y Security Advisor sin avisos de seguridad.
 - [x] DATA-02B1 con Supabase local: acceso con correo y contraseña, confirmación y recuperación por enlace, sesión persistente y caducada, y Mis lecturas persistente. Probado en el emulador. Detalle en `docs/DATA_02B1_*.md`.
-- [ ] DATA-02B1 en `tintomo-dev`: pendiente del catálogo de prueba y de las direcciones de retorno de Auth. Ambas necesitan autorización.
+- [ ] DATA-02B1 en `tintomo-dev`: pendiente de la primera importación de catálogo real, de las direcciones de retorno de Auth y de la clave publicable. Las tres necesitan autorización o acción de producto. El catálogo ficticio **ya no se usará en `tintomo-dev`**, por decisión de producto del 2026-11-13.
 - [x] CAT-02A: condiciones de uso de once fuentes, consultadas el 2026-11-13, con correcciones a CAT-01. Detalle en `docs/CAT_02A_FUENTES.md`. Ninguna cubre ediciones españolas con licencia clara; DILVE sigue sin contrato a la vista.
 - [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
-- [ ] Primera importación a `tintomo-dev`: **sin hacer**; necesita autorización. Se proponen 8 obras.
+- [ ] Primera importación a `tintomo-dev`: **sin hacer**; necesita autorización. Nueve obras preparadas y probadas en local, con Saga incluida.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -90,7 +90,10 @@ Actualizado: 2026-11-13.
 | `tools/catalog-audit/` | `npm run validate` | 96 referencias, 0 problemas |
 | `tools/catalog-audit/` | `npm run audit -- --providers=openlibrary,wikidata` | Repetida en el cierre: 239 peticiones, 0 errores; solo cambia USA-021 |
 | `tools/catalog-audit/` | `npm run review` | Recuento coincidente, 0 incidencias de integridad |
-| `tools/catalog-import/` | `npm test` | 27 de 27 |
+| `tools/catalog-import/` | `npm test` | 29 de 29 |
+| `tools/catalog-import/` | `importar-primera-importacion.sql` en local | 9 obras, 13 personas, 7 editoriales y 9 ediciones; segunda pasada con 0 filas nuevas |
+| `tools/catalog-import/` | Serie frente a tomo, e ISBN por edición | 9 series con título propio; 9 ISBN colgados de la edición, ninguno de la obra |
+| `tools/db-check/` | `npm test` | 83 de 83, con 8 pruebas del selector de entorno |
 | `tools/catalog-import/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-import/` | `importar.sql` en Supabase local | 29 obras, 41 personas, 12 editoriales y 29 ediciones, en una transacción |
 | `tools/catalog-import/` | Segunda pasada de `importar.sql` | 0 filas nuevas: idempotente |

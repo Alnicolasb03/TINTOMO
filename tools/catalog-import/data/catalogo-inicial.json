@@ -678,7 +678,7 @@
         "publicationKind": "integral",
         "numberLabel": "Nº 1",
         "numberSort": 1,
-        "title": "BERSERK (2017, PANINI MANGA) -MAXIMUM- 1",
+        "title": "Berserk Maximum 1",
         "year": 2017,
         "isbn13": "9788491670155",
         "isbn10": null,
@@ -708,7 +708,8 @@
               "title"
             ]
           }
-        ]
+        ],
+        "seriesTitle": "Berserk Maximum"
       }
     },
     {
@@ -1035,7 +1036,7 @@
         "publicationKind": "integral",
         "numberLabel": "Nº 1",
         "numberSort": 1,
-        "title": "SLAM DUNK (2010, IVREA) -KANZENBAN- 1",
+        "title": "Slam Dunk Kanzenban 1",
         "year": 2010,
         "isbn13": "9788492905102",
         "isbn10": null,
@@ -1065,7 +1066,8 @@
               "title"
             ]
           }
-        ]
+        ],
+        "seriesTitle": "Slam Dunk Kanzenban"
       }
     },
     {
@@ -1183,7 +1185,7 @@
       "canonicalTitle": "Saga",
       "originalLanguage": "en",
       "countryOfOrigin": "US",
-      "firstPublishedYear": null,
+      "firstPublishedYear": 2012,
       "status": "ongoing",
       "titles": [
         {
@@ -1226,47 +1228,96 @@
         "credits": "tintomo-editorial",
         "tradition": "tintomo-editorial",
         "genres": "tintomo-editorial",
+        "firstPublishedYear": "tintomo-editorial",
         "spanishEdition": "tintomo-editorial"
       },
       "evidence": [
         {
-          "url": "https://www.planetadelibros.com/libro-saga-n-09/280049",
-          "checkedOn": "2026-11-05",
+          "url": "https://www.planetadelibros.com/libro-saga-n-01/70014",
+          "checkedOn": "2026-11-14",
           "observed": [
-            "isbn",
+            "title",
             "publisher",
             "year",
+            "isbn",
             "creators",
-            "title"
+            "format"
+          ]
+        },
+        {
+          "url": "https://www.tebeosfera.com/numeros/saga_2012_planeta-deagostini_planeta_comic_1.html",
+          "checkedOn": "2026-11-14",
+          "observed": [
+            "title",
+            "publisher",
+            "year",
+            "isbn",
+            "creators",
+            "format",
+            "contents"
+          ]
+        },
+        {
+          "url": "https://imagecomics.com/comics/releases/saga-1",
+          "checkedOn": "2026-11-14",
+          "observed": [
+            "original_title",
+            "original_publisher",
+            "first_published"
           ]
         }
       ],
       "spanishEdition": {
-        "sampleId": "USA-001",
-        "publisher": "Planeta Cómic",
+        "publisher": "Planeta DeAgostini",
         "publicationKind": "volume",
-        "numberLabel": "nº 09",
-        "numberSort": 9,
-        "title": "Saga nº 09",
-        "year": 2019,
-        "isbn13": "9788491735724",
+        "numberLabel": "nº 01",
+        "numberSort": 1,
+        "title": "Saga nº 01",
+        "year": 2012,
+        "isbn13": "9788468478876",
         "isbn10": null,
         "format": "hardcover",
         "editionLabel": null,
         "isReissue": false,
+        "nota": "Recopila Saga #1-6. Se guarda el sello de ESA edición, Planeta DeAgostini; la web comercial lo presenta hoy bajo Planeta Cómic, que es su continuación. Páginas sin acuerdo entre fuentes (168 o 176), así que no se guardan.",
         "evidence": [
           {
-            "url": "https://www.planetadelibros.com/libro-saga-n-09/280049",
-            "checkedOn": "2026-11-05",
+            "url": "https://www.planetadelibros.com/libro-saga-n-01/70014",
+            "checkedOn": "2026-11-14",
             "observed": [
-              "isbn",
+              "title",
               "publisher",
               "year",
+              "isbn",
               "creators",
-              "title"
+              "format"
+            ]
+          },
+          {
+            "url": "https://www.tebeosfera.com/numeros/saga_2012_planeta-deagostini_planeta_comic_1.html",
+            "checkedOn": "2026-11-14",
+            "observed": [
+              "title",
+              "publisher",
+              "year",
+              "isbn",
+              "creators",
+              "format",
+              "contents"
+            ]
+          },
+          {
+            "url": "https://imagecomics.com/comics/releases/saga-1",
+            "checkedOn": "2026-11-14",
+            "observed": [
+              "original_title",
+              "original_publisher",
+              "first_published"
             ]
           }
-        ]
+        ],
+        "sampleId": "manual:saga",
+        "seriesTitle": "Saga"
       }
     },
     {
@@ -1415,65 +1466,67 @@
       },
       "evidence": [
         {
-          "url": "https://www.tebeosfera.com/numeros/invencible_2003_aleta_dolmen_ecc_6.html",
-          "checkedOn": "2026-11-05",
+          "url": "https://www.cultura.gob.es/webISBN/tituloSimpleFilter.do?cache=init&prev_layout=busquedaisbn&layout=busquedaisbn&language=es",
+          "checkedOn": "2026-11-14",
           "observed": [
-            "isbn",
+            "isbn13",
+            "isbn10",
+            "title",
             "publisher",
             "year",
-            "creators",
-            "title"
+            "format"
           ]
         },
         {
-          "url": "https://www.agapea.com/libros/x-9788496587465-i.htm",
-          "checkedOn": "2026-11-05",
+          "url": "https://catalogo.bne.es/discovery/search?vid=34BNE_INST:CATALOGO",
+          "checkedOn": "2026-11-14",
           "observed": [
-            "isbn",
+            "title",
             "publisher",
-            "year",
             "creators",
-            "title"
+            "original_title"
           ]
         }
       ],
       "spanishEdition": {
-        "sampleId": "USA-020",
         "publisher": "Aleta Ediciones",
         "publicationKind": "volume",
-        "numberLabel": "6",
+        "numberLabel": "nº 6",
         "numberSort": 6,
-        "title": "Invencible 6: El primero de la clase",
+        "title": "Invencible 6. El primero de la clase",
         "year": 2007,
-        "isbn13": null,
+        "isbn13": "9788496587465",
         "isbn10": "8496587460",
         "format": "paperback",
         "editionLabel": null,
         "isReissue": false,
+        "nota": "La base de datos de ISBN del Ministerio de Cultura publica los dos identificadores de esta edición: ISBN-13 978-84-96587-46-5 e ISBN-10 84-96587-46-0. El ISBN-13 coincide con el equivalente calculado, así que se incorpora como dato publicado, no como cálculo. Recopila Invincible #14-19 (Image Comics), título original «Head of the Class». Páginas sin acuerdo: 168 según el Ministerio, 157 según la BNE; no se importan.",
         "evidence": [
           {
-            "url": "https://www.tebeosfera.com/numeros/invencible_2003_aleta_dolmen_ecc_6.html",
-            "checkedOn": "2026-11-05",
+            "url": "https://www.cultura.gob.es/webISBN/tituloSimpleFilter.do?cache=init&prev_layout=busquedaisbn&layout=busquedaisbn&language=es",
+            "checkedOn": "2026-11-14",
             "observed": [
-              "isbn",
+              "isbn13",
+              "isbn10",
+              "title",
               "publisher",
               "year",
-              "creators",
-              "title"
+              "format"
             ]
           },
           {
-            "url": "https://www.agapea.com/libros/x-9788496587465-i.htm",
-            "checkedOn": "2026-11-05",
+            "url": "https://catalogo.bne.es/discovery/search?vid=34BNE_INST:CATALOGO",
+            "checkedOn": "2026-11-14",
             "observed": [
-              "isbn",
+              "title",
               "publisher",
-              "year",
               "creators",
-              "title"
+              "original_title"
             ]
           }
-        ]
+        ],
+        "sampleId": "manual:invincible",
+        "seriesTitle": "Invencible"
       },
       "notes": "Wikidata rechazado a mano: El único elemento con autoría coincidente (Q55614601) es la serie de televisión, no el cómic. Se importa sin año ni identificador hasta comprobarlo a mano."
     },
@@ -1804,7 +1857,7 @@
         "publicationKind": "integral",
         "numberLabel": "1",
         "numberSort": 1,
-        "title": "Batman de Scott Snyder 1",
+        "title": "Batman de Scott Snyder y Greg Capullo: la colección completa 1",
         "year": 2025,
         "isbn13": "9788410497528",
         "isbn10": null,
@@ -1833,7 +1886,8 @@
               "title"
             ]
           }
-        ]
+        ],
+        "seriesTitle": "Batman de Scott Snyder y Greg Capullo: la colección completa"
       }
     },
     {
@@ -1945,7 +1999,8 @@
               "title"
             ]
           }
-        ]
+        ],
+        "seriesTitle": "Marvel Essentials"
       }
     },
     {

@@ -45,6 +45,18 @@ export interface Selection {
    * necesitamos el 1). Exige sus propias páginas de procedencia.
    */
   readonly edicionEspanola?: Omit<SpanishEdition, 'sampleId'> & { readonly sampleId?: string };
+  /**
+   * Año de la primera publicación comprobado a mano, cuando Wikidata no lo
+   * tiene. Exige que `evidence` de la obra incluya la página donde se vio.
+   */
+  readonly anoPrimeraPublicacion?: number;
+  /**
+   * Título comercial de la serie española, cuando la ficha de CAT-01 trae el
+   * rótulo interno de la fuente («BERSERK (2017, PANINI MANGA) -MAXIMUM- 1»).
+   */
+  readonly serieEspanola?: string;
+  /** Título comercial del tomo, por el mismo motivo. */
+  readonly tituloPublicacion?: string;
 }
 
 /** Lo que la verificación contra Wikidata ha confirmado para una obra. */
@@ -113,14 +125,24 @@ export function buildDataset(
     };
     if (selection.demography !== null) provenance['demography'] = 'tintomo-editorial';
 
-    const year = confirmed?.firstPublishedYear ?? null;
-    if (year !== null) provenance['firstPublishedYear'] = 'wikidata';
+    // Wikidata primero; si no lo tiene, el año comprobado a mano.
+    const year = confirmed?.firstPublishedYear ?? selection.anoPrimeraPublicacion ?? null;
+    if (year !== null) {
+      provenance['firstPublishedYear'] = confirmed?.firstPublishedYear ? 'wikidata' : 'tintomo-editorial';
+    }
     const qid = confirmed?.qid ?? null;
     if (qid !== null) provenance['wikidata'] = 'wikidata';
 
-    const spanishEdition = selection.edicionEspanola
+    const baseEdition = selection.edicionEspanola
       ? { ...selection.edicionEspanola, sampleId: selection.edicionEspanola.sampleId ?? `manual:${selection.key}` }
       : buildSpanishEdition(sample);
+    const spanishEdition: SpanishEdition | null = baseEdition
+      ? {
+          ...baseEdition,
+          ...(selection.serieEspanola ? { seriesTitle: selection.serieEspanola } : {}),
+          ...(selection.tituloPublicacion ? { title: selection.tituloPublicacion } : {}),
+        }
+      : null;
     if (spanishEdition) provenance['spanishEdition'] = 'tintomo-editorial';
 
     return {

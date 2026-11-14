@@ -1,6 +1,6 @@
 # CAT-02A — Fuentes de catálogo real: condiciones de uso
 
-Actualizado: 2026-11-13. Consulta realizada ese mismo día.
+Actualizado: 2026-11-14. Las fuentes internacionales se consultaron el 2026-11-13 y las españolas, incluidas las tarifas de DILVE, el 2026-11-14.
 
 Esto **no es asesoramiento legal**. Nada de lo que hay aquí está aprobado ni contratado. Amplía y corrige `CAT_01_FUENTES.md` y `CAT_01_RECOMENDACIONES.md`, que siguen siendo válidos salvo donde se diga lo contrario.
 

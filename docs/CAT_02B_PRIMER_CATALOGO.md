@@ -1,6 +1,6 @@
 # CAT-02B — Primer catálogo de publicaciones reales
 
-Actualizado: 2026-11-13. Plan propuesto. **Nada se ha escrito en `tintomo-dev`.**
+Actualizado: 2026-11-14. Plan propuesto. **Nada se ha escrito en `tintomo-dev`.**
 
 Decisión de producto aplicada aquí: **el catálogo visible contiene obras reales.** Las obras ficticias quedan para la demostración, las pruebas locales y las pruebas automáticas.
 
@@ -16,7 +16,7 @@ No se ha inventado ni un dato. Cada campo procede de una de estas tres vías:
 
 Lo que no se pudo verificar **se queda vacío**. El importador lo trata como aviso, no como error.
 
-**Resultado de la verificación contra Wikidata:** **21 obras con identificador** y **20 con año**. Las otras ocho se importan sin año ni identificador.
+**Resultado de la verificación contra Wikidata:** **21 obras con identificador** y 20 con año. De las ocho que Wikidata no confirma, **Saga tiene su año comprobado a mano** en la ficha del editor, así que quedan **21 obras con año**. Las demás se importan sin año ni identificador.
 
 ## 2. Las 29 obras
 
@@ -114,16 +114,21 @@ El importador respeta la separación del modelo:
 | ISBN-13 con dígito de control correcto | **28 de 29** |
 | Sin ISBN-13 | 1: Invencible (Aleta, 2007). Ver abajo |
 
-### El ISBN-10 de Invencible
+### El ISBN-10 de Invencible: resuelto
 
-La ficha de CAT-01 trae `8496587460`, un **ISBN-10**.
+La ficha de CAT-01 traía `8496587460`, un **ISBN-10**.
 
-- **Es válido:** su dígito de control cuadra. Comprobado por programa.
-- **Su ISBN-13 equivalente sería `9788496587465`**, calculado con el prefijo 978.
-- **Ese ISBN-13 no se guarda.** Un identificador calculado y no publicado por nadie es un dato inventado, aunque la aritmética sea correcta. Se guarda el **ISBN-10 tal cual**, en el esquema `isbn10` que ya tenía la base.
-- Para incorporar el ISBN-13 hace falta encontrarlo publicado en una fuente real. Mientras no aparezca, queda el ISBN-10.
+1. **Es válido:** su dígito de control cuadra.
+2. **Su ISBN-13 equivalente, calculado, es `9788496587465`.**
+3. **Y ese ISBN-13 está publicado:** la base de datos de ISBN del Ministerio de Cultura registra esa edición con **ISBN-13 978-84-96587-46-5 e ISBN-10 84-96587-46-0**. **Coincide con el cálculo.**
 
-El importador avisa de este caso, con el equivalente calculado, para que se pueda comprobar. No es un error ni impide la importación. Invencible **no está entre las nueve primeras obras**, así que esto no afecta a la primera importación.
+Al estar confirmado en el registro oficial, **deja de ser un cálculo y pasa a ser un dato**, así que se guardan **los dos identificadores**, cada uno en su esquema, colgados de la edición.
+
+**La regla no cambia:** un ISBN-13 calculado y no publicado **no se guarda**. Si el Ministerio no lo hubiera registrado, se habría quedado solo el ISBN-10. El importador sigue avisando en ese caso, con el equivalente calculado, para poder comprobarlo. Hay dos pruebas que lo fijan: una comprueba que el aviso aparece y que el SQL **no** escribe el ISBN-13 calculado, y otra que un ISBN-10 con dígito incorrecto es un error.
+
+De paso quedó verificado el resto de la ficha: Aleta Ediciones, febrero de 2007, recopila *Invincible* #14-19, título original «Head of the Class», guion de Robert Kirkman y dibujo de Ryan Ottley. **Páginas sin acuerdo** (168 en el Ministerio, 157 en la BNE): no se importan.
+
+Invencible **no está entre las nueve**. Puede añadirse cuando quieras.
 | Obras sin año de primera publicación verificado | Se importan con el año vacío |
 | Países no sembrados | 1: Marjane Satrapi es iraní y francesa, e «IR» no está en `public.countries`. Se deja sin país. **Pendiente: ampliar la tabla** |
 | Obras con identificador de Wikidata | 21 de 29 |
@@ -189,6 +194,26 @@ npm run build-sql         # genera importar.sql y deshacer.sql
 
 ## 7. Pruebas realizadas en Supabase local
 
+### Las nueve obras, el 2026-11-14
+
+| Prueba | Resultado |
+|---|---|
+| `npm test` del importador | **29 de 29**, con dos pruebas nuevas de ISBN-10 |
+| `npm test` de `tools/db-check` | **83 de 83**, con ocho nuevas del selector de entorno |
+| `npm run typecheck` en los tres paquetes | Sin errores |
+| `npm test`, `lint` y `typecheck` de la app | **143 de 143**, sin errores: la autenticación y las lecturas siguen intactas |
+| Aplicar `importar-primera-importacion.sql` | **9 obras**, 13 personas, 7 editoriales y 9 ediciones, en una transacción |
+| Repetir la importación | **0 filas nuevas** |
+| Serie distinta del tomo | Comprobado en la base: 9 series con su título propio y 9 tomos con el suyo |
+| ISBN colgando de la edición | 9 de 9, ninguno en la obra |
+| Obras sin título, autoría o tradición · ISBN repetidos · personas o editoriales duplicadas · obras sin procedencia | 0 en los cuatro casos |
+| Datos de personas tras importar | **Intactos:** 7 lecturas, 6 perfiles, 3 ejemplares, 2 listas, 3 reseñas, 2 deseados y 2 favoritos |
+| El SQL no nombra tablas de personas | Comprobado: 0 apariciones de `reading_logs`, `profiles`, `copies`, `reviews`, `lists`, `wishlist_entries` y `favorite_works` |
+| **Deshacer con una lectura de por medio** | Se guardó una lectura de Saga. Conservó Saga y la retiró; borró las otras ocho; **las 8 lecturas quedaron intactas** |
+| Deshacer completo | La base volvió **exactamente** a su estado inicial: 13 obras de demostración, 7 lecturas, 11 ediciones, 14 personas y 7 editoriales |
+
+### El conjunto completo de 29, el 2026-11-13
+
 PostgreSQL 17.11 en Docker, con las once migraciones y el seed de demostración.
 
 | Prueba | Resultado |
@@ -207,32 +232,77 @@ PostgreSQL 17.11 en Docker, con las once migraciones y el seed de demostración.
 | Lecturas tras el deshacer | **Intactas**, 8 de 8 |
 | Deshacer completo, sin esa lectura | La base volvió **exactamente** a su estado inicial: 13 obras, 7 lecturas, 11 ediciones, 14 personas, 7 editoriales |
 
-## 8. Primera importación a `tintomo-dev`: propuesta
+## 8. Las nueve obras de la primera importación
 
-**Pendiente de tu autorización. No se ha ejecutado nada.**
+**Pendiente de tu autorización. No se ha ejecutado nada en `tintomo-dev`.**
 
-Propongo empezar con **las obras mejor documentadas**, no con las 29. Criterios: referencia verificada, ISBN-13 correcto, dos o más páginas de procedencia independientes y variedad editorial.
+Subconjunto `primera-importacion` en `tools/catalog-import/data/subconjuntos.json`. Criterios: referencia verificada, ISBN correcto, dos o más páginas de procedencia independientes y variedad editorial. Saga entra por decisión de producto, y su ficha se ha verificado entera para este hito.
 
-**Las ocho propuestas:**
+| # | Obra | Título original | Autoría | Editorial original | Serie española | Tomo | Editorial española | ISBN-13 | Año | Identificadores | Pendiente |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Berserk | ベルセルク | Kentaro Miura | Hakusensha | Berserk Maximum | 1 | Panini Manga | 9788491670155 | 2017 | Wikidata Q18558978; obra de 1989 | — |
+| 2 | Slam Dunk | スラムダンク | Takehiko Inoue | — | Slam Dunk Kanzenban | 1 | Editorial Ivrea | 9788492905102 | 2010 | Wikidata Q714760; obra de 1990 | Existe otro kanzenban de 2022 que **no** es este |
+| 3 | Watchmen | Watchmen | Alan Moore, Dave Gibbons | DC Comics | Watchmen | — | Norma Editorial | 9788484311393 | 2000 | Wikidata Q128444; obra de 1986 | — |
+| 4 | Batman de Snyder y Capullo | Batman | Scott Snyder, Greg Capullo | DC Comics | Batman de Scott Snyder y Greg Capullo: la colección completa | 1 | Panini España | 9788410497528 | 2025 | Sin identificador externo | **Sí**, ver abajo |
+| 5 | Increíbles Spiderman y Lobezno | Astonishing Spider-Man & Wolverine | Jason Aaron, Adam Kubert | Marvel Comics | Marvel Essentials | 34 | Panini España | 9791370132446 | 2025 | Sin identificador externo | — |
+| 6 | Maus | Maus: A Survivor's Tale | Art Spiegelman | — | Maus | — | Reservoir Books | 9788439720713 | 2007 | Wikidata Q59696; obra de 1980 | — |
+| 7 | Hierba | 풀 | Keum Suk Gendry-Kim | — | Hierba | — | Reservoir Books | 9788418052071 | 2022 | Sin identificador externo | — |
+| 8 | Arrugas | Arrugas | Paco Roca | Astiberri | Arrugas | — | Astiberri Ediciones | 9788496815391 | 2007 | Wikidata Q3431724; obra de 2008 | Wikidata dice 2008 y la edición es de 2007 |
+| 9 | **Saga** | Saga | Brian K. Vaughan, Fiona Staples | **Image Comics** | Saga | nº 01 | **Planeta DeAgostini** | 9788468478876 | 2012 | Sin identificador externo; obra de 2012 | — |
 
-| Obra | Edición | Por qué |
+Marvel, DC e Image están; manga shōnen y seinen, deportivo, manhwa, novela gráfica y cómic español también. Siete editoriales españolas.
+
+### Saga, verificada para este hito
+
+- **Original:** *Saga* nº 1 de **Image Comics**, del **14 de marzo de 2012**, según la ficha del propio editor. Guion de Brian K. Vaughan y dibujo de Fiona Staples.
+- **Edición española:** **«Saga nº 01»**, **Planeta DeAgostini**, octubre de 2012, **ISBN 978-84-684-7887-6**, cartoné, recopila **Saga #1-6**. Confirmado en la ficha de la editorial, en Tebeosfera y en la base de datos de ISBN del Ministerio de Cultura.
+- **Se guarda el sello de esa edición, Planeta DeAgostini**, no Planeta Cómic. La web comercial lo presenta hoy bajo Planeta Cómic, que es su continuación, pero el sello de 2012 era el otro. El sello se guarda por edición, no por serie, precisamente para esto.
+- **Dos ediciones españolas del mismo contenido inicial**, cada una con su ISBN: el tomo de 2012 (6 números) y el integral de 2020 (18 números, ISBN 978-84-1341-144-6). **Se importa solo el tomo de 2012.** Es el mejor ejemplo de por qué el ISBN no identifica la obra.
+- **Sin colorista ni rotulista:** ninguna fuente los acredita por separado, así que no se inventan.
+- **Páginas sin acuerdo** (168 o 176) y **estado de la serie sin declarar** en ninguna fuente: no se importa ninguno de los dos datos.
+- **El año de la obra, 2012, no viene de Wikidata**, que no la confirmó, sino de la ficha del editor. Queda registrado como dato del equipo editorial, con su página.
+
+### Serie y tomo: lo que se corrigió
+
+Producto pidió comprobar que no se confunde una serie con un tomo. Se encontró un fallo real y se corrigió:
+
+**Antes**, la serie española tomaba el título del tomo. Así, la serie de Spider-Man y Lobezno se llamaba «Marvel Essentials 34. Increíbles Spiderman y Lobezno», que es el tomo, no la colección. Y Berserk y Slam Dunk arrastraban el rótulo interno de Tebeosfera, del tipo «BERSERK (2017, PANINI MANGA) -MAXIMUM- 1».
+
+**Ahora** son dos campos distintos, y queda así en la base:
+
+| Serie | Nº | Tomo |
 |---|---|---|
-| Berserk | Panini Manga, 2017 | Seinen; Tebeosfera y librería |
-| Slam Dunk | Editorial Ivrea, 2010 | **Deportivo**; Tebeosfera y librería |
-| Watchmen | Norma Editorial, 2000 | DC; Tebeosfera y librería |
-| Batman de Scott Snyder | Panini España, 2025 | DC reciente; Tebeosfera y librería |
-| Increíbles Spiderman y Lobezno | Panini España, 2025 | **Marvel**; Tebeosfera y librería |
-| Maus | Reservoir Books, 2007 | Novela gráfica; Tebeosfera y librería |
-| Hierba | Reservoir Books, 2022 | Manhwa de autora; Tebeosfera y librería |
-| Arrugas | Astiberri Ediciones, 2007 | Cómic español; editorial y Tebeosfera |
+| Marvel Essentials | 34 | Marvel Essentials 34. Increíbles Spiderman y Lobezno |
+| Berserk Maximum | 1 | Berserk Maximum 1 |
+| Slam Dunk Kanzenban | 1 | Slam Dunk Kanzenban 1 |
+| Batman de Scott Snyder y Greg Capullo: la colección completa | 1 | …: la colección completa 1 |
+| Saga | nº 01 | Saga nº 01 |
 
-Falta Image en esa lista: Saga y The Walking Dead solo tienen una página de procedencia, la de la editorial. Si prefieres que Image esté desde el principio, añado **Saga** y lo digo en la documentación.
+Las obras de un solo volumen (Watchmen, Maus, Hierba, Arrugas) tienen serie y tomo con el mismo título, que es lo correcto.
 
-**Cómo se haría:**
-1. Generar el SQL solo para esas obras y enseñártelo entero.
-2. Aplicarlo con la CLI sobre el proyecto vinculado, en una transacción.
-3. Comprobar con las mismas consultas que en local.
-4. Dejar preparado el deshacer.
+### Batman de Snyder y Capullo: ambigüedad declarada
+
+**No es un tomo suelto ni la colección completa en un volumen**, aunque su título diga «la colección completa»: es **el volumen 1 de una colección abierta**. La BNE lo cataloga como obra multivolumen «2025-», y el volumen 2 ya existe con ISBN propio, 978-84-10497-95-5.
+
+**Lo que no está claro, y queda marcado como pendiente:**
+- **Contenido exacto:** la BNE dice *Batman* #0-20 USA más los Annual 1 y 2; Tebeosfera dice #0-19 más los Annual y «The Call». Difiere el número 20.
+- **Páginas:** 712 según la BNE y tres librerías; 512 según Tebeosfera.
+
+**Por qué no bloquea la importación:** ninguno de los dos datos se importa. No se guarda el número de páginas, y el enlace entre publicación y obra no enumera los números recopilados. La identidad de la edición —editorial, fecha, ISBN y volumen— está confirmada por la BNE, que describe el ejemplar del depósito legal.
+
+Queda anotado en `seleccion.json`, en el campo `pendiente` de esa obra, para resolverlo cuando se modelen los contenidos por número.
+
+### Lo que no entró, y por qué
+
+- **The Walking Dead** e **Invencible**, también de Image: se quedan fuera de las nueve. The Walking Dead tiene una sola página de procedencia; Invencible se ha corregido ahora (ver más abajo) pero no se añade sin que lo pidas.
+- **El catálogo ficticio de desarrollo** no entra en ningún caso: el importador se niega a actuar si esas dos obras están publicadas en el destino.
+
+### Cómo se haría
+
+1. El SQL ya está generado: `tools/catalog-import/results/importar-primera-importacion.sql`, revisable entero.
+2. Se aplica con la CLI sobre el proyecto vinculado, **en una transacción**.
+3. Se comprueba con las mismas ocho consultas que en local.
+4. El deshacer queda preparado: `deshacer-primera-importacion.sql`.
 
 **Nada de esto ocurre sin que lo autorices.**
 
@@ -337,8 +407,8 @@ Tiene **ocho pruebas** en `tools/db-check`, entre ellas que la pista de la clave
 
 ## 10. Decisiones pendientes
 
-1. **Autorizar la primera importación** a `tintomo-dev`, y con qué obras.
-2. ¿Entra **Saga** aunque tenga una sola página de procedencia?
+1. **Autorizar la primera importación** de las nueve obras a `tintomo-dev`.
+2. Resolver el contenido exacto y las páginas del tomo de Batman, cuando se modelen los números recopilados.
 3. **Ampliar `public.countries`**: faltan países de autoría como Irán. Es una migración.
 4. **Contacto para el User-Agent** de nuestras consultas a Wikidata. Hoy dice «contacto pendiente de definir» y **no lleva ningún dato personal tuyo**.
 5. Las de `CAT_02A_FUENTES.md`: DILVE, revisión legal y cubiertas.
