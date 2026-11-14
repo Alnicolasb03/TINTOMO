@@ -50,8 +50,8 @@ Es el repositorio de metadatos del libro español, de la Federación de Gremios 
 | **API** | Sí, DAPI 2.0, documentada en `dilvehelp.com/guias/dapi/`. ONIX 2.1/3.0/3.1, CEGAL en red y CSV. Hasta 128 ISBN por llamada |
 | **Límites** | 20 peticiones por segundo y por IP, y 50.000 registros por hora y usuario. Para la carga inicial recomiendan FTP, no API |
 | **Encaje con nuestro diseño** | **Bueno.** Obliga a mantener una base local sincronizada y prohíbe llamar a la API desde el cliente. Es exactamente nuestra arquitectura |
-| **Tarifas publicadas** | Ver la tabla completa abajo. «Otros consumidores de información»: **200 €** sin ánimo de lucro y **400 €** con ánimo de lucro, al año. «Desarrolladores y empresas de software»: **sin precio publicado**, «Consúltanos las condiciones» |
-| **Los 3.600 €** | **Sin resolver.** Ver el apartado siguiente |
+| **Tarifas publicadas** | Ver la tabla completa abajo. Tres categorías nos pueden afectar: **explotación comercial de datos, 3.600 €**; desarrolladores, a consultar; y otros con ánimo de lucro, 400 € |
+| **Cuál nos corresponde** | **No se sabe.** Es la pregunta principal para la FGEE |
 
 #### Tarifas publicadas, comprobadas el 2026-11-14
 
@@ -66,17 +66,28 @@ Ninguna incluye IVA, salvo la de «otros consumidores», que no lo menciona.
 | Bibliotecas | **Gratuito**, con aprobación de la FGEE |
 | **Otros consumidores de información** | **200 €** sin ánimo de lucro · **400 €** con ánimo de lucro. «El acceso debe ser aprobado por la Federación de Gremios de Editores de España» |
 | **Desarrolladores y empresas de software** | **Sin importe publicado:** «Consúltanos las condiciones» |
-| Autores-editores | Remite a las tarifas de la Agencia del ISBN |
+| Autores-editores | **35 € por libro**, pago único, IVA incluido, por los permisos de gestión de datos ricos |
+| **Explotación comercial de datos** | **3.600 €** |
 
-#### La tarifa de 3.600 €: discrepancia abierta
+#### Las tres categorías que nos pueden afectar
 
-**Producto indica que la página de tarifas señala 3.600 € al año por extracción de datos con fines comerciales.** Se ha vuelto a revisar el sitio el 2026-11-14, página por página —los siete perfiles, herramientas, registro, preguntas frecuentes, documentación y aviso legal, incluidas las dos variantes de URL de cada perfil—, **y esa cifra no aparece en ninguna**. El importe más alto publicado es 2.900 €, para distribuidoras grandes no agremiadas. Tampoco aparece «extracción de datos con fines comerciales» como concepto de tarifa.
+**Corregido el 2026-11-14.** La cifra existe. Está en la **página general de tarifas, `https://web.dilve.es/tarifas/`**, que reúne todos los importes. La revisión anterior recorrió las páginas por perfil y el menú, pero **no esa página**, y concluyó por error que no existía. El dato de producto era correcto.
 
-**No se corrige el informe en un sentido ni en otro, porque las dos cosas pueden ser ciertas a la vez:** las condiciones reales de DILVE **no son públicas** —todas las páginas dicen que la FGEE las envía por correo al solicitar el alta—, así que un importe de 3.600 € puede venir de una oferta privada, de una versión anterior de la web o de una página que no se ha encontrado.
+| Categoría | Importe anual | Qué dice |
+|---|---|---|
+| **Explotación comercial de datos** | **3.600 €** | «Extracción de datos con fines comerciales» |
+| **Desarrolladores y empresas de software** | **Sin publicar** | «Consultar condiciones en fgee@dilve.es» |
+| **Otros, con ánimo de lucro** | **400 €** | 200 € sin ánimo de lucro. El acceso lo aprueba la FGEE |
 
-**Lo que hace falta para cerrarlo:** la URL exacta, o el correo de la FGEE donde figure. Si es una oferta privada, no es un error de auditoría: son dos fuentes distintas, y la privada manda.
+Ninguna incluye IVA, salvo la de autores y editores.
 
-**Y lo más importante, que no depende de la cifra:** no se puede suponer que la tarifa de 400 € habilite nuestro modelo de negocio. Nada de lo publicado dice qué permite. El perfil de «otros consumidores de información» no está definido, el de desarrolladores existe en paralelo y ningún texto explica cuál corresponde a una app comercial con suscripción. La diferencia entre 400 € y una cifra diez veces mayor **es exactamente la pregunta que hay que hacerle a la FGEE antes de contar con DILVE**.
+**No sabemos cuál correspondería a TINTOMO, y es la pregunta que hay que hacer.** Las tres encajan sobre el papel con lo que queremos hacer:
+
+- Somos **desarrolladores** de una app, lo que apunta a «consultar condiciones».
+- Seríamos **consumidores de información con ánimo de lucro**, lo que apunta a 400 €.
+- Y lo que técnicamente haríamos es **extraer datos y explotarlos comercialmente** en un producto de pago, lo que apunta a 3.600 €.
+
+**Nueve veces de diferencia entre la primera y la última**, y ningún texto publicado explica el criterio de asignación. Las condiciones reales **no son públicas**: todas las páginas dicen que la FGEE las envía por correo al solicitar el alta. **Hasta tener ese contrato por escrito, DILVE no entra en ningún plan, ni se contrata, ni se usan sus datos.**
 | **Condiciones de uso** | **No son públicas.** Las seis páginas de perfil dicen que la FGEE las envía por correo al solicitar el alta. El aviso legal de la web, que regula la web y no el repositorio, es restrictivo: uso «personal e intransferible» |
 | **Cubiertas** | Las sube la editorial, que debe tener los permisos. **Sus preguntas frecuentes recomiendan descargar los archivos de cubierta y usar esa copia en la web propia.** Pero el aviso legal del sitio limita la descarga a «uso personal e intransferible» y exige consentimiento escrito para cualquier comunicación pública. **Los dos textos se contradicen**, y ninguno concede una licencia expresa |
 | **Consultar frente a extraer** | **No hay tarifa distinta.** La extracción masiva está descrita como operación normal: DILVE explica cómo hacer «la carga inicial» del catálogo completo por FTP y las actualizaciones periódicas. Los únicos límites publicados son operativos: buzón FTP limitado y borrado de archivos a los 30 días |
@@ -161,7 +172,7 @@ Ninguna se ha hecho. Todas implican contacto externo, cuenta o gasto.
 
 | Prioridad | Acción | Coste conocido |
 |---|---|---|
-| 1 | Escribir a `fgee@dilve.es`: perfil aplicable, cuota, **si hay una tarifa de extracción comercial** (los 3.600 €), y **autorización expresa para mostrar datos y cubiertas** en una app comercial con premium | 400 €/año publicados para «otros consumidores»; el perfil de desarrollador no publica precio; la cifra de 3.600 € no se encuentra publicada |
+| 1 | Escribir a `fgee@dilve.es`: **cuál de las tres categorías corresponde a TINTOMO** y con qué contrato, y **autorización expresa para mostrar datos y cubiertas** en una app comercial con premium | **3.600 €** explotación comercial · **400 €** otros con ánimo de lucro · desarrolladores, a consultar |
 | 2 | Revisión legal: ShareAlike en base combinada, derecho *sui generis* de bases de datos, y cubiertas en España | Sin presupuesto |
 | 3 | Preguntar a GCD por la licencia vigente y por «alternate arrangements» | Sin coste publicado |
 | 4 | Preguntar a Open Library por la licencia de los volcados y por los derechos de las cubiertas | Sin coste publicado |
@@ -175,7 +186,7 @@ Ninguna se ha hecho. Todas implican contacto externo, cuenta o gasto.
 | CAT-01 decía | Hoy |
 |---|---|
 | GCD con contradicción CC BY / CC BY-NC-SA | Rige **CC BY-SA 4.0**; la contradicción es con CC BY 3.0 antiguo |
-| DILVE: 400 € o 3.600 € al año | Los 200 € y 400 € se confirman; **los 3.600 € no se encuentran** en su web, revisada dos veces. Discrepancia abierta, arriba |
+| DILVE: 400 € o 3.600 € al año | **Ambos existen y son categorías distintas**, publicadas en `web.dilve.es/tarifas/`: 3.600 € por explotación comercial de datos y 400 € para otros consumidores con ánimo de lucro. CAT-01 tenía razón; una revisión intermedia de este informe lo negó por no mirar esa página, y queda corregido |
 | Google Books prohíbe mezclar resultados | No se ha encontrado esa cláusula; lo que prohíbe es **crear bases permanentes** |
 | ECC Ediciones como editorial activa | **En concurso y liquidación**; su web es un dominio aparcado |
 | Metron: cobertura española nula o escasa | **Nula**: ninguna editorial española entre 244 |
