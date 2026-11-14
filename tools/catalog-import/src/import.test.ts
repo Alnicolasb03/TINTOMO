@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { buildDataset, type SampleReference, type Selection } from './build.ts';
 import { entityId, personKey, uuidV5 } from './ids.ts';
-import { isValidIsbn13, mapFormat, mapPublicationKind, numberSortFrom } from './reference.ts';
+import { isValidIsbn10, isValidIsbn13, isbn10ToIsbn13, mapFormat, mapPublicationKind, numberSortFrom } from './reference.ts';
 import { buildImportSql, buildUndoSql } from './sql.ts';
 import type { Dataset, WorkRecord } from './types.ts';
 import { hasErrors, validateDataset, validateWork } from './validate.ts';
@@ -84,6 +84,63 @@ test('un ISBN-13 con dígito de control incorrecto es un error', () => {
   });
   const issues = validateWork(work);
   assert.ok(issues.some((issue) => issue.field === 'spanishEdition.isbn13' && issue.severity === 'error'));
+});
+
+test('el ISBN-10 de Invencible es válido y su ISBN-13 equivalente se calcula, pero no se da por bueno', () => {
+  assert.equal(isValidIsbn10('8496587460'), true);
+  assert.equal(isbn10ToIsbn13('8496587460'), '9788496587465');
+  assert.equal(isValidIsbn10('8496587461'), false);
+  assert.equal(isbn10ToIsbn13('8496587461'), null);
+  assert.equal(isValidIsbn10('849658746X'), false);
+
+  const work = baseWork({
+    spanishEdition: {
+      sampleId: 'TST-10',
+      publisher: 'Editorial Ejemplo',
+      publicationKind: 'volume',
+      numberLabel: null,
+      numberSort: null,
+      title: 'Obra',
+      year: 2007,
+      isbn13: null,
+      isbn10: '8496587460',
+      format: null,
+      editionLabel: null,
+      isReissue: null,
+      evidence: [{ url: 'https://ejemplo.test/f', checkedOn: '2026-11-14', observed: ['isbn'] }],
+    },
+  });
+  const issues = validateWork(work);
+  assert.equal(hasErrors(issues), false);
+  const aviso = issues.find((issue) => issue.field === 'spanishEdition.isbn10');
+  assert.ok(aviso?.message.includes('9788496587465'));
+  assert.ok(aviso?.message.includes('sin confirmarlo'));
+
+  // El SQL lo guarda como isbn10, nunca como isbn13.
+  const plan = buildImportSql({ version: '0', generatedOn: '2026-11-14', works: [work] });
+  assert.ok(plan.sql.includes("'isbn10', '8496587460'"));
+  assert.ok(!plan.sql.includes('9788496587465'));
+});
+
+test('un ISBN-10 con dígito de control incorrecto es un error', () => {
+  const work = baseWork({
+    spanishEdition: {
+      sampleId: 'TST-11',
+      publisher: 'E',
+      publicationKind: 'volume',
+      numberLabel: null,
+      numberSort: null,
+      title: 'Obra',
+      year: 2007,
+      isbn13: null,
+      isbn10: '8496587461',
+      format: null,
+      editionLabel: null,
+      isReissue: null,
+      evidence: [{ url: 'https://ejemplo.test/f', checkedOn: '2026-11-14', observed: ['isbn'] }],
+    },
+  });
+  assert.ok(validateWork(work).some((issue) => issue.field === 'spanishEdition.isbn10' && issue.severity === 'error'));
 });
 
 test('un ISBN-13 real se acepta', () => {

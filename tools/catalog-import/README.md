@@ -24,6 +24,14 @@ npm test                  # pruebas
 npm run typecheck
 ```
 
+### Importar solo unas obras
+
+```
+npm run build-sql -- --subconjunto primera-importacion
+```
+
+Los subconjuntos están en `data/subconjuntos.json`, por clave de obra. Los archivos salen con el nombre al final: `importar-primera-importacion.sql` y `deshacer-primera-importacion.sql`. **Los identificadores no cambian**, así que importar primero un subconjunto y luego el conjunto completo no duplica nada.
+
 `verify-wikidata` va en serie, agrupa hasta 50 elementos por llamada, espera 2,5 s entre peticiones y respeta `Retry-After`. Se identifica con un User-Agent del proyecto, **sin ningún dato personal**. Solo acepta un elemento si **coincide algún autor** y si su clase es de cómic; lo que rechaza queda escrito con el motivo.
 
 ## Garantías
@@ -31,6 +39,8 @@ npm run typecheck
 - **Idempotencia.** Los identificadores son UUID v5 deterministas a partir de una clave natural, y cada `insert` lleva `on conflict do nothing`. Repetir la importación no duplica nada.
 - **Deduplicación.** Dos obras con la misma clave o con el mismo ISBN son un error, no un aviso. Las personas y las editoriales se comparten por nombre normalizado.
 - **Nada inventado.** Un ISBN con dígito de control incorrecto es un error. Un año sin fuente es un error. Una edición española sin página de procedencia no se importa.
+- **Un ISBN-10 se guarda como ISBN-10**, en su propio esquema. El ISBN-13 equivalente se calcula y se informa, pero **no se guarda sin confirmarlo en una fuente**: sería un identificador que nadie ha publicado.
+- **Los ISBN cuelgan de la edición**, nunca de la obra. La obra no tiene ISBN.
 - **No toca datos de personas.** El SQL generado no nombra `reading_logs`, `profiles`, `copies`, `reviews`, `lists` ni `wishlist_entries`. Hay una prueba que lo comprueba.
 - **Procedencia.** Cada obra deja filas en `field_provenance` diciendo qué fuente sostiene cada campo.
 

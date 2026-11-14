@@ -84,6 +84,8 @@ export interface SpanishEdition {
   readonly title: string;
   readonly year: number | null;
   readonly isbn13: string | null;
+  /** ISBN-10 tal como lo publica la fuente. No se convierte a 13 por nuestra cuenta. */
+  readonly isbn10?: string | null;
   readonly format: EditionFormat | null;
   readonly editionLabel: string | null;
   readonly isReissue: boolean | null;

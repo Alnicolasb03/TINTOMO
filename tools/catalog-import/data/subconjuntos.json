@@ -1,0 +1,19 @@
+{
+  "note": "Subconjuntos del catálogo inicial. Permiten importar unas pocas obras en vez de las 29, con el mismo importador y los mismos identificadores. Las claves son las de seleccion.json.",
+  "subconjuntos": {
+    "primera-importacion": {
+      "descripcion": "Primeras nueve obras para tintomo-dev: las mejor documentadas, con variedad editorial. Aprobado el número por producto el 2026-11-14.",
+      "obras": [
+        "berserk",
+        "slam-dunk",
+        "watchmen",
+        "batman-snyder-capullo",
+        "astonishing-spiderman-wolverine",
+        "maus",
+        "hierba",
+        "arrugas",
+        "saga"
+      ]
+    }
+  }
+}

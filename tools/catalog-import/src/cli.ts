@@ -13,7 +13,13 @@ const SAMPLE = resolve(root, '..', 'catalog-audit', 'sample', 'sample.json');
 const SELECTION = resolve(root, 'data', 'seleccion.json');
 const DATASET = resolve(root, 'data', 'catalogo-inicial.json');
 const WIKIDATA = resolve(root, 'results', 'wikidata.json');
+const SUBSETS = resolve(root, 'data', 'subconjuntos.json');
 const OUT_DIR = resolve(root, 'results');
+
+interface Subset {
+  readonly descripcion: string;
+  readonly obras: readonly string[];
+}
 
 function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -98,9 +104,32 @@ async function verifyWikidata(): Promise<void> {
   process.stdout.write(`\nConfirmadas ${confirmed} de ${confirmations.length} obras en Wikidata.\n`);
 }
 
-function composeDataset(): Dataset {
+/**
+ * Limita la selección a un subconjunto de `data/subconjuntos.json`.
+ * Los identificadores no cambian: el mismo subconjunto aplicado después del
+ * conjunto completo no duplica nada.
+ */
+function pickSubset(selections: readonly Selection[], name: string): Selection[] {
+  const file = readJson<{ subconjuntos: Record<string, Subset> }>(SUBSETS);
+  const subset = file.subconjuntos[name];
+  if (!subset) {
+    throw new Error(
+      `No hay un subconjunto llamado «${name}». Hay: ${Object.keys(file.subconjuntos).join(', ')}`,
+    );
+  }
+  const byKey = new Map(selections.map((selection) => [selection.key, selection]));
+  const missing = subset.obras.filter((key) => !byKey.has(key));
+  if (missing.length > 0) {
+    throw new Error(`El subconjunto «${name}» pide obras que no están en la selección: ${missing.join(', ')}`);
+  }
+  process.stdout.write(`Subconjunto «${name}»: ${subset.obras.length} obras. ${subset.descripcion}\n\n`);
+  return subset.obras.map((key) => byKey.get(key) as Selection);
+}
+
+function composeDataset(subsetName?: string): Dataset {
   const samples = readJson<SampleReference[]>(SAMPLE);
-  return buildDataset(loadSelections(), samples, loadConfirmations(), today());
+  const selections = subsetName ? pickSubset(loadSelections(), subsetName) : loadSelections();
+  return buildDataset(selections, samples, loadConfirmations(), today());
 }
 
 function reportIssues(dataset: Dataset): boolean {
@@ -117,6 +146,11 @@ function reportIssues(dataset: Dataset): boolean {
 
 async function main(): Promise<void> {
   const command = process.argv[2];
+  // --subconjunto <nombre> limita la importación a unas pocas obras.
+  const subsetFlag = process.argv.indexOf('--subconjunto');
+  const subset = subsetFlag === -1 ? undefined : process.argv[subsetFlag + 1];
+  if (subsetFlag !== -1 && !subset) throw new Error('--subconjunto necesita un nombre');
+  const suffix = subset ? `-${subset}` : '';
 
   if (command === 'verify-wikidata') {
     await verifyWikidata();
@@ -124,15 +158,15 @@ async function main(): Promise<void> {
   }
 
   if (command === 'validate') {
-    const dataset = composeDataset();
-    writeJson(DATASET, dataset);
+    const dataset = composeDataset(subset);
+    if (!subset) writeJson(DATASET, dataset);
     if (!reportIssues(dataset)) process.exitCode = 1;
     return;
   }
 
   if (command === 'build-sql') {
-    const dataset = composeDataset();
-    writeJson(DATASET, dataset);
+    const dataset = composeDataset(subset);
+    if (!subset) writeJson(DATASET, dataset);
     if (!reportIssues(dataset)) {
       process.stdout.write('\nNo se genera SQL: corrige los errores primero.\n');
       process.exitCode = 1;
@@ -140,9 +174,11 @@ async function main(): Promise<void> {
     }
     const plan = buildImportSql(dataset);
     mkdirSync(OUT_DIR, { recursive: true });
-    writeFileSync(resolve(OUT_DIR, 'importar.sql'), plan.sql, 'utf8');
-    writeFileSync(resolve(OUT_DIR, 'deshacer.sql'), buildUndoSql(plan), 'utf8');
-    writeJson(resolve(OUT_DIR, 'plan.json'), {
+    writeFileSync(resolve(OUT_DIR, `importar${suffix}.sql`), plan.sql, 'utf8');
+    writeFileSync(resolve(OUT_DIR, `deshacer${suffix}.sql`), buildUndoSql(plan), 'utf8');
+    writeJson(resolve(OUT_DIR, `plan${suffix}.json`), {
+      subconjunto: subset ?? null,
+      obras: dataset.works.map((work) => work.key),
       generatedOn: dataset.generatedOn,
       works: plan.workIds.length,
       people: plan.personIds.length,
@@ -152,7 +188,7 @@ async function main(): Promise<void> {
       editions: plan.editionIds.length,
     });
     process.stdout.write(
-      `\nSQL generado en results/importar.sql y results/deshacer.sql\n` +
+      `\nSQL generado en results/importar${suffix}.sql y results/deshacer${suffix}.sql\n` +
         `${plan.workIds.length} obras, ${plan.personIds.length} personas, ${plan.publisherIds.length} editoriales, ` +
         `${plan.editionIds.length} ediciones.\n`,
     );
@@ -160,10 +196,12 @@ async function main(): Promise<void> {
   }
 
   process.stdout.write(
-    'Uso: tsx src/cli.ts <verify-wikidata|validate|build-sql>\n\n' +
+    'Uso: tsx src/cli.ts <verify-wikidata|validate|build-sql> [--subconjunto <nombre>]\n\n' +
       '  verify-wikidata  Confirma cada obra contra Wikidata y guarda results/wikidata.json\n' +
       '  validate         Compone data/catalogo-inicial.json y lo comprueba\n' +
-      '  build-sql        Genera results/importar.sql y results/deshacer.sql\n',
+      '  build-sql        Genera results/importar.sql y results/deshacer.sql\n\n' +
+      '  --subconjunto <nombre>  Limita a las obras de ese subconjunto de data/subconjuntos.json;\n' +
+      '                          los archivos salen con el nombre al final (importar-<nombre>.sql).\n',
   );
   process.exitCode = 1;
 }

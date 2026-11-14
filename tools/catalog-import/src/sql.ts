@@ -336,6 +336,23 @@ $$;`);
           }),
         );
       }
+      // El ISBN-10 se guarda como tal, en su propio esquema. No se convierte.
+      if (edition.isbn10) {
+        lines.push(
+          insert({
+            table: 'public.edition_identifiers',
+            columns: ['id', 'edition_id', 'scheme', 'value', 'source_id'],
+            values: [
+              entityId('edition', `${editionId}:isbn10`),
+              editionId,
+              'isbn10',
+              edition.isbn10,
+              'tintomo-editorial',
+            ],
+            conflict: '(edition_id, scheme, value)',
+          }),
+        );
+      }
       for (const [index, item] of edition.evidence.entries()) {
         lines.push(
           insert({

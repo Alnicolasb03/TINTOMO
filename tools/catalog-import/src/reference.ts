@@ -140,6 +140,32 @@ export function isValidIsbn13(value: string): boolean {
   return check === Number(digits[12]);
 }
 
+/** ISBN-10: nueve dígitos y un dígito de control que puede ser X. */
+export function isValidIsbn10(value: string): boolean {
+  const digits = value.replace(/[^0-9Xx]/g, '').toUpperCase();
+  if (!/^[0-9]{9}[0-9X]$/.test(digits)) return false;
+  let sum = 0;
+  for (let i = 0; i < 10; i += 1) {
+    const char = digits[i] as string;
+    sum += (char === 'X' ? 10 : Number(char)) * (10 - i);
+  }
+  return sum % 11 === 0;
+}
+
+/**
+ * ISBN-13 equivalente a un ISBN-10. **El resultado es un cálculo, no un dato
+ * publicado:** solo se guarda si una fuente real lo confirma. Un ISBN-13
+ * calculado y no comprobado no entra en el catálogo.
+ */
+export function isbn10ToIsbn13(value: string): string | null {
+  if (!isValidIsbn10(value)) return null;
+  const body = value.replace(/[^0-9Xx]/g, '').slice(0, 9);
+  const base = `978${body}`;
+  let sum = 0;
+  for (let i = 0; i < 12; i += 1) sum += Number(base[i]) * (i % 2 === 0 ? 1 : 3);
+  return `${base}${(10 - (sum % 10)) % 10}`;
+}
+
 /** Primer número de una etiqueta («Nº 001» → 1). Null si no hay ninguno. */
 export function numberSortFrom(label: string | null): number | null {
   if (!label) return null;

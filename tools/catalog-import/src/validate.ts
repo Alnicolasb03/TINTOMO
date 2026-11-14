@@ -7,7 +7,9 @@ import {
   LANGUAGES,
   PUBLICATION_KINDS,
   TRADITIONS,
+  isValidIsbn10,
   isValidIsbn13,
+  isbn10ToIsbn13,
 } from './reference.ts';
 import type { Dataset, ValidationIssue, WorkRecord } from './types.ts';
 
@@ -100,7 +102,18 @@ export function validateWork(work: WorkRecord): ValidationIssue[] {
     if (edition.isbn13 !== null && !isValidIsbn13(edition.isbn13)) {
       error('spanishEdition.isbn13', `ISBN-13 con dígito de control incorrecto: ${edition.isbn13}`);
     }
-    if (edition.isbn13 === null) warn('spanishEdition.isbn13', 'edición española sin ISBN verificado');
+    if (edition.isbn10 !== undefined && edition.isbn10 !== null && !isValidIsbn10(edition.isbn10)) {
+      error('spanishEdition.isbn10', `ISBN-10 con dígito de control incorrecto: ${edition.isbn10}`);
+    }
+    if (edition.isbn13 === null && (edition.isbn10 === undefined || edition.isbn10 === null)) {
+      warn('spanishEdition.isbn13', 'edición española sin ISBN verificado');
+    }
+    if (edition.isbn13 === null && edition.isbn10) {
+      warn(
+        'spanishEdition.isbn10',
+        `solo hay ISBN-10 (${edition.isbn10}). Se guarda como ISBN-10; el ISBN-13 equivalente sería ${isbn10ToIsbn13(edition.isbn10)}, pero no se añade sin confirmarlo en una fuente`,
+      );
+    }
     if (edition.format !== null && !has(EDITION_FORMATS, edition.format)) {
       error('spanishEdition.format', `formato desconocido: ${edition.format}`);
     }

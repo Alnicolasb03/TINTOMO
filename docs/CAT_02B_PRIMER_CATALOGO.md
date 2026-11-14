@@ -75,6 +75,26 @@ Todas tienen edición española verificada. La columna «Edición» es la que se
 
 ## 3. Obra, serie, publicación y edición
 
+**Esta importación no crea solo obras: crea la cadena completa hasta la edición española con su ISBN.** Comprobado sobre el SQL generado para las nueve obras, que inserta en trece tablas:
+
+| Tabla | Filas | Qué es |
+|---|---|---|
+| `works` | 9 | **La obra**: identidad, idioma original, país, año y estado |
+| `work_titles` | 18 | Título original, romanizado y español |
+| `people` | 13 | **Las personas**, compartidas entre obras |
+| `credits` | 13 | Quién hace qué en cada obra, con su papel |
+| `work_terms` | 34 | Tradición, demografía y géneros |
+| `series` | 9 | **La serie** española de esa editorial |
+| `publications` | 9 | **La publicación**: el tomo o número concreto, con su etiqueta y su orden |
+| `publication_contents` | 9 | Qué obra contiene esa publicación |
+| `editions` | 9 | **La edición española**: editorial, país, idioma, formato y estado |
+| `edition_identifiers` | 9 | **El ISBN, colgado de la edición** |
+| `external_ids` | 5 | Identificadores de Wikidata de las obras confirmadas |
+| `field_provenance` | 83 | Qué fuente sostiene cada campo, y la página y fecha de cada edición |
+| `publishers` | 7 | Las editoriales españolas |
+
+**El ISBN nunca cuelga de la obra.** Cada fila de `edition_identifiers` lleva un `edition_id`, y la tabla no tiene columna de obra, así que el esquema lo impide por diseño. Comprobado en el SQL generado.
+
 El importador respeta la separación del modelo:
 
 - **La obra** es la identidad: One Piece, no «One Piece nº 1 de Planeta».
@@ -92,7 +112,18 @@ El importador respeta la separación del modelo:
 | Referencias de CAT-01 en estado «verificada» | **29 de 29** |
 | Fichas con dos o más páginas de procedencia independientes | 22 de 29 |
 | ISBN-13 con dígito de control correcto | **28 de 29** |
-| Sin ISBN-13 | 1: Invencible (Aleta, 2007) tiene ISBN-10. **No se convierte ni se inventa**: se importa sin ISBN |
+| Sin ISBN-13 | 1: Invencible (Aleta, 2007). Ver abajo |
+
+### El ISBN-10 de Invencible
+
+La ficha de CAT-01 trae `8496587460`, un **ISBN-10**.
+
+- **Es válido:** su dígito de control cuadra. Comprobado por programa.
+- **Su ISBN-13 equivalente sería `9788496587465`**, calculado con el prefijo 978.
+- **Ese ISBN-13 no se guarda.** Un identificador calculado y no publicado por nadie es un dato inventado, aunque la aritmética sea correcta. Se guarda el **ISBN-10 tal cual**, en el esquema `isbn10` que ya tenía la base.
+- Para incorporar el ISBN-13 hace falta encontrarlo publicado en una fuente real. Mientras no aparezca, queda el ISBN-10.
+
+El importador avisa de este caso, con el equivalente calculado, para que se pueda comprobar. No es un error ni impide la importación. Invencible **no está entre las nueve primeras obras**, así que esto no afecta a la primera importación.
 | Obras sin año de primera publicación verificado | Se importan con el año vacío |
 | Países no sembrados | 1: Marjane Satrapi es iraní y francesa, e «IR» no está en `public.countries`. Se deja sin país. **Pendiente: ampliar la tabla** |
 | Obras con identificador de Wikidata | 21 de 29 |
@@ -215,10 +246,42 @@ El objetivo no cambia: que una persona guarde una lectura desde Android y la rec
 | 2 | Yo | Importo y compruebo que `tintomo-dev` tiene exactamente esas obras |
 | 3 | **Tú** | Añades en `tintomo-dev` las direcciones de retorno de Auth: `comicapp://**` y la de Expo Go |
 | 4 | **Tú** | Pones la URL y la clave publicable de `tintomo-dev` en el archivo de entorno |
-| 5 | Yo | Recorrido completo en el emulador: crear cuenta, confirmar, **añadir Berserk**, marcar «Leyendo» con progreso, cerrar y reabrir, y comprobar la fila en la base |
-| 6 | Yo | Documento resultados reales y preparo el commit |
+| 5 | Yo | `npm run app-env:usar dev` y comprobar que la app apunta a `tintomo-dev` |
+| 6 | Yo | **La prueba real en Android**, en este orden exacto |
+| 7 | Yo | Documento resultados reales y preparo el commit |
+
+### La prueba real, paso a paso
+
+Es la que pide producto: iniciar sesión, añadir una obra auténtica, guardar el progreso, cerrar la app y comprobar que sigue ahí.
+
+1. Arrancar Metro con la caché limpia y abrir la app en el emulador.
+2. **Crear la cuenta** con una dirección tuya y confirmar el correo desde el enlace.
+3. Entrar con esa cuenta.
+4. Biblioteca → Mis lecturas → **Añadir una lectura**, y elegir **Berserk**, que es una obra real del catálogo.
+5. Marcarla **«Leyendo»** y guardar el progreso: tomo 3 de 42.
+6. **Cerrar la app de verdad** (`force-stop`, no solo al segundo plano).
+7. Volver a abrirla y comprobar que **la sesión sigue** y que **Berserk sigue ahí, con su progreso**.
+8. Comprobar la fila en la base de `tintomo-dev`: que es de esa cuenta, privada, y apunta a la obra real.
+9. Repetir lo esencial en los seis tamaños ya usados, y guardar capturas.
+
+Si algo falla, me detengo y te lo cuento antes de corregir.
 
 **El catálogo ficticio de `supabase/dev-data/` se mantiene, pero solo para local.** No se aplicará a `tintomo-dev`. El importador tiene un freno que **se niega a ejecutarse** si esas dos obras están publicadas en la base de destino.
+
+### Lo que tienes que hacer en el panel de Supabase
+
+**No he tocado nada de Auth en `tintomo-dev`, y no lo haré sin que me lo digas.** Estos son los pasos, con el nombre exacto de cada pantalla:
+
+1. Abre el proyecto **`tintomo-dev`** y comprueba arriba que es ese, no otro.
+2. Ve a **Authentication → URL Configuration**.
+3. En **Redirect URLs**, pulsa *Add URL* y añade estas dos:
+   - `comicapp://**` — para la app compilada.
+   - `exp://127.0.0.1:8082/**` — para Expo Go con el emulador, que es como se probó en local.
+4. Si pruebas con un móvil físico en la misma red, añade además `exp://192.168.1.48:8081/**`, con la dirección y el puerto que muestre Expo al arrancar. La dirección de este equipo hoy es `192.168.1.48`.
+5. **No cambies el Site URL**, ni desactives la confirmación de correo, ni toques los proveedores sociales.
+6. Dime cuándo está hecho y lo compruebo mandando un correo de prueba y leyendo a dónde apunta su enlace.
+
+**Por qué hacen falta:** Supabase solo redirige a direcciones de esa lista. Si falta la de Expo Go, el enlace del correo lleva al Site URL y la app no recibe la sesión.
 
 ### Correo de Supabase Cloud
 
@@ -230,25 +293,47 @@ Consecuencias para la prueba:
 - Para la segunda cuenta de la prueba de privacidad, lo razonable es otra dirección tuya.
 - Un servicio de correo propio (SMTP) es otra decisión, y no hace falta para este hito.
 
-### Archivos de entorno en Expo SDK 58
+### Elegir entre Supabase local y `tintomo-dev`
 
-Prioridad documentada, de más a menos, en desarrollo (`npx expo start`):
+**El problema.** En Expo SDK 58 la prioridad documentada, de más a menos, es:
 
-1. `.env.development.local`
-2. `.env.local`
-3. `.env.development`
-4. `.env`
+| Desarrollo (`npx expo start`) | Producción (`npx expo export`) |
+|---|---|
+| 1. `.env.development.local` | 1. `.env.production.local` |
+| 2. **`.env.local`** | 2. **`.env.local`** |
+| 3. `.env.development` | 3. `.env.production` |
+| 4. `.env` | 4. `.env` |
 
-En producción (`npx expo export`) es igual, con `.env.production*` en lugar de `.env.development*`. **SDK 58 ignora cualquier otro nombre**, como `.env.staging` o `.env.test`.
+`.env.local` **manda en los dos modos**, y SDK 58 **ignora cualquier otro nombre**, como `.env.staging` o `.env.test`. Así que poner `tintomo-dev` en `.env.development` no serviría de nada: `.env.local`, que apunta a local, seguiría ganando. Y tener dos archivos cargables a la vez deja la configuración a medias sin que se note.
 
-**Riesgo:** hoy `mobile/.env.local` apunta a Supabase local y **gana en los dos modos**. Si se añadiera `tintomo-dev` en `.env.development`, no se usaría nunca.
+**La solución: un solo archivo cargable y dos plantillas inertes.**
 
-**Propuesta:** mantener **un solo** `.env.local`, el que manda, y guardar las dos configuraciones en archivos inertes que Expo no lee, copiando el que toque:
+| Archivo | Lo lee Expo | Qué contiene |
+|---|---|---|
+| `mobile/.env.local` | **Sí**, y manda | El destino activo. Es el único que cuenta |
+| `mobile/.env.local.supabase-local` | No | La configuración del Docker local |
+| `mobile/.env.local.tintomo-dev` | No | La de `tintomo-dev`. **La rellenas tú** |
 
-- `mobile/.env.local.supabase-local`
-- `mobile/.env.local.tintomo-dev`
+Los tres están ignorados por Git; se ha comprobado uno a uno.
 
-Los tres están ignorados por Git. Es explícito, y nunca queda una configuración a medias.
+**La orden que los cambia y lo verifica**, en `tools/db-check`:
+
+```
+npm run app-env                 # dice a qué proyecto apunta la app ahora
+npm run app-env:usar local      # pasa a Supabase local
+npm run app-env:usar dev        # pasa a tintomo-dev
+```
+
+Qué comprueba antes de copiar, y por qué es seguro:
+
+- **Rechaza una clave secreta.** Si el archivo trae `sb_secret_…`, no copia nada y lo dice. La app también la rechazaría, pero así ni llega.
+- **Rechaza otro proyecto remoto.** Solo acepta la referencia `mvaqaojtqvacdaxcahys`. Cualquier otra se para: no se puede apuntar por error a producción.
+- **Rechaza un archivo cruzado:** `usar local` exige una dirección local, y `usar dev` exige `tintomo-dev`.
+- **Avisa de variables que Expo ignoraría** por no empezar por `EXPO_PUBLIC_`, y de cualquier variable con `SECRET` o `SERVICE_ROLE` en el nombre.
+- **No imprime ninguna clave.** Solo su prefijo y su longitud, por ejemplo `sb_publishable_… (46 caracteres)`.
+- Recuerda reiniciar Metro con `npx expo start -c`, porque las variables se incrustan al compilar el paquete.
+
+Tiene **ocho pruebas** en `tools/db-check`, entre ellas que la pista de la clave no contiene la clave.
 
 ## 10. Decisiones pendientes
 

@@ -39,6 +39,12 @@ export interface Selection {
    * televisión). La obra se importa sin año ni identificador.
    */
   readonly wikidataRechazado?: string;
+  /**
+   * Edición española verificada fuera de la muestra de CAT-01. Se usa cuando la
+   * muestra no tiene la edición que queremos (por ejemplo, tiene el tomo 9 y
+   * necesitamos el 1). Exige sus propias páginas de procedencia.
+   */
+  readonly edicionEspanola?: Omit<SpanishEdition, 'sampleId'> & { readonly sampleId?: string };
 }
 
 /** Lo que la verificación contra Wikidata ha confirmado para una obra. */
@@ -69,6 +75,9 @@ function buildSpanishEdition(sample: SampleReference): SpanishEdition | null {
     title: sample.edition.title,
     year: sample.edition.year,
     isbn13: isbn && isbn.length === 13 ? isbn : null,
+    // Un ISBN-10 se guarda como ISBN-10. Convertirlo a 13 sería inventar un
+    // identificador que nadie ha publicado.
+    isbn10: isbn && isbn.length === 10 ? isbn : null,
     format: mapFormat(sample.edition.format) as SpanishEdition['format'],
     editionLabel: sample.edition.isReissue === true ? 'Reedición' : null,
     isReissue: sample.edition.isReissue,
@@ -109,7 +118,9 @@ export function buildDataset(
     const qid = confirmed?.qid ?? null;
     if (qid !== null) provenance['wikidata'] = 'wikidata';
 
-    const spanishEdition = buildSpanishEdition(sample);
+    const spanishEdition = selection.edicionEspanola
+      ? { ...selection.edicionEspanola, sampleId: selection.edicionEspanola.sampleId ?? `manual:${selection.key}` }
+      : buildSpanishEdition(sample);
     if (spanishEdition) provenance['spanishEdition'] = 'tintomo-editorial';
 
     return {
@@ -127,7 +138,11 @@ export function buildDataset(
       genres: selection.genres,
       wikidata: qid,
       provenance,
-      evidence: toEvidence(sample.evidence),
+      // La procedencia de la obra es la de su edición verificada a mano cuando
+      // la hay; si no, la de la referencia de CAT-01.
+      evidence: selection.edicionEspanola
+        ? [...selection.edicionEspanola.evidence]
+        : toEvidence(sample.evidence),
       spanishEdition,
       ...(selection.wikidataRechazado
         ? { notes: `Wikidata rechazado a mano: ${selection.wikidataRechazado}` }
