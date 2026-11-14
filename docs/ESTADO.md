@@ -32,10 +32,10 @@ Actualizado: 2026-11-14.
 - [x] DATA-02A en `tintomo-dev`, verificador por API: 47 OK, 0 fallos; claves inválidas rechazadas con 401; usuarios de prueba borrados.
 - [x] Migración 1100 (`follow_counts` con privilegios mínimos) aplicada en `tintomo-dev`: 11 migraciones en el historial y Security Advisor sin avisos de seguridad.
 - [x] DATA-02B1 con Supabase local: acceso con correo y contraseña, confirmación y recuperación por enlace, sesión persistente y caducada, y Mis lecturas persistente. Probado en el emulador. Detalle en `docs/DATA_02B1_*.md`.
-- [ ] DATA-02B1 en `tintomo-dev`: pendiente de la primera importación de catálogo real, de las direcciones de retorno de Auth y de la clave publicable. Las tres necesitan autorización o acción de producto. El catálogo ficticio **ya no se usará en `tintomo-dev`**, por decisión de producto del 2026-11-13.
+- [ ] DATA-02B1 en `tintomo-dev`: **el catálogo real ya está**; faltan las dos direcciones de retorno de Auth y la clave publicable en el archivo de entorno, ambas acciones de producto, y después el recorrido en Android. **No se declara superado hasta eso.** El catálogo ficticio **ya no se usará en `tintomo-dev`**, por decisión de producto del 2026-11-13.
 - [x] CAT-02A: condiciones de uso de once fuentes, consultadas el 2026-11-13, con correcciones a CAT-01. Detalle en `docs/CAT_02A_FUENTES.md`. Ninguna cubre ediciones españolas con licencia clara; DILVE sigue sin contrato a la vista.
 - [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
-- [ ] Primera importación a `tintomo-dev`: **sin hacer**; necesita autorización. Nueve obras preparadas y probadas en local, con Saga incluida.
+- [x] **Primera importación real en `tintomo-dev`**, el 2026-11-14: nueve obras con su serie, publicación, edición e ISBN. Idempotente, verificada por la API pública (10 comprobaciones, 0 fallos) y sin tocar ningún dato de personas.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -70,7 +70,7 @@ Actualizado: 2026-11-14.
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
 | `mobile/` | `npm test` | 143 de 143 |
-| `mobile/` | `npx expo-doctor` | 20 de 20, tras los parches del SDK 58 (`expo` 58.0.24 y seis paquetes más) |
+| `mobile/` | `npx expo-doctor` | **19 de 20** el 2026-11-14: Expo ha publicado `expo` 58.0.25 y `expo-sqlite` 58.0.17, dos parches dentro del SDK 58. No es una regresión del proyecto; se aplican con `npx expo install --fix` cuando se autorice tocar las dependencias |
 | `mobile/` | Emulador con Supabase local (DATA-02B1) | 302 comprobaciones correctas; los 2 fallos reales se corrigieron y se repitieron. Véase `DATA_02B1_PRUEBAS.md` |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |
@@ -94,6 +94,8 @@ Actualizado: 2026-11-14.
 | `tools/catalog-import/` | `importar-primera-importacion.sql` en local | 9 obras, 13 personas, 7 editoriales y 9 ediciones; segunda pasada con 0 filas nuevas |
 | `tools/catalog-import/` | Serie frente a tomo, e ISBN por edición | 9 series con título propio; 9 ISBN colgados de la edición, ninguno de la obra |
 | `tools/db-check/` | `npm test` | 83 de 83, con 8 pruebas del selector de entorno |
+| `tools/db-check/` | `npm run catalog-check:remote` | **10 OK, 0 fallos** en `tintomo-dev`: nueve obras visibles, cadena completa hasta el ISBN, y catálogo de solo lectura para quien no tiene sesión |
+| `tools/db-check/` | `supabase db query --remote` del lote, dos veces | Recuentos idénticos: idempotente también en la nube |
 | `tools/catalog-import/` | `npm run typecheck` | Sin errores |
 | `tools/catalog-import/` | `importar.sql` en Supabase local | 29 obras, 41 personas, 12 editoriales y 29 ediciones, en una transacción |
 | `tools/catalog-import/` | Segunda pasada de `importar.sql` | 0 filas nuevas: idempotente |

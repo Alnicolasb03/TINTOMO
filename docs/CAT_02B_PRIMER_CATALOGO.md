@@ -297,14 +297,42 @@ Queda anotado en `seleccion.json`, en el campo `pendiente` de esa obra, para res
 - **The Walking Dead** e **Invencible**, también de Image: se quedan fuera de las nueve. The Walking Dead tiene una sola página de procedencia; Invencible se ha corregido ahora (ver más abajo) pero no se añade sin que lo pidas.
 - **El catálogo ficticio de desarrollo** no entra en ningún caso: el importador se niega a actuar si esas dos obras están publicadas en el destino.
 
-### Cómo se haría
+### Importación ejecutada el 2026-11-14
 
-1. El SQL ya está generado: `tools/catalog-import/results/importar-primera-importacion.sql`, revisable entero.
-2. Se aplica con la CLI sobre el proyecto vinculado, **en una transacción**.
-3. Se comprueba con las mismas ocho consultas que en local.
-4. El deshacer queda preparado: `deshacer-primera-importacion.sql`.
+**Autorizada por producto y hecha.** `tools/catalog-import/results/importar-primera-importacion.sql`, aplicado con la CLI sobre el proyecto vinculado, en una transacción.
 
-**Nada de esto ocurre sin que lo autorices.**
+**Comprobaciones previas, todas superadas:**
+
+| Comprobación | Resultado |
+|---|---|
+| Git limpio, con los commits de CAT-02B | Sí: `808d8d2`, `4e473ae`, `a349951`, `555e61e` |
+| Destino | **`tintomo-dev` (`mvaqaojtqvacdaxcahys`)**, y ningún otro |
+| Migraciones | **11**, idénticas en local y en remoto |
+| Catálogo remoto vacío | **Sí:** 0 obras, 0 series, 0 publicaciones, 0 ediciones, 0 personas. Las 3 editoriales que había (DC, Image Comics y Marvel) vienen de la migración de datos de referencia |
+| El lote son las nueve aprobadas | Sí, ni una más |
+| Identificadores | 196 UUID v5 deterministas, todos distintos. Los otros dos son las constantes del freno |
+| Sinopsis, cubiertas o material protegido | **Ninguno.** Las cadenas más largas del archivo son títulos y URL de procedencia |
+| Tablas de personas | **No se nombran:** el SQL solo toca trece tablas de catálogo |
+
+**Estado remoto después:** 9 obras, 9 series, 9 publicaciones, 9 ediciones, 9 ISBN, 13 personas, 7 editoriales nuevas, 5 identificadores de Wikidata y 86 filas de procedencia. **0 perfiles, 0 lecturas, 0 ejemplares, 0 reseñas y 0 cuentas**, igual que antes.
+
+**Idempotencia en remoto:** el SQL se ejecutó **dos veces** y los recuentos no cambiaron.
+
+**El catálogo visto por la API pública**, con la clave publicable y sin sesión: **10 comprobaciones, 0 fallos**.
+
+| Comprobación | Resultado |
+|---|---|
+| Las nueve obras se ven sin sesión | 200, 9 obras |
+| La cadena hasta la edición y su ISBN se ve entera | 200, 9 ediciones |
+| No se ve nada sin publicar | 0 filas |
+| Un anónimo **no puede crear, cambiar ni borrar** obras | 401, con código 42501 de RLS |
+| Un anónimo no puede tocar los ISBN | 401 |
+| Sin sesión no se ve ningún perfil ni ninguna lectura | 0 filas en ambos |
+| El catálogo sigue igual tras los intentos | 9 obras |
+
+**El script de retirada no se ha ejecutado**, ni hace falta.
+
+**Un hallazgo técnico durante la verificación:** la API rechazaba la consulta encadenada con un error 300. No era un fallo de los datos, sino de ambigüedad: `editions` apunta **dos veces** a `publishers` (editorial y sello) y `publication_contents` **dos veces** a `publications` (publicación y publicación de origen), así que hay que nombrar la clave ajena. La app no se ve afectada, porque su consulta no encadena esas tablas, pero **cualquier pantalla futura que muestre la edición tendrá que nombrarlas**. Queda recogido en el verificador.
 
 ## 9. Cómo se completa DATA-02B1 sin cómics ficticios
 
@@ -312,13 +340,31 @@ El objetivo no cambia: que una persona guarde una lectura desde Android y la rec
 
 | Paso | Quién | Qué |
 |---|---|---|
-| 1 | **Tú** | Autorizas la primera importación: las ocho obras, o las que elijas |
-| 2 | Yo | Importo y compruebo que `tintomo-dev` tiene exactamente esas obras |
-| 3 | **Tú** | Añades en `tintomo-dev` las direcciones de retorno de Auth: `comicapp://**` y la de Expo Go |
-| 4 | **Tú** | Pones la URL y la clave publicable de `tintomo-dev` en el archivo de entorno |
+| 1 | **Tú** | ~~Autorizar la primera importación~~ **Hecho el 2026-11-14** |
+| 2 | Yo | ~~Importar y comprobar~~ **Hecho:** nueve obras en `tintomo-dev`, verificadas por la API pública |
+| 3 | **Tú** | Añadir las dos direcciones de retorno de Auth. **Pendiente** |
+| 4 | **Tú** | Poner la URL y la clave publicable en `mobile/.env.local.tintomo-dev`. **Pendiente** |
 | 5 | Yo | `npm run app-env:usar dev` y comprobar que la app apunta a `tintomo-dev` |
 | 6 | Yo | **La prueba real en Android**, en este orden exacto |
 | 7 | Yo | Documento resultados reales y preparo el commit |
+
+### Cómo rellenar el archivo de entorno
+
+En el panel de `tintomo-dev`, **Project Settings → Data API**, copia dos valores:
+
+- **Project URL**, con la forma `https://mvaqaojtqvacdaxcahys.supabase.co`.
+- En **API Keys**, la que empieza por **`sb_publishable_`**.
+
+Ponlos en `mobile/.env.local.tintomo-dev`, que ya existe y está vacío:
+
+```
+EXPO_PUBLIC_SUPABASE_URL=https://mvaqaojtqvacdaxcahys.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
+```
+
+**No copies la que empieza por `sb_secret_`.** Esa salta las políticas de seguridad y no puede estar en la app; el selector se niega a copiarla y el propio cliente la rechazaría. Tampoco la saco yo de `tools/db-check/.env.remote`: ese archivo es administrativo y no se copia a la app.
+
+Después, `npm run app-env:usar dev` en `tools/db-check` comprueba y activa. Si el archivo apuntara a otro proyecto o llevara una clave secreta, **no copia nada**.
 
 ### La prueba real, paso a paso
 
@@ -338,20 +384,38 @@ Si algo falla, me detengo y te lo cuento antes de corregir.
 
 **El catálogo ficticio de `supabase/dev-data/` se mantiene, pero solo para local.** No se aplicará a `tintomo-dev`. El importador tiene un freno que **se niega a ejecutarse** si esas dos obras están publicadas en la base de destino.
 
-### Lo que tienes que hacer en el panel de Supabase
+### Las direcciones de retorno exactas
 
-**No he tocado nada de Auth en `tintomo-dev`, y no lo haré sin que me lo digas.** Estos son los pasos, con el nombre exacto de cada pantalla:
+**No he tocado nada de Auth en `tintomo-dev`, y no lo haré sin que me lo digas.**
 
-1. Abre el proyecto **`tintomo-dev`** y comprueba arriba que es ese, no otro.
-2. Ve a **Authentication → URL Configuration**.
-3. En **Redirect URLs**, pulsa *Add URL* y añade estas dos:
-   - `comicapp://**` — para la app compilada.
-   - `exp://127.0.0.1:8082/**` — para Expo Go con el emulador, que es como se probó en local.
-4. Si pruebas con un móvil físico en la misma red, añade además `exp://192.168.1.48:8081/**`, con la dirección y el puerto que muestre Expo al arrancar. La dirección de este equipo hoy es `192.168.1.48`.
-5. **No cambies el Site URL**, ni desactives la confirmación de correo, ni toques los proveedores sociales.
-6. Dime cuándo está hecho y lo compruebo mandando un correo de prueba y leyendo a dónde apunta su enlace.
+**La dirección que genera la app** sale de `authRedirectUrl()`, en `mobile/src/state/auth.tsx`: en Expo Go construye `exp://<servidor de Expo>/--/auth/callback`, y en una compilación propia, `comicapp://auth/callback`.
 
-**Por qué hacen falta:** Supabase solo redirige a direcciones de esa lista. Si falta la de Expo Go, el enlace del correo lleva al Site URL y la app no recibe la sesión.
+Con el emulador y el reenvío de puertos que ya está activo, el servidor de Expo es `127.0.0.1:8082`, así que la dirección exacta es:
+
+```
+exp://127.0.0.1:8082/--/auth/callback
+```
+
+**Añade estas dos en el panel, sin comodines más amplios:**
+
+| Dirección | Para qué |
+|---|---|
+| `exp://127.0.0.1:8082/--/auth/callback` | Expo Go con el emulador. Es la que hace falta ahora |
+| `comicapp://auth/callback` | La app compilada. Aún sin probar, pero conviene tenerla |
+
+Son direcciones exactas, no patrones: no hace falta ningún `**`.
+
+**Los pasos:**
+1. Abre **`tintomo-dev`** y comprueba arriba que es ese proyecto.
+2. **Authentication → URL Configuration**.
+3. En **Redirect URLs**, *Add URL*, y añade las dos de la tabla.
+4. **No cambies el Site URL**, no desactives la confirmación de correo y no toques los proveedores sociales.
+
+Si algún día pruebas con un móvil físico, la dirección cambia al puerto y la IP que muestre Expo al arrancar, por ejemplo `exp://192.168.1.48:8081/--/auth/callback`.
+
+**Por qué hacen falta:** Supabase solo redirige a direcciones de esa lista. Si falta la de Expo Go, el enlace del correo lleva al Site URL y la app nunca recibe la sesión.
+
+**Sobre las plantillas de correo:** el proyecto **no tiene ninguna personalizada**, ni en local ni en remoto, así que usa las de serie. Esas plantillas construyen el enlace con `{{ .ConfirmationURL }}`, que incorpora el `redirect_to` que manda la app **siempre que esté en la lista de direcciones permitidas**; si no lo está, Supabase lo sustituye por el Site URL. Es exactamente lo que se observó en local: el enlace del correo llevaba a `exp://127.0.0.1:8082/--/auth/callback` y la app recibía la sesión. En `tintomo-dev` lo comprobaré leyendo el enlace del primer correo real.
 
 ### Correo de Supabase Cloud
 

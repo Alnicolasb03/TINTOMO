@@ -2,6 +2,32 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-14 (tarde) — Primera importación real en `tintomo-dev`
+
+Autorizada por producto. **Primera escritura de catálogo en la nube.**
+
+### Hecho
+- **Tarifas de DILVE corregidas.** La cifra existe: `web.dilve.es/tarifas/` publica **3.600 € al año por explotación comercial de datos**, 400 € para otros con ánimo de lucro y «consultar» para desarrolladores. La revisión anterior no miró esa página. **No se sabe cuál nos corresponde.**
+- **Nueve obras importadas en `tintomo-dev`**, en una transacción, con su serie, publicación, edición e ISBN.
+- **`tools/db-check/src/api/check-catalog.ts`:** verificador del catálogo por la API pública, con la clave publicable y sin sesión. `npm run catalog-check` y `catalog-check:remote`.
+- **Direcciones de retorno identificadas**, exactas y sin comodines.
+
+### Comprobado
+- **Antes:** Git limpio, destino `tintomo-dev`, 11 migraciones iguales, catálogo vacío, lote de nueve, 196 UUID v5 únicos, sin sinopsis ni cubiertas, sin tablas de personas.
+- **Después:** 9 obras, 9 series, 9 publicaciones, 9 ediciones, 9 ISBN, 13 personas, 86 procedencias. **0 perfiles, 0 lecturas, 0 cuentas.**
+- **Idempotencia en la nube:** el SQL se ejecutó dos veces y los recuentos no cambiaron.
+- **API pública: 10 OK, 0 fallos.** Las nueve se ven sin sesión; un anónimo no puede crear, cambiar ni borrar (401, 42501); no se ve ningún perfil ni lectura.
+- Importador 29 de 29, `db-check` 83 de 83, app 143 de 143, tipos y lint limpios.
+
+### Cuidado
+- **El recorrido en Android no se ha hecho**, así que **DATA-02B1 no está superado**. Faltan dos acciones de producto: las direcciones de retorno en Auth y la clave publicable en `mobile/.env.local.tintomo-dev`.
+- **Expo Doctor ha bajado a 19 de 20:** `expo` 58.0.25 y `expo-sqlite` 58.0.17, publicados después de nuestros parches. No es una regresión.
+- **PostgREST exige nombrar la clave ajena** al encadenar `editions` con `publishers` (editorial y sello) y `publications` con `publication_contents`. La app no se ve afectada hoy, pero cualquier pantalla futura de edición sí.
+- El script de retirada **no se ha ejecutado**.
+
+### Siguiente decisión
+- Producto añade las dos direcciones de retorno y la clave publicable; después, el recorrido en Android y las pruebas de privacidad entre cuentas.
+
 ## Sesión 2026-11-14 — CAT-02B: nueve obras listas para `tintomo-dev`
 
 Ajustes pedidos por producto antes de importar. Sin escribir nada en Supabase Cloud.

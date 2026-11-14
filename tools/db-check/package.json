@@ -12,6 +12,8 @@
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "api-check": "node --env-file-if-exists=.env.local --import tsx src/api/check-api.ts",
     "api-check:remote": "node --env-file=.env.remote --import tsx src/api/check-api.ts",
+    "catalog-check": "node --env-file-if-exists=.env.local --import tsx src/api/check-catalog.ts",
+    "catalog-check:remote": "node --env-file=.env.remote --import tsx src/api/check-catalog.ts",
     "app-env": "tsx src/api/app-env.ts",
     "app-env:usar": "tsx src/api/app-env.ts usar"
   },

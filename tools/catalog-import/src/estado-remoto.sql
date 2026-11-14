@@ -1,0 +1,20 @@
+-- Fotografía del catálogo y de los datos de personas. Solo lee.
+select
+  (select count(*) from public.works) as obras,
+  (select count(*) from public.works where is_fictional_demo) as obras_demo,
+  (select count(*) from public.series) as series,
+  (select count(*) from public.publications) as publicaciones,
+  (select count(*) from public.editions) as ediciones,
+  (select count(*) from public.edition_identifiers) as identificadores,
+  (select count(*) from public.people) as personas,
+  (select count(*) from public.publishers) as editoriales,
+  (select count(*) from public.external_ids) as ids_externos,
+  (select count(*) from public.field_provenance) as procedencias,
+  (select count(*) from public.cover_assets) as cubiertas,
+  (select count(*) from public.profiles) as perfiles,
+  (select count(*) from public.reading_logs) as lecturas,
+  (select count(*) from public.copies) as ejemplares,
+  (select count(*) from public.reviews) as resenas,
+  (select count(*) from public.lists) as listas,
+  (select count(*) from public.wishlist_entries) as deseados,
+  (select count(*) from auth.users) as cuentas;
