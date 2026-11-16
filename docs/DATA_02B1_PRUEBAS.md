@@ -214,6 +214,35 @@ Se comprueba que todo lo pulsable tiene nombre, que nada se sale de la pantalla 
 
 **Aviso para la próxima vez:** tras actualizar, la app falló al arrancar con «Cannot find native module 'ExpoSQLite'». **No era la actualización, era la caché de Metro.** Arrancando con `npx expo start -c` volvió a funcionar. Conviene limpiar siempre la caché después de tocar dependencias.
 
+## 9. Por qué se perdió la sesión
+
+**La causa es del emulador, no de la app.** Lo que se comprobó:
+
+| Comprobación | Resultado |
+|---|---|
+| ¿Se borraron datos o se reinstaló algo? | **No.** No se ejecutó `wipe-data`, ni se desinstaló Expo Go, ni se limpió su almacenamiento |
+| ¿Cambió la configuración de la app? | **No.** `persistSession: true`, almacenamiento `localStorage` de expo-sqlite, clave fija `tintomo-auth` y renovación automática. Sin cambios desde DATA-02B1 |
+| ¿Cambió el almacenamiento? | **No.** La clave y el almacén son los mismos |
+| **Cómo se arrancó el emulador** | **Aquí está el problema.** El AVD tiene **arranque rápido** activado (`fastboot.forceFastBoot=yes`), que guarda y restaura el estado del dispositivo. Se arrancó con **`-no-snapshot-save`**, que **descarta ese estado al salir**. Además, el emulador se cerró solo: lo que no se hubiera volcado a disco se perdió con él |
+
+**Qué se ha hecho:** el emulador se ha vuelto a arrancar **sin `-no-snapshot-save`**, para que guarde su estado como haría un móvil normal. No se borró nada.
+
+**Lo que queda por hacer, y necesita que entres tú:** la prueba controlada de persistencia. Son tres pasos, en orden:
+
+1. **Cerrar la app del todo** (`force-stop`) y reabrirla: la sesión debe seguir.
+2. **Reiniciar el emulador entero**, sin borrar datos, y reabrir: la sesión debe seguir.
+3. Comprobar que la lectura de Berserk sigue ahí.
+
+**No se puede hacer sin una sesión**, y la contraseña es tuya. Hasta entonces, **la persistencia tras reiniciar el dispositivo queda sin verificar** en la nube. Sí está verificada la persistencia tras cerrar y reabrir la app, probada el 2026-11-16 antes de todo esto.
+
+**Si tras el reinicio la sesión se perdiera otra vez**, entonces sí habría un fallo real que corregir, y el sitio donde mirar sería el almacenamiento de expo-sqlite dentro de Expo Go.
+
+## 10. Advertencia al quitar una lectura
+
+Quitar una obra **borra todas sus lecturas, relecturas incluidas**, porque el borrado filtra por cuenta y obra, no por registro. El texto de confirmación lo dice ahora con todas las letras, y añade que **no se puede deshacer**:
+
+> Se borrarán todas tus lecturas de esta obra, incluidas las relecturas, con su progreso. No se puede deshacer. No toca tus ejemplares, tus favoritos ni tus deseados.
+
 ## 7. Dos cosas que conviene saber
 
 **Una lectura de Maus que no estaba prevista.** Al tomar la captura del catálogo pulsé Maus, y esa pantalla **guardaba en cuanto se pulsaba**: creó una lectura «Pendiente de leer» en la cuenta de producto. **Ya no puede volver a pasar**, porque ahora hace falta confirmar. La fila sigue ahí: producto se reserva la decisión de quitarla, y ahora puede hacerlo desde la app.

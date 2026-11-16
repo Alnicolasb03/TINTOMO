@@ -133,7 +133,7 @@ export const es = {
     removeAction: 'Quitar de Mis lecturas',
     removeConfirmTitle: '¿Quitar esta lectura?',
     removeConfirmHint:
-      'Se borrará tu registro de lectura y su progreso. No toca tus ejemplares, tus favoritos ni tus deseados.',
+      'Se borrarán todas tus lecturas de esta obra, incluidas las relecturas, con su progreso. No se puede deshacer. No toca tus ejemplares, tus favoritos ni tus deseados.',
     removeConfirm: 'Sí, quitarla',
     removeCancel: 'No, dejarla',
     removing: 'Quitando…',

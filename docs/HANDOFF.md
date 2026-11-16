@@ -2,6 +2,22 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-16 (noche) — Validación final de DATA-02B1
+
+### Hecho
+- **Investigada la pérdida de sesión.** No hubo borrado de datos, ni reinstalación, ni cambio de configuración ni de almacenamiento. La causa es el arranque del emulador: el AVD usa **arranque rápido** (`fastboot.forceFastBoot=yes`) y se lanzó con **`-no-snapshot-save`**, que descarta el estado al salir; además el emulador se cerró solo. Ya se arranca sin esa opción.
+- **El aviso al quitar una lectura dice ahora** que se borran **todas las lecturas de esa obra, relecturas incluidas**, y que **no se puede deshacer**.
+- **`docs/DATA_02B1_TALKBACK.md`:** guion de la prueba manual, pantalla por pantalla, con cómo encender TalkBack en el emulador y qué escuchar. TalkBack está instalado en la imagen.
+
+### Comprobado
+- Configuración de Auth revisada: `persistSession: true`, almacenamiento `localStorage` de expo-sqlite, clave fija `tintomo-auth`, renovación automática pausada en segundo plano. Sin cambios.
+- Jest 146 de 146, tipos y lint limpios tras el cambio de texto.
+
+### Pendiente, necesita a producto
+- **Entrar en la app** desde el emulador: la contraseña es suya.
+- Después: prueba controlada de persistencia (cerrar del todo, reiniciar el emulador sin borrar datos, reabrir) y **prueba manual de Maus**, que él quiere hacer en persona.
+- **Maus sigue en la cuenta**, sin tocar.
+
 ## Sesión 2026-11-16 (tarde) — Cierre de calidad de DATA-02B1
 
 ### Hecho
