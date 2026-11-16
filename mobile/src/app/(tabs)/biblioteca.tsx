@@ -208,8 +208,11 @@ export default function LibraryScreen() {
   // Con texto ampliado, la explicación va al final: así las obras aparecen antes.
   const hintFirst = textLevel === 'normal';
 
+  // Con Supabase configurado, el catálogo es real y Mis lecturas son de la
+  // cuenta: la etiqueta general de demostración sería falsa. Las vistas que
+  // siguen con datos ficticios lo dicen con su propio aviso.
   return (
-    <NScreen title={strings.library.title}>
+    <NScreen title={strings.library.title} demo={!isSupabaseConfigured}>
       <View style={styles.head}>
         <NTabs options={VIEWS} value={view} onChange={setView} layout={textLevel === 'normal' ? 'fill' : 'wrap'} />
         {hintFirst ? <NText variant="meta">{HINTS[view]}</NText> : null}

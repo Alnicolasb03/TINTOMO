@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-14.
+Actualizado: 2026-11-16.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -32,7 +32,7 @@ Actualizado: 2026-11-14.
 - [x] DATA-02A en `tintomo-dev`, verificador por API: 47 OK, 0 fallos; claves inválidas rechazadas con 401; usuarios de prueba borrados.
 - [x] Migración 1100 (`follow_counts` con privilegios mínimos) aplicada en `tintomo-dev`: 11 migraciones en el historial y Security Advisor sin avisos de seguridad.
 - [x] DATA-02B1 con Supabase local: acceso con correo y contraseña, confirmación y recuperación por enlace, sesión persistente y caducada, y Mis lecturas persistente. Probado en el emulador. Detalle en `docs/DATA_02B1_*.md`.
-- [ ] DATA-02B1 en `tintomo-dev`: **el catálogo real ya está**; faltan las dos direcciones de retorno de Auth y la clave publicable en el archivo de entorno, ambas acciones de producto, y después el recorrido en Android. **No se declara superado hasta eso.** El catálogo ficticio **ya no se usará en `tintomo-dev`**, por decisión de producto del 2026-11-13.
+- [x] **DATA-02B1 SUPERADO en `tintomo-dev`**, el 2026-11-16: registro con correo real, confirmación por enlace, sesión, catálogo real, Berserk añadido con progreso y persistencia tras cerrar la app, verificado en la base. Aislamiento 62 de 62, catálogo por API pública 10 de 10, accesibilidad 72 de 72 en seis tamaños.
 - [x] CAT-02A: condiciones de uso de once fuentes, consultadas el 2026-11-13, con correcciones a CAT-01. Detalle en `docs/CAT_02A_FUENTES.md`. Ninguna cubre ediciones españolas con licencia clara; DILVE sigue sin contrato a la vista.
 - [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
 - [x] **Primera importación real en `tintomo-dev`**, el 2026-11-14: nueve obras con su serie, publicación, edición e ISBN. Idempotente, verificada por la API pública (10 comprobaciones, 0 fallos) y sin tocar ningún dato de personas.
@@ -52,10 +52,12 @@ Actualizado: 2026-11-14.
 - **UI-02B3: SUPERADO** en emulador con Expo Go, a 360 y 411 dp reales y texto al 100 %, 130 % y 200 %, con imágenes, sin imágenes y con fallo de carga. Salvedades: cubiertas en estado de boceto, TalkBack, móvil físico e iOS sin probar. Fusionado en `main` por fast-forward (`3f9f53c`). Capturas en `docs/capturas/ui-02b3/`.
 - **PRODUCT-03: SUPERADO** como clasificación y modelo de datos, con la interfaz adaptada a Cómics y Manga. Pendientes de interfaz: accesos destacados y filtros por demografía o género.
 - **DATA-01: PARCIAL.** Migraciones, RLS y 52 pruebas superadas en PostgreSQL 18.6 (PGlite) con una imitación de Supabase. Falta aplicarlas y repetir las pruebas en Supabase real. Fusionado en `main` por fast-forward (`8c967c1`).
-- **DATA-02B1: PARCIAL.**
-  - Superado contra Supabase local en el emulador: 10 recorridos obligatorios, recuperación y caducidad; 6 tamaños con 16 de 16; navegación sin fallos.
+- **DATA-02B1: SUPERADO** el 2026-11-16.
+  - **Contra `tintomo-dev`:** registro con correo real, confirmación por enlace, sesión, catálogo real de nueve obras, Berserk «Leyendo» con tomo 3 de 42, persistencia tras cerrar la app del todo, y fila verificada en la base.
+  - Aislamiento entre cuentas: **62 de 62**. Catálogo por API pública: **10 de 10**. Accesibilidad con cuenta real: **72 de 72** en seis tamaños.
+  - Antes, contra Supabase local: 10 recorridos obligatorios, recuperación y caducidad; 6 tamaños con 16 de 16; navegación sin fallos.
   - Jest: 143 de 143.
-  - Sin probar contra `tintomo-dev`, porque no tiene catálogo ni direcciones de retorno, y ambas cosas necesitan autorización.
+  - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; TalkBack, iOS, móvil físico y compilación nativa siguen sin probar.
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.

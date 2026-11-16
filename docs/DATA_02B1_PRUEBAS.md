@@ -1,6 +1,6 @@
 # DATA-02B1 — Pruebas
 
-Actualizado: 2026-11-12. Registro completo en `docs/capturas/data-02b1/recorrido-emulador.txt`, con capturas en `recorrido/` y `tamanos/`.
+Actualizado: 2026-11-16. Registro del recorrido local en `docs/capturas/data-02b1/recorrido-emulador.txt`, con capturas en `recorrido/` y `tamanos/`. Lo probado contra la nube está en `nube/`.
 
 ## 1. Dónde se ha probado cada cosa
 
@@ -8,7 +8,7 @@ Actualizado: 2026-11-12. Registro completo en `docs/capturas/data-02b1/recorrido
 |---|---|
 | **Supabase local** (Docker, PostgreSQL 17.11) con el emulador Pixel_7, Android 16 y Expo Go | Todo el recorrido: registro, confirmación por correo, entrada, cierre de sesión, recuperación, caducidad, lecturas, persistencia, privacidad, sin conexión, sin catálogo y tamaños |
 | **Jest** | Errores, enlaces del correo, control de claves, repositorio con cliente simulado y estados de la interfaz |
-| **`tintomo-dev`** (Supabase en la nube) | **Nada en esta fase.** No tiene obras publicadas, no se han añadido sus direcciones de retorno y la app no se ha apuntado a él. Ver §5 |
+| **`tintomo-dev`** (Supabase en la nube), con el mismo emulador y Expo Go | **El recorrido completo, el 2026-11-16:** registro y confirmación por correo real, entrada, catálogo real de nueve obras, añadir Berserk, estado y progreso, persistencia tras cerrar la app, y aislamiento entre cuentas. Ver §6 |
 
 ## 2. Pruebas automáticas
 
@@ -83,12 +83,79 @@ Las 35 pruebas nuevas cubren:
 - `adb shell` corta las URL en el `&`, así que se repitió con comillas;
 - la primera expectativa de privacidad no admitía lecturas públicas legítimas, así que se precisó a «solo lecturas `public`».
 
+## 6. El recorrido contra `tintomo-dev`, el 2026-11-16
+
+Emulador Pixel_7 con Android 16 y Expo Go 58.0.5, apuntando a `tintomo-dev` con la clave publicable. Capturas en `docs/capturas/data-02b1/nube/`.
+
+### El recorrido que pidió producto
+
+| # | Paso | Resultado |
+|---|---|---|
+| 1 | Registrar una cuenta | **OK.** Producto se registró desde el emulador con su propia dirección. Ni la contraseña ni el enlace del correo pasaron por mí |
+| 2 | Confirmar la dirección | **OK**, y comprobado en la base: `email_confirmed_at` tiene valor |
+| 3 | Iniciar sesión en Android | **OK.** Con la confirmación activa, el registro no devuelve sesión: **la sesión la estableció el enlace del correo**, y la base lo confirma con `last_sign_in_at` |
+| 4 | Abrir Berserk desde el catálogo real | **OK.** «Añadir una lectura» lista las **nueve obras reales** con su título y autoría en español |
+| 5 | Añadirlo a Mis lecturas | **OK**, «Guardado en tu cuenta» |
+| 6 | Marcarlo «Leyendo» y poner progreso | **OK**, tomo 3 de 42 |
+| 7 | Cerrar la aplicación por completo | **OK**, con `force-stop`, no segundo plano |
+| 8 | Reabrir y recuperar sesión y lectura | **OK.** Sigue la sesión, y Berserk aparece «Leyendo · Tomo 3 de 42» |
+| 9 | Verificar los datos en Supabase Cloud | **OK.** La fila existe con `status = reading`, `progress_unit = volume`, 3 de 42, `visibility = private`, `read_number = 1`, perfil `lector_…` **privado** |
+| 10 | Que otra cuenta no pueda consultar ni modificar esa lectura | **OK**, con el verificador de permisos: **62 comprobaciones, 0 fallos** |
+
+### Aislamiento entre cuentas
+
+`npm run api-check:remote` sobre `tintomo-dev`, que crea dos cuentas de prueba con la clave administrativa, comprueba y las borra. **No hace falta ninguna persona más.**
+
+| Comprobación | Resultado |
+|---|---|
+| B no ve la lectura privada de A | 0 filas |
+| B edita la lectura de A | 0 filas: el filtro de RLS no deja tocarla |
+| B registra una lectura a nombre de A | **403**, código 42501 |
+| B no ve los deseos ni la colección privada de A | 0 filas |
+| Un usuario con sesión escribe en el catálogo | **403**: el catálogo es de solo lectura |
+| El esquema `private` no se expone, ni sus funciones | 406 y 404 |
+| Bloqueos, seguimiento y recuentos | Correctos en los 8 casos |
+| **Total** | **62 OK, 0 fallos** |
+
+Después del verificador, la base volvió a quedar con **una sola cuenta y un solo perfil**: los de producto. Las cuentas de prueba se borraron.
+
+### El catálogo por la API pública
+
+`npm run catalog-check:remote`, con la clave publicable y sin sesión: **10 OK, 0 fallos**. Las nueve obras se ven, la cadena hasta el ISBN se lee entera, y quien no tiene sesión no puede crear, cambiar ni borrar nada.
+
+### Accesibilidad, con la cuenta real
+
+Las cuatro pantallas con cuenta —Mis lecturas, Añadir una lectura, Editar lectura y Tu cuenta— en las seis combinaciones de 360 y 411 dp con el texto al 100, 130 y 200 %.
+
+| Comprobación | Resultado |
+|---|---|
+| Todo lo pulsable tiene nombre accesible | **24 de 24** |
+| Nada pulsable se sale de la pantalla | **24 de 24** |
+| Todo lo pulsable mide 40 dp de alto o más | **24 de 24** |
+| **Total** | **72 comprobaciones, 0 fallos** |
+
+Registro por combinación en `docs/capturas/data-02b1/nube/acc-*.txt`.
+
+**Tres avisos iniciales eran del verificador, no de la app**, y se corrigieron antes de dar nada por bueno:
+- medía envoltorios interiores en vez del elemento que se pulsa;
+- daba por pequeño lo que el desplazamiento recorta, arriba, abajo o de lado;
+- medía el ancho de los filtros, que va en una tira horizontal y por eso varía.
+
+Los chips miden **40 dp de alto con 4 dp de margen táctil arriba y abajo**, es decir 48 dp reales. `uiautomator` no ve ese margen, así que se mide contra 40 y se deja dicho.
+
+### Lo que se cambió en la app
+
+**Se quitó de Biblioteca la etiqueta «DEMO · Datos ficticios, sin conexión a catálogo real».** Con Supabase configurado era falsa: el catálogo es real y Mis lecturas son de la cuenta. Las vistas que siguen con datos ficticios —Mi colección y Deseados— lo dicen con su propio aviso, y la etiqueta sigue en las pantallas que siguen siendo demostración. Biblioteca nocturna no se ha tocado.
+
 ## 5. Lo que NO se ha probado
 
-- **Nada contra `tintomo-dev`.** Faltan:
-  - el catálogo de prueba, pendiente de autorización;
-  - sus direcciones de retorno en Auth, pendientes de autorización;
-  - un archivo `mobile/.env.local` apuntando a él, con su clave publicable.
-- **TalkBack manual, iOS, móvil físico** y compilación nativa (*dev build* o producción). El retorno `comicapp://auth/callback` solo se ha razonado, no probado.
-- **Recibir el correo en una bandeja real:** en local se usa Mailpit.
+- **Contra `tintomo-dev`, lo que falta:** cierre de sesión, recuperación de contraseña, sesión caducada, sin conexión y catálogo vacío. **Todo eso sí se probó contra Supabase local** (§3), y el código es el mismo; pero no se ha repetido en la nube.
+- **TalkBack manual, iOS, móvil físico** y compilación nativa (*dev build* o producción). El retorno `comicapp://auth/callback` sigue solo razonado: en la nube se usó el de Expo Go.
+- **El correo en una bandeja real sí se ha probado ya** en `tintomo-dev`. Pero el servicio de Supabase por defecto es de desarrollo: tiene un límite bajo de envíos y solo llega a direcciones del equipo del proyecto.
 - **Caducidad con la app sin conexión:** si el token caduca y no hay red al arrancar, la app lo trata como sesión no válida y pide volver a entrar.
+
+## 7. Dos cosas que conviene saber
+
+**Una lectura de Maus que no estaba prevista.** Al tomar la captura del catálogo pulsé Maus, y esa pantalla **guarda en cuanto se pulsa**: creó una lectura «Pendiente de leer» en la cuenta de producto. Es el comportamiento diseñado, no un fallo, pero la fila está ahí y no la he borrado: es de producto y no hay forma de borrarla desde la app.
+
+**De ahí sale una observación de diseño:** en «Añadir una lectura», un toque crea el registro sin confirmación ni forma de deshacerlo desde la app. No se ha cambiado nada, porque sería rediseñar la pantalla.

@@ -2,6 +2,30 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-16 — DATA-02B1 superado contra `tintomo-dev`
+
+### Hecho
+- **Los scripts `app-env` también en `mobile/package.json`**, delegando en `tools/db-check`: antes solo existían allí y desde `mobile` daban «Missing script».
+- **Biblioteca ya no muestra la etiqueta general de demostración** cuando Supabase está configurado. Mi colección y Deseados conservan su aviso propio.
+- **Recorrido completo contra la nube**, con la cuenta real de producto, que se registró y confirmó él mismo desde el emulador.
+- **`check-catalog`** ya nombra las claves ajenas en las consultas encadenadas.
+
+### Comprobado
+- **El recorrido de los diez pasos:** registro, confirmación, sesión, catálogo real, Berserk añadido, «Leyendo» con tomo 3 de 42, cierre con `force-stop`, reapertura con sesión y lectura intactas, fila verificada en la base, y aislamiento entre cuentas.
+- **Aislamiento: 62 de 62** con `api-check:remote`, que crea dos cuentas de prueba y las borra. Al terminar quedó una sola cuenta: la de producto.
+- **Catálogo por API pública: 10 de 10.** **Accesibilidad: 72 de 72** en seis tamaños.
+- App 143 de 143, `db-check` 83 de 83, `catalog-import` 29 de 29, `catalog-audit` 53 de 53; tipos y lint limpios.
+
+### Cuidado
+- **Hay una lectura de Maus** en la cuenta de producto que creé sin querer al tomar una captura: la pantalla de añadir guarda al primer toque. No la he borrado porque es suya y la app no permite borrar lecturas.
+- **Expo Doctor sigue en 19 de 20:** `expo` 58.0.25 y `expo-sqlite` 58.0.17 están publicados. No es una regresión.
+- El verificador de accesibilidad mide **altura**, no ancho: los filtros van en una tira horizontal. Y los chips son de 40 dp con 4 dp de margen táctil, 48 reales, que `uiautomator` no ve.
+
+### Siguiente decisión
+- Si se repiten en la nube los recorridos que solo se probaron en local.
+- Si se borra la lectura de Maus.
+- Si se aplican los dos parches del SDK 58.
+
 ## Sesión 2026-11-14 (tarde) — Primera importación real en `tintomo-dev`
 
 Autorizada por producto. **Primera escritura de catálogo en la nube.**
