@@ -13,10 +13,16 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 - Configuración de Auth revisada: `persistSession: true`, almacenamiento `localStorage` de expo-sqlite, clave fija `tintomo-auth`, renovación automática pausada en segundo plano. Sin cambios.
 - Jest 146 de 146, tipos y lint limpios tras el cambio de texto.
 
+### Persistencia, comprobada tras entrar producto
+- **A, cerrar la aplicación** (`force-stop`, proceso 11506 desaparecido) y reabrir: **sesión y lectura intactas**.
+- **B, reiniciar el dispositivo** (`adb reboot`, sin `wipe-data`; tiempo encendido de 2 h 26 min a 0): **sesión y lecturas intactas**.
+- En la nube no cambió nada: Berserk `reading` 3 de 42 y Maus `pending`, las dos privadas.
+- **No hay fallo de persistencia.** Lo del día anterior fue `-no-snapshot-save` con arranque rápido activado.
+
 ### Pendiente, necesita a producto
-- **Entrar en la app** desde el emulador: la contraseña es suya.
-- Después: prueba controlada de persistencia (cerrar del todo, reiniciar el emulador sin borrar datos, reabrir) y **prueba manual de Maus**, que él quiere hacer en persona.
+- **Prueba manual de Maus**, que él quiere hacer en persona. La app queda abierta en esa lectura, con «Quitar de Mis lecturas» a la vista.
 - **Maus sigue en la cuenta**, sin tocar.
+- Escuchar TalkBack con el guion de `docs/DATA_02B1_TALKBACK.md`.
 
 ## Sesión 2026-11-16 (tarde) — Cierre de calidad de DATA-02B1
 

@@ -227,15 +227,25 @@ Se comprueba que todo lo pulsable tiene nombre, que nada se sale de la pantalla 
 
 **Qué se ha hecho:** el emulador se ha vuelto a arrancar **sin `-no-snapshot-save`**, para que guarde su estado como haría un móvil normal. No se borró nada.
 
-**Lo que queda por hacer, y necesita que entres tú:** la prueba controlada de persistencia. Son tres pasos, en orden:
+### La prueba controlada, ejecutada el 2026-11-16
 
-1. **Cerrar la app del todo** (`force-stop`) y reabrirla: la sesión debe seguir.
-2. **Reiniciar el emulador entero**, sin borrar datos, y reabrir: la sesión debe seguir.
-3. Comprobar que la lectura de Berserk sigue ahí.
+Producto inició sesión desde el emulador y se hicieron **las dos pruebas por separado**, porque no son lo mismo: cerrar la aplicación no apaga el dispositivo.
 
-**No se puede hacer sin una sesión**, y la contraseña es tuya. Hasta entonces, **la persistencia tras reiniciar el dispositivo queda sin verificar** en la nube. Sí está verificada la persistencia tras cerrar y reabrir la app, probada el 2026-11-16 antes de todo esto.
+**Estado de partida:** sesión iniciada, dos lecturas (Berserk «Leyendo», tomo 3 de 42, y Maus «Pendiente de leer»), ambas privadas.
 
-**Si tras el reinicio la sesión se perdiera otra vez**, entonces sí habría un fallo real que corregir, y el sitio donde mirar sería el almacenamiento de expo-sqlite dentro de Expo Go.
+| | **A. Cerrar la aplicación** | **B. Reiniciar el dispositivo** |
+|---|---|---|
+| Qué se hizo | `am force-stop` de Expo Go | `adb reboot`, **sin `wipe-data`** |
+| Cómo se comprobó que ocurrió de verdad | El proceso existía (PID 11506) y después **no quedaba ninguno** | El tiempo encendido pasó de **2 h 26 min** a **0 min** |
+| ¿Sobrevive la sesión? | **Sí:** «Sesión iniciada como …» al reabrir | **Sí**, igual |
+| ¿Sobrevive la lectura? | **Sí:** «Berserk. Leyendo», tomo 3 de 42 | **Sí**, y también Maus |
+| Captura | `nube/07-tras-cerrar-la-app.png` | `nube/08-tras-reiniciar-el-dispositivo.png` |
+
+**En la nube, después de las dos:** Berserk sigue `reading`, 3 de 42, unidad `volume`, privada, lectura nº 1; Maus sigue `pending`, privada. Nada cambió.
+
+**Conclusión: no hay ningún problema de persistencia.** La sesión aguanta el cierre de la aplicación y el reinicio completo del dispositivo. Lo que falló el día anterior fue el arranque del emulador con `-no-snapshot-save`, y sin esa opción no se reproduce.
+
+**Para que no vuelva a pasar:** arrancar el emulador **sin `-no-snapshot-save`**. Con arranque rápido activado, esa opción tira el estado del dispositivo al salir.
 
 ## 10. Advertencia al quitar una lectura
 

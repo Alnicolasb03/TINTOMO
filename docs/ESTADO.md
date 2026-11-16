@@ -59,7 +59,7 @@ Actualizado: 2026-11-16.
   - Jest: 143 de 143.
   - **Cierre de calidad del 2026-11-16:** añadir pide confirmación expresa y ya no guarda al primer toque; se puede quitar una lectura con confirmación, usando solo la sesión del usuario; los filtros tienen 48 dp de zona táctil real, comprobada tocando el emulador.
   - Accesibilidad con las pantallas nuevas: **90 comprobaciones, 0 fallos** en seis tamaños. Expo Doctor **20 de 20**. Jest **146 de 146**.
-  - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; **la persistencia tras reiniciar el dispositivo está sin verificar**, porque la sesión se perdió al arrancar el emulador con `-no-snapshot-save` y rehacerla necesita la contraseña de producto; **TalkBack sigue sin escucharse a mano**, con el guion en `docs/DATA_02B1_TALKBACK.md`; iOS, móvil físico y compilación nativa siguen sin probar.
+  - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; **la persistencia está verificada en los dos casos**, cerrar la aplicación y reiniciar el dispositivo sin borrar datos; **TalkBack sigue sin escucharse a mano**, con el guion en `docs/DATA_02B1_TALKBACK.md`; iOS, móvil físico y compilación nativa siguen sin probar.
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.
