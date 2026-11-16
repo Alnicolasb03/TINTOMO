@@ -174,6 +174,8 @@ Técnicas, con consecuencias difíciles de revertir (detalle en `DATA_01_MODELO_
 - **Sesión caducada:** clave de almacenamiento fija (`tintomo-auth`) para distinguir «sesión caducada» de «sin sesión».
 - **Enlaces del correo:** en Expo Go se construyen con `Constants.expoGoConfig`, porque Expo Go del SDK 58 se presenta como `bare`. En compilaciones propias, `comicapp://auth/callback`.
 - **Perfil privado y genérico** (`lector_…`, «Lector») creado por la app antes de la primera lectura. El perfil público se decide en DATA-02B2.
+- **Añadir una lectura pide confirmación expresa:** tocar una obra en el catálogo no guarda nada. Y una lectura se puede quitar, con confirmación, usando solo la sesión del usuario. `delete_own` ya existía: no hizo falta migración.
+- **Los filtros tienen 48 dp de zona táctil y 40 dp de píldora visible.** El `hitSlop` no servía: dentro de una tira que se desplaza, Android no entrega los toques de fuera del padre. Comprobado en el emulador, no supuesto.
 - **Una escritura solo es un éxito si el servidor devuelve la fila.** Un `UPDATE` filtrado por RLS (cero filas) es un error de permisos.
 - **Catálogo de prueba de `tintomo-dev`** en `supabase/dev-data/`, fuera de migraciones y seed: dos obras marcadas `is_fictional_demo`, con identificadores fijos, aplicadas a mano y con autorización.
 - **Supabase local con confirmación de correo** y retornos `exp://127.0.0.1:8082/**` y `comicapp://**`, para probar los enlaces como en la nube.

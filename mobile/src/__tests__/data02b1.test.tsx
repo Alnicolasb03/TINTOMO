@@ -134,7 +134,7 @@ describe('repositorio de lecturas con Supabase', () => {
   function fakeClient(responses: { data: unknown; error: unknown }[]) {
     const calls: string[] = [];
     const builder: Record<string, unknown> = {};
-    for (const method of ['select', 'eq', 'order', 'limit', 'update', 'insert', 'in']) {
+    for (const method of ['select', 'eq', 'order', 'limit', 'update', 'insert', 'in', 'delete']) {
       builder[method] = (...args: unknown[]) => {
         calls.push(`${method}(${JSON.stringify(args[0] ?? '')})`);
         return builder;
@@ -206,6 +206,30 @@ describe('repositorio de lecturas con Supabase', () => {
     const logs = await createSupabaseReadings(client).myReadingLogs();
     expect(logs).toHaveLength(1);
     expect(logs[0]?.id).toBe('r2');
+  });
+
+  it('quitar una lectura borra solo las propias de esa obra, con la sesión del usuario', async () => {
+    const { client, calls } = fakeClient([{ data: [{ id: 'r1' }, { id: 'r2' }], error: null }]);
+    const quitadas = await createSupabaseReadings(client).removeReadingLogs('w1');
+    expect(quitadas).toBe(2);
+    // Filtra por la cuenta y por la obra: nunca borra lo de otra persona.
+    expect(calls).toContain('eq("user_id")');
+    expect(calls).toContain('eq("work_id")');
+    expect(calls).toContain('delete("")');
+  });
+
+  it('un borrado que RLS filtra (cero filas) no se da por hecho', async () => {
+    const { client } = fakeClient([{ data: [], error: null }]);
+    await expect(createSupabaseReadings(client).removeReadingLogs('w1')).rejects.toMatchObject({ kind: 'permission' });
+  });
+
+  it('quitar no toca ejemplares, favoritos, deseados ni listas', async () => {
+    const { client, calls } = fakeClient([{ data: [{ id: 'r1' }], error: null }]);
+    await createSupabaseReadings(client).removeReadingLogs('w1');
+    const texto = calls.join(' ');
+    for (const tabla of ['copies', 'favorite_works', 'wishlist_entries', 'list_items', 'reviews']) {
+      expect(texto).not.toContain(tabla);
+    }
   });
 });
 

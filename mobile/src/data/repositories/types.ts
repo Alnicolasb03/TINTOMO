@@ -33,6 +33,8 @@ export interface LibraryRepository {
   myCopies(): Promise<Copy[]>;
   myWishlist(): Promise<WishlistEntry[]>;
   saveReadingLog(input: ReadingLogInput): Promise<ReadingLog>;
+  /** Quita de la cuenta las lecturas de una obra. Devuelve cuántas se quitaron. */
+  removeReadingLogs(workId: string): Promise<number>;
   /** Lo que otra persona permite ver; el servidor filtra. */
   visibleCopiesOf(userId: string): Promise<Copy[]>;
 }

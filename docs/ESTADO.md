@@ -57,7 +57,9 @@ Actualizado: 2026-11-16.
   - Aislamiento entre cuentas: **62 de 62**. Catálogo por API pública: **10 de 10**. Accesibilidad con cuenta real: **72 de 72** en seis tamaños.
   - Antes, contra Supabase local: 10 recorridos obligatorios, recuperación y caducidad; 6 tamaños con 16 de 16; navegación sin fallos.
   - Jest: 143 de 143.
-  - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; TalkBack, iOS, móvil físico y compilación nativa siguen sin probar.
+  - **Cierre de calidad del 2026-11-16:** añadir pide confirmación expresa y ya no guarda al primer toque; se puede quitar una lectura con confirmación, usando solo la sesión del usuario; los filtros tienen 48 dp de zona táctil real, comprobada tocando el emulador.
+  - Accesibilidad con las pantallas nuevas: **90 comprobaciones, 0 fallos** en seis tamaños. Expo Doctor **20 de 20**. Jest **146 de 146**.
+  - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; **TalkBack sigue sin escucharse a mano**; iOS, móvil físico y compilación nativa siguen sin probar.
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.
@@ -71,8 +73,8 @@ Actualizado: 2026-11-16.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 143 de 143 |
-| `mobile/` | `npx expo-doctor` | **19 de 20** el 2026-11-14: Expo ha publicado `expo` 58.0.25 y `expo-sqlite` 58.0.17, dos parches dentro del SDK 58. No es una regresión del proyecto; se aplican con `npx expo install --fix` cuando se autorice tocar las dependencias |
+| `mobile/` | `npm test` | 146 de 146 |
+| `mobile/` | `npx expo-doctor` | **20 de 20** el 2026-11-16, tras subir `expo` a 58.0.25 y `expo-sqlite` a 58.0.17 |
 | `mobile/` | Emulador con Supabase local (DATA-02B1) | 302 comprobaciones correctas; los 2 fallos reales se corrigieron y se repitieron. Véase `DATA_02B1_PRUEBAS.md` |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |
 | `mobile/` | Emulador Pixel_7, Android 16, Expo Go | Piloto DESIGN-03A en diez combinaciones, 285 comprobaciones sin fallos; véase `DESIGN_03_PILOTO.md` |

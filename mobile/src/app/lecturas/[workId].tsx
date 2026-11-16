@@ -34,7 +34,7 @@ export default function EditReadingScreen() {
   const router = useRouter();
   const { workId, nuevo } = useLocalSearchParams<{ workId: string; nuevo?: string }>();
   const { status: authStatus } = useAuth();
-  const { logs, works, phase, save } = useMyReadings();
+  const { logs, works, phase, save, remove } = useMyReadings();
   const log = logs.find((item) => item.workId === workId);
   const work = works.get(workId ?? '');
 
@@ -57,14 +57,24 @@ export default function EditReadingScreen() {
       </NScreen>
     );
   }
-  return <Editor key={log.id} log={log} title={work?.title ?? strings.readings.workUnavailable} fresh={nuevo === '1'} save={save} />;
+  return (
+    <Editor
+      key={log.id}
+      log={log}
+      title={work?.title ?? strings.readings.workUnavailable}
+      fresh={nuevo === '1'}
+      save={save}
+      remove={remove}
+    />
+  );
 }
 
-function Editor({ log, title, fresh, save }: {
+function Editor({ log, title, fresh, save, remove }: {
   log: ReadingLog;
   title: string;
   fresh: boolean;
   save: ReturnType<typeof useMyReadings>['save'];
+  remove: ReturnType<typeof useMyReadings>['remove'];
 }) {
   const [status, setStatus] = useState<ReadingStatus>(log.status);
   const [unit, setUnit] = useState<Unit>(log.progress?.unit ?? 'none');
@@ -72,6 +82,25 @@ function Editor({ log, title, fresh, save }: {
   const [total, setTotal] = useState(log.progress ? String(log.progress.total) : '');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: true } | { ok: false; kind: DataErrorKind | 'local' } | null>(fresh ? { ok: true } : null);
+  const [asking, setAsking] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [removeError, setRemoveError] = useState<DataErrorKind | null>(null);
+  const router = useRouter();
+
+  /** Solo vuelve a la lista si el servidor confirma que borró la lectura. */
+  const confirmRemove = async () => {
+    if (removing) return;
+    setRemoving(true);
+    setRemoveError(null);
+    const done = await remove(log.workId);
+    setRemoving(false);
+    if (done.ok) {
+      setAsking(false);
+      router.replace('/biblioteca');
+    } else {
+      setRemoveError(done.kind);
+    }
+  };
 
   const submit = async () => {
     let progress: ReadingProgress | null = null;
@@ -113,6 +142,35 @@ function Editor({ log, title, fresh, save }: {
       {result && !result.ok ? (
         <NNotice tone="error">{result.kind === 'local' ? strings.readings.progressInvalid : strings.errors[result.kind]}</NNotice>
       ) : null}
+      {/* Quitar la lectura pide confirmación aparte y no comparte el botón de guardar. */}
+      {asking ? (
+        <NSection title={strings.readings.removeConfirmTitle}>
+          <NText variant="meta">{strings.readings.removeConfirmHint}</NText>
+          <NButton
+            label={removing ? strings.readings.removing : strings.readings.removeConfirm}
+            busy={removing}
+            onPress={confirmRemove}
+          />
+          <NButton
+            label={strings.readings.removeCancel}
+            variant="secondary"
+            disabled={removing}
+            onPress={() => setAsking(false)}
+          />
+        </NSection>
+      ) : (
+        <NButton
+          label={strings.readings.removeAction}
+          variant="secondary"
+          disabled={busy || removing}
+          onPress={() => {
+            setResult(null);
+            setRemoveError(null);
+            setAsking(true);
+          }}
+        />
+      )}
+      {removeError ? <NNotice tone="error">{strings.errors[removeError]}</NNotice> : null}
     </NScreen>
   );
 }

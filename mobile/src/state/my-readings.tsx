@@ -18,6 +18,8 @@ type Phase = 'idle' | 'loading' | 'ready' | 'error';
 
 export type SaveResult = { ok: true; log: ReadingLog } | { ok: false; kind: DataErrorKind };
 
+export type RemoveResult = { ok: true; removed: number } | { ok: false; kind: DataErrorKind };
+
 interface Snapshot {
   owner: string;
   phase: 'loading' | 'ready' | 'error';
@@ -33,6 +35,7 @@ interface MyReadingsValue {
   works: ReadonlyMap<string, Work>;
   reload(): Promise<void>;
   save(input: ReadingLogInput): Promise<SaveResult>;
+  remove(workId: string): Promise<RemoveResult>;
   catalog(): Promise<{ ok: true; works: Work[] } | { ok: false; kind: DataErrorKind }>;
 }
 
@@ -110,6 +113,25 @@ export function MyReadingsProvider({ children }: { children: ReactNode }) {
     [owner, current, fail],
   );
 
+  /** Quita la lectura de la cuenta. Solo se da por hecha si el servidor borró filas. */
+  const remove = useCallback(
+    async (workId: string): Promise<RemoveResult> => {
+      if (!owner) return { ok: false, kind: 'expired' };
+      try {
+        const removed = await createSupabaseReadings(supabase()).removeReadingLogs(workId);
+        setSnapshot((previous) =>
+          previous && previous.owner === owner
+            ? { ...previous, logs: previous.logs.filter((log) => log.workId !== workId) }
+            : previous,
+        );
+        return { ok: true, removed };
+      } catch (caught) {
+        return { ok: false, kind: fail(classifyError(caught).kind) };
+      }
+    },
+    [owner, fail],
+  );
+
   const catalog = useCallback(async () => {
     try {
       return { ok: true as const, works: await createSupabaseCatalog(supabase()).listWorks() };
@@ -126,9 +148,10 @@ export function MyReadingsProvider({ children }: { children: ReactNode }) {
       works: current?.works ?? NO_WORKS,
       reload,
       save,
+      remove,
       catalog,
     }),
-    [owner, current, reload, save, catalog],
+    [owner, current, reload, save, remove, catalog],
   );
   return <MyReadingsContext.Provider value={value}>{children}</MyReadingsContext.Provider>;
 }

@@ -86,7 +86,7 @@ export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepos
   };
 }
 
-export function createSupabaseReadings(client: SupabaseClient): Pick<LibraryRepository, 'myReadingLogs' | 'saveReadingLog'> {
+export function createSupabaseReadings(client: SupabaseClient): Pick<LibraryRepository, 'myReadingLogs' | 'saveReadingLog' | 'removeReadingLogs'> {
   return {
     async myReadingLogs() {
       const userId = await currentUserId(client);
@@ -126,6 +126,23 @@ export function createSupabaseReadings(client: SupabaseClient): Pick<LibraryRepo
       // Sin fila devuelta, nada se guardó: RLS lo filtró. Nunca se informa de un éxito.
       if (!row) throw new DataError('permission', 'La lectura no se guardó');
       return readingLogFromRow(row);
+    },
+
+    /**
+     * Quita de la cuenta todas las lecturas de una obra, relecturas incluidas.
+     * Usa la sesión de quien la pide: la política `delete_own` solo deja borrar
+     * lo propio. No toca ejemplares, favoritos, deseados ni listas, que son
+     * tablas aparte sin clave ajena a esta. Los eventos de lectura, que sí
+     * cuelgan del registro, se van con él por `on delete cascade`.
+     */
+    async removeReadingLogs(workId: string): Promise<number> {
+      const userId = await currentUserId(client);
+      const deleted = await run<{ id: string }[]>(
+        client.from('reading_logs').delete().eq('user_id', userId).eq('work_id', workId).select('id'),
+      );
+      // Sin filas devueltas no se borró nada: o no existía, o RLS lo filtró.
+      if (deleted.length === 0) throw new DataError('permission', 'No se quitó ninguna lectura');
+      return deleted.length;
     },
   };
 }

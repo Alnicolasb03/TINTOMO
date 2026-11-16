@@ -154,8 +154,68 @@ Los chips miden **40 dp de alto con 4 dp de margen táctil arriba y abajo**, es 
 - **El correo en una bandeja real sí se ha probado ya** en `tintomo-dev`. Pero el servicio de Supabase por defecto es de desarrollo: tiene un límite bajo de envíos y solo llega a direcciones del equipo del proyecto.
 - **Caducidad con la app sin conexión:** si el token caduca y no hay red al arrancar, la app lo trata como sesión no válida y pide volver a entrar.
 
+## 8. Cierre de calidad, el 2026-11-16
+
+### Añadir ya no guarda al primer toque
+
+| Prueba | Resultado |
+|---|---|
+| Tocar una obra en «Añadir una lectura» | **No guarda nada.** Abre una confirmación con el título, la autoría y lo que se va a guardar. Comprobado en la base: seguía habiendo las mismas dos lecturas |
+| «Cancelar» | Vuelve a la lista **sin tocar la Biblioteca**: dos lecturas antes y dos después |
+| «Añadir a Mis lecturas» | Guarda y abre la lectura. En la base aparece la tercera |
+| Pulsaciones repetidas | El botón se bloquea mientras el servidor responde, y la función se corta si ya hay un guardado en curso o la obra ya está añadida |
+| El mensaje de éxito | Solo con la fila devuelta por el servidor. Un `insert` que RLS filtre lanza error de permisos, y hay prueba automática |
+
+### Quitar una lectura
+
+**No hace falta ninguna migración ni cambiar permisos remotos.** El esquema ya lo permitía desde DATA-01: `reading_logs` tiene política `delete_own` y privilegio `delete` para quien tiene sesión. **Se usa solo la sesión del usuario; nunca la clave administrativa.**
+
+| Prueba | Resultado |
+|---|---|
+| «Quitar de Mis lecturas» | Pide confirmación aparte, con su propio texto |
+| «No, dejarla» | **No borra nada:** tres lecturas antes y tres después |
+| «Sí, quitarla» | Borra y vuelve a la Biblioteca. En la base quedaron dos |
+| Qué se borró | Solo las lecturas **de esa obra y de esa cuenta**, relecturas incluidas |
+| Qué no se tocó | Cuentas, perfiles, obras del catálogo y el resto de lecturas, intactos |
+| Un borrado que RLS filtre | Se trata como error de permisos, no como éxito. Con prueba automática |
+
+Los `reading_events` de esa lectura se van con ella por `on delete cascade`, que es lo correcto: son suyos. **Ejemplares, favoritos, deseados, listas y reseñas son tablas aparte sin clave ajena a esta**, así que no se ven afectados; hay una prueba que comprueba que el repositorio no las nombra siquiera.
+
+**Maus sigue en la cuenta**, como pidió producto. La prueba de borrado se hizo con Arrugas, añadida y quitada para la ocasión.
+
+### Accesibilidad: el margen táctil no servía
+
+Producto pidió no dar por hecho que un margen exterior amplía la zona que responde. **Tenía razón, y se comprobó tocando el emulador:**
+
+| Prueba | Antes | Después |
+|---|---|---|
+| Alto visible del chip | 40 dp | 40 dp, sin cambios |
+| Alto que recibe el toque | **40 dp** | **48 dp** |
+| Tocar 3 dp por encima del borde | **No activaba** | No activa, y ya no hace falta |
+| Tocar dentro de la banda transparente | — | **Activa** |
+
+**Por qué fallaba:** los filtros van dentro de una tira que se desplaza de lado, y Android **no entrega** a un hijo los toques que caen fuera del padre. El `hitSlop` quedaba recortado y no servía de nada.
+
+**La corrección:** el elemento que recibe el toque mide 48 dp y la píldora que se ve sigue midiendo 40, dentro de él. **El aspecto no cambia** y Biblioteca nocturna queda igual. Se aplicó a los dos componentes de filtros.
+
+| Combinación | Pantallas | Resultado |
+|---|---|---|
+| 360 y 411 dp × texto al 100, 130 y 200 % | Mis lecturas, Añadir, **Confirmar añadir**, Editar lectura y Tu cuenta | **90 comprobaciones, 0 fallos** |
+
+Se comprueba que todo lo pulsable tiene nombre, que nada se sale de la pantalla y que todo mide 40 dp de alto o más, ahora ya sin margen que valga. Registro en `docs/capturas/data-02b1/nube/acc-*.txt`.
+
+**TalkBack sigue sin probarse a mano.** Es la comprobación que falta: escuchar con el lector de pantalla real que los nombres, los estados de selección y el foco se anuncian bien, sobre todo en la confirmación de añadir y en la de quitar, que son nuevas. Las pruebas de aquí leen el árbol de accesibilidad, que es lo que TalkBack usa, pero **no sustituyen a escucharlo**.
+
+### Dependencias de Expo
+
+`expo` 58.0.24 → **58.0.25** y `expo-sqlite` 58.0.16 → **58.0.17**. Dos parches de mantenimiento dentro del SDK 58, los únicos que Expo señalaba. No se tocó nada más.
+
+**Expo Doctor: 20 de 20.**
+
+**Aviso para la próxima vez:** tras actualizar, la app falló al arrancar con «Cannot find native module 'ExpoSQLite'». **No era la actualización, era la caché de Metro.** Arrancando con `npx expo start -c` volvió a funcionar. Conviene limpiar siempre la caché después de tocar dependencias.
+
 ## 7. Dos cosas que conviene saber
 
-**Una lectura de Maus que no estaba prevista.** Al tomar la captura del catálogo pulsé Maus, y esa pantalla **guarda en cuanto se pulsa**: creó una lectura «Pendiente de leer» en la cuenta de producto. Es el comportamiento diseñado, no un fallo, pero la fila está ahí y no la he borrado: es de producto y no hay forma de borrarla desde la app.
+**Una lectura de Maus que no estaba prevista.** Al tomar la captura del catálogo pulsé Maus, y esa pantalla **guardaba en cuanto se pulsaba**: creó una lectura «Pendiente de leer» en la cuenta de producto. **Ya no puede volver a pasar**, porque ahora hace falta confirmar. La fila sigue ahí: producto se reserva la decisión de quitarla, y ahora puede hacerlo desde la app.
 
-**De ahí sale una observación de diseño:** en «Añadir una lectura», un toque crea el registro sin confirmación ni forma de deshacerlo desde la app. No se ha cambiado nada, porque sería rediseñar la pantalla.
+**La sesión del emulador se perdió.** El emulador se cerró solo durante las pruebas de tamaños y hubo que rearrancarlo; con ello desapareció la sesión guardada en el dispositivo. **Los datos de la nube no se tocaron**, y para volver a probar en Android hay que entrar otra vez. Por eso falta la captura de la pantalla de confirmación: su contenido sí quedó comprobado en las pruebas de accesibilidad, que la recorren en las seis combinaciones.

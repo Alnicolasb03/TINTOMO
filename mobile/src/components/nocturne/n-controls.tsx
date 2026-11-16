@@ -85,13 +85,17 @@ export function NChips<T extends string>({ options, value, onChange, layout = 's
             accessibilityState={{ selected }}
             accessibilityLabel={hasCount ? `${option.label}: ${option.count}` : option.label}
             onPress={() => onChange(option.value)}
-            hitSlop={{ top: 4, bottom: 4 }}
-            style={[styles.chip, selected && styles.chipSelected]}>
-            {selected ? <Ionicons name="checkmark" size={Math.round(14 * fontScale)} color={nocturne.accent.primary} /> : null}
-            <NText variant={selected ? 'metaStrong' : 'meta'} style={selected ? undefined : styles.chipIdle}>
-              {option.label}
-              {hasCount ? <NText variant="meta">{`  ${option.count}`}</NText> : null}
-            </NText>
+            style={styles.chipTouch}>
+            {/* La píldora sigue midiendo 40 dp; lo que se toca mide 48. El
+                margen táctil no vale aquí: dentro de una tira que se desplaza,
+                Android no entrega los toques de fuera del padre. Comprobado. */}
+            <View style={[styles.chip, selected && styles.chipSelected]}>
+              {selected ? <Ionicons name="checkmark" size={Math.round(14 * fontScale)} color={nocturne.accent.primary} /> : null}
+              <NText variant={selected ? 'metaStrong' : 'meta'} style={selected ? undefined : styles.chipIdle}>
+                {option.label}
+                {hasCount ? <NText variant="meta">{`  ${option.count}`}</NText> : null}
+              </NText>
+            </View>
           </NPress>
         );
       });
@@ -158,6 +162,8 @@ const styles = StyleSheet.create({
   tabIdle: { color: nocturne.text.secondary, fontFamily: fontFamily.sans },
   chips: { gap: space[2] },
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space[3] },
+  /** Lo que recibe el toque: 48 dp, aunque la píldora se vea de 40. */
+  chipTouch: { minHeight: TOUCH_TARGET, justifyContent: 'center' },
   chip: {
     minHeight: 40,
     flexDirection: 'row',

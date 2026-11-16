@@ -48,6 +48,11 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
         };
         return log;
       },
+      async removeReadingLogs(workId: string) {
+        const mine = data.readingLogs.filter((log) => log.userId === viewerId && log.workId === workId);
+        data = { ...data, readingLogs: data.readingLogs.filter((log) => !mine.includes(log)) };
+        return mine.length;
+      },
       async visibleCopiesOf(userId) {
         const owner = data.profiles.find((profile) => profile.id === userId);
         if (!owner || !visible(userId, owner.collectionVisibility)) return [];

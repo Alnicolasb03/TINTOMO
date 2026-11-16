@@ -4,19 +4,25 @@
 OK    Mis lecturas · todo lo pulsable tiene nombre
 OK    Mis lecturas · nada pulsable se sale de la pantalla
 OK    Mis lecturas · todo lo pulsable mide 40 dp de alto o más
-       (1 recortados por el desplazamiento: no se miden)
+       (2 recortados por el desplazamiento: no se miden)
 --- Añadir una lectura: 6 elementos pulsables
 OK    Añadir una lectura · todo lo pulsable tiene nombre
 OK    Añadir una lectura · nada pulsable se sale de la pantalla
 OK    Añadir una lectura · todo lo pulsable mide 40 dp de alto o más
        (1 recortados por el desplazamiento: no se miden)
---- Editar lectura: 13 elementos pulsables
+--- Confirmar añadir: 3 elementos pulsables
+OK    Confirmar añadir · todo lo pulsable tiene nombre
+OK    Confirmar añadir · nada pulsable se sale de la pantalla
+OK    Confirmar añadir · todo lo pulsable mide 40 dp de alto o más
+       (2 recortados por el desplazamiento: no se miden)
+--- Editar lectura: 12 elementos pulsables
 OK    Editar lectura · todo lo pulsable tiene nombre
 OK    Editar lectura · nada pulsable se sale de la pantalla
 OK    Editar lectura · todo lo pulsable mide 40 dp de alto o más
+       (1 recortados por el desplazamiento: no se miden)
 --- Tu cuenta: 3 elementos pulsables
 OK    Tu cuenta · todo lo pulsable tiene nombre
 OK    Tu cuenta · nada pulsable se sale de la pantalla
 OK    Tu cuenta · todo lo pulsable mide 40 dp de alto o más
 
-12 OK · 0 FALLO
+15 OK · 0 FALLO

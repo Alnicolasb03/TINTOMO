@@ -1,8 +1,8 @@
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { PressArea } from '@/components/ui/press-area';
-import { color, radius, space } from '@/theme/tokens';
+import { color, radius, space, TOUCH_TARGET } from '@/theme/tokens';
 
 interface FilterChipsProps<T extends string> {
   options: readonly { value: T; label: string; count?: number }[];
@@ -27,12 +27,15 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
             accessibilityState={{ selected }}
             accessibilityLabel={hasCount ? `${option.label}: ${option.count}` : option.label}
             onPress={() => onChange(option.value)}
-            hitSlop={{ top: 4, bottom: 4 }}
-            style={[styles.chip, selected && styles.chipSelected]}>
-            <AppText variant="meta" style={selected ? styles.selectedText : styles.text}>
-              {option.label}
-              {hasCount ? `  ${option.count}` : ''}
-            </AppText>
+            style={styles.chipTouch}>
+            {/* Igual que en n-controls: la píldora se ve de 40 dp y lo que se
+                toca mide 48. El margen táctil no llega dentro de la tira. */}
+            <View style={[styles.chip, selected && styles.chipSelected]}>
+              <AppText variant="meta" style={selected ? styles.selectedText : styles.text}>
+                {option.label}
+                {hasCount ? `  ${option.count}` : ''}
+              </AppText>
+            </View>
           </PressArea>
         );
       })}
@@ -42,6 +45,8 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
 
 const styles = StyleSheet.create({
   row: { gap: space[2] },
+  /** Zona de toque de 48 dp alrededor de la píldora de 40. */
+  chipTouch: { minHeight: TOUCH_TARGET, justifyContent: 'center' },
   chip: {
     minHeight: 40,
     justifyContent: 'center',

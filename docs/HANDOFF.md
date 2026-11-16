@@ -2,6 +2,30 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-16 (tarde) — Cierre de calidad de DATA-02B1
+
+### Hecho
+- **Añadir con confirmación expresa.** Tocar una obra ya no guarda: abre una pantalla con el título, la autoría y lo que se guardará, con «Añadir a Mis lecturas» y «Cancelar». El botón se bloquea mientras el servidor responde.
+- **Quitar una lectura**, con confirmación aparte. `removeReadingLogs` borra solo las de esa obra y esa cuenta, con la sesión del usuario. **Sin migración ni cambios de permisos:** `delete_own` y el privilegio `delete` ya estaban desde DATA-01.
+- **Zona táctil real de 48 dp** en los dos componentes de filtros, con la píldora de 40 dp dentro. Se quitó el `hitSlop`, que no servía.
+- **`expo` 58.0.25 y `expo-sqlite` 58.0.17.** Nada más.
+
+### Comprobado
+- **El margen táctil no funcionaba**, y se demostró en el emulador: un toque 3 dp por encima del borde **no activaba** el filtro. Dentro de una tira que se desplaza, Android no entrega los toques de fuera del padre. Tras la corrección, la banda transparente sí responde.
+- Recorrido en Android: elegir no guarda, cancelar no toca nada, confirmar guarda, quitar pide confirmación, «No, dejarla» no borra y «Sí, quitarla» borra solo esa lectura. Todo contrastado en la base.
+- Accesibilidad **90 de 90** en seis tamaños, con la pantalla de confirmación incluida. Jest **146 de 146**. Expo Doctor **20 de 20**. Tipos y lint limpios.
+
+### Cuidado
+- **Tras actualizar dependencias, la app falló con «Cannot find native module 'ExpoSQLite'». Era la caché de Metro**, no la actualización: con `npx expo start -c` volvió a funcionar.
+- **El emulador se cerró solo** durante las pruebas de tamaños y, al rearrancarlo, se perdió la sesión guardada en el dispositivo. Los datos de la nube no se tocaron, pero **hay que volver a entrar** para seguir probando en Android.
+- **Maus sigue en la cuenta**, como pidió producto. El borrado se probó con Arrugas.
+- **TalkBack sigue sin escucharse a mano.**
+
+### Siguiente decisión
+- Escuchar TalkBack en las dos pantallas nuevas.
+- Repetir en la nube los recorridos que solo se probaron en local.
+- Si se sube la rama a GitHub.
+
 ## Sesión 2026-11-16 — DATA-02B1 superado contra `tintomo-dev`
 
 ### Hecho

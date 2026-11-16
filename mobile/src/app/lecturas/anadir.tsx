@@ -23,6 +23,8 @@ export default function AddReadingScreen() {
   const [loaded, setLoaded] = useState<{ works: Work[] } | { error: DataErrorKind } | null>(null);
   const [saveError, setSaveError] = useState<DataErrorKind | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
+  // Obra elegida a la espera de confirmación. Elegir no guarda nada.
+  const [chosen, setChosen] = useState<Work | null>(null);
   const added = new Set(logs.map((log) => log.workId));
   const works = loaded && 'works' in loaded ? loaded.works : null;
   const error = saveError ?? (loaded && 'error' in loaded ? loaded.error : null);
@@ -47,11 +49,18 @@ export default function AddReadingScreen() {
       .catch(() => undefined);
   };
 
+  /**
+   * Solo guarda desde la confirmación, nunca al tocar la obra en la lista.
+   * `saving` bloquea el botón mientras el servidor responde, así que pulsar
+   * varias veces no escribe dos registros.
+   */
   const add = async (work: Work) => {
+    if (saving !== null || added.has(work.id)) return;
     setSaving(work.id);
     setSaveError(null);
     const result = await save({ workId: work.id, status: 'pending', progress: null, visibility: 'private' });
     setSaving(null);
+    // Solo se avanza si el servidor devolvió la fila guardada.
     if (result.ok) router.replace({ pathname: '/lecturas/[workId]', params: { workId: work.id, nuevo: '1' } });
     else setSaveError(result.kind);
   };
@@ -61,6 +70,35 @@ export default function AddReadingScreen() {
       <NScreen title={strings.readings.addTitle} demo={false} back>
         <NNotice tone="info">{strings.readings.signInPrompt}</NNotice>
         <NButton label={strings.readings.signInAction} onPress={() => router.push('/cuenta')} />
+      </NScreen>
+    );
+  }
+
+  if (chosen) {
+    const section = strings.sectionItem[sectionOf(chosen) ?? 'other'];
+    const byline = [chosen.creators.join(', '), section].filter(Boolean).join(' · ');
+    return (
+      <NScreen title={strings.readings.addConfirmTitle} demo={false} back>
+        <View style={styles.block}>
+          <NText variant="workTitle">{chosen.title}</NText>
+          <NText variant="meta">{byline}</NText>
+          <NText variant="meta">{strings.readings.addConfirmHint}</NText>
+          {saveError ? <NNotice tone="error">{strings.errors[saveError]}</NNotice> : null}
+          <NButton
+            label={saving ? strings.readings.saving : strings.readings.addConfirm}
+            busy={saving !== null}
+            onPress={() => add(chosen)}
+          />
+          <NButton
+            label={strings.readings.addCancel}
+            variant="secondary"
+            disabled={saving !== null}
+            onPress={() => {
+              setChosen(null);
+              setSaveError(null);
+            }}
+          />
+        </View>
       </NScreen>
     );
   }
@@ -87,10 +125,16 @@ export default function AddReadingScreen() {
                 {index > 0 ? <NDivider /> : null}
                 <NPress
                   accessibilityRole="button"
-                  accessibilityLabel={[work.title, byline, already ? strings.readings.alreadyAdded : null].filter(Boolean).join('. ')}
-                  accessibilityState={{ disabled: already || saving !== null, busy: saving === work.id }}
-                  disabled={already || saving !== null}
-                  onPress={() => add(work)}
+                  accessibilityLabel={[
+                    work.title,
+                    byline,
+                    already ? strings.readings.alreadyAdded : strings.readings.addChoose,
+                  ]
+                    .filter(Boolean)
+                    .join('. ')}
+                  accessibilityState={{ disabled: already }}
+                  disabled={already}
+                  onPress={() => setChosen(work)}
                   style={styles.row}>
                   <NText variant="workTitle">{work.title}</NText>
                   <NText variant="meta">{byline}</NText>
@@ -99,7 +143,6 @@ export default function AddReadingScreen() {
                       {strings.readings.alreadyAdded}
                     </NText>
                   ) : null}
-                  {saving === work.id ? <NText variant="meta">{strings.readings.saving}</NText> : null}
                 </NPress>
               </View>
             );
