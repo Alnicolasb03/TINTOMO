@@ -42,7 +42,9 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "app-env": "npm --prefix ../tools/db-check run app-env",
+    "app-env:usar": "npm --prefix ../tools/db-check run app-env:usar"
   },
   "private": true,
   "jest": {
