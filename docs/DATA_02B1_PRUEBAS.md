@@ -247,6 +247,25 @@ Producto inició sesión desde el emulador y se hicieron **las dos pruebas por s
 
 **Para que no vuelva a pasar:** arrancar el emulador **sin `-no-snapshot-save`**. Con arranque rápido activado, esa opción tira el estado del dispositivo al salir.
 
+### Maus, quitado por producto el 2026-11-16
+
+Lo hizo él desde el emulador, con su sesión. **Ni SQL ni verificador.** Comprobado después, solo leyendo:
+
+| Comprobación | Antes | Después |
+|---|---|---|
+| Lecturas de la cuenta | 2 | **1** |
+| Maus en Mis lecturas | Sí | **No** |
+| **Berserk** | `reading`, 3 de 42, privada | **Igual: `reading`, 3 de 42, unidad `volume`, privada, lectura nº 1** |
+| **Maus en el catálogo** | Publicada | **Sigue publicada.** Quitar una lectura no toca el catálogo |
+| Obras publicadas | 9 | **9** |
+| Cuentas y perfiles | 1 y 1 | **1 y 1** |
+| Ejemplares, favoritos, deseados, listas y reseñas | 0 en todo | **0 en todo**, sin cambios |
+| Eventos de lectura | 0 | 0 |
+
+En la app, Mis lecturas muestra **«Todas 1»** y solo la fila de Berserk, «Leyendo · Tomo 3 de 42». Captura en `nube/10-tras-quitar-maus.png`.
+
+**Lo que esto demuestra:** el borrado se limita a las lecturas de esa obra y esa cuenta, se hace con la sesión del usuario y **no arrastra nada más**, ni el catálogo ni las demás tablas.
+
 ## 10. Advertencia al quitar una lectura
 
 Quitar una obra **borra todas sus lecturas, relecturas incluidas**, porque el borrado filtra por cuenta y obra, no por registro. El texto de confirmación lo dice ahora con todas las letras, y añade que **no se puede deshacer**:

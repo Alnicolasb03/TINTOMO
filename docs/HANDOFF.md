@@ -20,8 +20,8 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 - **No hay fallo de persistencia.** Lo del día anterior fue `-no-snapshot-save` con arranque rápido activado.
 
 ### Pendiente, necesita a producto
-- **Prueba manual de Maus**, que él quiere hacer en persona. La app queda abierta en esa lectura, con «Quitar de Mis lecturas» a la vista.
-- **Maus sigue en la cuenta**, sin tocar.
+- **Maus quitado por producto** desde el emulador, con su sesión. Comprobado: una lectura en la cuenta, Berserk intacto, Maus sigue en el catálogo y el resto de tablas sin cambios.
+- Ya no queda nada reservado a producto salvo escuchar TalkBack.
 - Escuchar TalkBack con el guion de `docs/DATA_02B1_TALKBACK.md`.
 
 ## Sesión 2026-11-16 (tarde) — Cierre de calidad de DATA-02B1
