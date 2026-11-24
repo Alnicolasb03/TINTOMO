@@ -1,9 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountCollection, AccountWishlist } from '@/components/library/account-collection';
 import { AccountReadings } from '@/components/library/account-readings';
 import { NChips, NDivider, NTabs } from '@/components/nocturne/n-controls';
-import { NNotice } from '@/components/nocturne/n-forms';
 import { NScreen } from '@/components/nocturne/n-screen';
 import { NText } from '@/components/nocturne/n-text';
 import { NCopyRow, NCopyTile, NReadingRow, NWishRow } from '@/components/nocturne/n-works';
@@ -218,8 +218,7 @@ export default function LibraryScreen() {
         {hintFirst ? <NText variant="meta">{HINTS[view]}</NText> : null}
       </View>
       <View style={styles.body}>
-        {/* Con Supabase, Mis lecturas son las de la cuenta; colección y deseos siguen en la demo y lo dicen. */}
-        {isSupabaseConfigured && view !== 'readings' ? <NNotice tone="info">{strings.readings.demoViews}</NNotice> : null}
+        {/* Con Supabase, las tres vistas son de la cuenta: lecturas, ejemplares y deseados. */}
         {view === 'readings' ? (
           isSupabaseConfigured ? (
             <AccountReadings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
@@ -227,7 +226,13 @@ export default function LibraryScreen() {
             <Readings format={format} onFormatChange={setFormat} status={status} onStatusChange={setStatus} />
           )
         ) : view === 'collection' ? (
-          <Collection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
+          isSupabaseConfigured ? (
+            <AccountCollection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
+          ) : (
+            <Collection format={format} onFormatChange={setFormat} medium={medium} onMediumChange={setMedium} />
+          )
+        ) : isSupabaseConfigured ? (
+          <AccountWishlist format={format} onFormatChange={setFormat} />
         ) : (
           <Wishlist format={format} onFormatChange={setFormat} />
         )}

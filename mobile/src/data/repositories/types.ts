@@ -18,6 +18,15 @@ export interface CatalogRepository {
   /** Varias obras de una vez (las de mis lecturas), sin cargar el catálogo entero. */
   worksByIds(ids: readonly string[]): Promise<Work[]>;
   editionsOfWork(workId: string): Promise<Edition[]>;
+  editionsByIds(ids: readonly string[]): Promise<Edition[]>;
+}
+
+export interface CopyInput {
+  /** Sin `id` se crea uno nuevo. */
+  id?: string;
+  editionId: string;
+  medium: Copy['medium'];
+  note?: string | null;
 }
 
 export interface ReadingLogInput {
@@ -35,6 +44,12 @@ export interface LibraryRepository {
   saveReadingLog(input: ReadingLogInput): Promise<ReadingLog>;
   /** Quita de la cuenta las lecturas de una obra. Devuelve cuántas se quitaron. */
   removeReadingLogs(workId: string): Promise<number>;
+  /** Crea el ejemplar si no lleva `id`, y lo cambia si lo lleva. */
+  saveCopy(input: CopyInput): Promise<Copy>;
+  removeCopy(id: string): Promise<void>;
+  /** `editionId` null: quiere la obra en cualquier edición. */
+  addWishlistEntry(workId: string, editionId: string | null): Promise<WishlistEntry>;
+  removeWishlistEntry(id: string): Promise<void>;
   /** Lo que otra persona permite ver; el servidor filtra. */
   visibleCopiesOf(userId: string): Promise<Copy[]>;
 }

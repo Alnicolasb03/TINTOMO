@@ -1,9 +1,20 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { ReadingLog, ReadingProgress } from '@/domain/library';
+import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import { sectionOf } from '@/domain/taxonomy';
-import { readingLogFromRow, workFromRow, type ReadingLogRow, type WorkRow } from '@/data/repositories/mappers';
-import type { CatalogRepository, LibraryRepository, ReadingLogInput } from '@/data/repositories/types';
+import {
+  copyFromRow,
+  editionFromRow,
+  readingLogFromRow,
+  wishlistEntryFromRow,
+  workFromRow,
+  type CopyRow,
+  type EditionRow,
+  type ReadingLogRow,
+  type WishlistRow,
+  type WorkRow,
+} from '@/data/repositories/mappers';
+import type { CatalogRepository, CopyInput, LibraryRepository, ReadingLogInput } from '@/data/repositories/types';
 import { classifyError, DataError } from '@/data/supabase/errors';
 
 /**
@@ -18,6 +29,20 @@ const WORK_SELECT =
   'id, canonical_title, work_titles(title, language_code, is_primary), credits(role_id, position, people(display_name)), work_terms(taxonomy_terms(scheme_id, slug))';
 
 const READING_SELECT = 'id, user_id, work_id, status, progress_unit, progress_current, progress_total, visibility, read_number';
+
+/**
+ * `editions` apunta dos veces a `publishers` (editorial y sello) y `publications` dos veces a
+ * `publication_contents` (contenido y publicación de origen): hay que nombrar la clave ajena o
+ * PostgREST responde 300 por ambigüedad.
+ */
+const EDITION_SELECT =
+  'id, format_id, released_on, publishers!editions_publisher_id_fkey(name), ' +
+  'publications(title, number_label, series(title), publication_contents!publication_contents_publication_id_fkey(work_id)), ' +
+  'edition_identifiers(scheme, value)';
+
+const COPY_SELECT = 'id, user_id, edition_id, medium, copy_notes(note)';
+
+const WISHLIST_SELECT = 'id, user_id, work_id, edition_id';
 
 type ReadingRowWithNumber = ReadingLogRow & { read_number: number };
 
@@ -71,7 +96,7 @@ export async function ensureOwnProfile(client: SupabaseClient, userId: string): 
   if (!inserted[0]) throw new DataError('permission', 'No se pudo crear el perfil');
 }
 
-export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepository, 'listWorks' | 'worksByIds'> {
+export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepository, 'listWorks' | 'worksByIds' | 'editionsOfWork' | 'editionsByIds'> {
   return {
     async listWorks(filter) {
       const rows = await run<WorkRow[]>(client.from('works').select(WORK_SELECT).order('canonical_title'));
@@ -82,6 +107,118 @@ export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepos
       if (ids.length === 0) return [];
       const rows = await run<WorkRow[]>(client.from('works').select(WORK_SELECT).in('id', [...ids]));
       return rows.map((row) => workFromRow(row));
+    },
+
+    /** Las ediciones publicadas de una obra, con su editorial y su ISBN. */
+    async editionsOfWork(workId) {
+      const rows = await run<EditionRow[]>(
+        client
+          .from('editions')
+          .select(EDITION_SELECT)
+          .eq('publications.publication_contents.work_id', workId)
+          .eq('catalog_state', 'published'),
+      );
+      // El filtro sobre la tabla encadenada no descarta la fila principal, solo vacía el
+      // encadenado: hay que quedarse con las ediciones que de verdad contienen la obra.
+      return rows.map((row) => editionFromRow(row)).filter((edition) => edition.workIds.includes(workId));
+    },
+
+    /** Varias ediciones a la vez, para pintar la colección sin una consulta por ejemplar. */
+    async editionsByIds(ids) {
+      if (ids.length === 0) return [];
+      const rows = await run<EditionRow[]>(client.from('editions').select(EDITION_SELECT).in('id', [...ids]));
+      return rows.map((row) => editionFromRow(row));
+    },
+  };
+}
+
+/**
+ * Mi colección y Deseados. Son de quien tiene la sesión: RLS no deja leer ni escribir lo ajeno,
+ * y aquí se filtra además por `user_id` para no mezclar con lo que alguien comparta conmigo.
+ */
+export function createSupabaseCollection(
+  client: SupabaseClient,
+): Pick<
+  LibraryRepository,
+  'myCopies' | 'saveCopy' | 'removeCopy' | 'myWishlist' | 'addWishlistEntry' | 'removeWishlistEntry'
+> {
+  return {
+    async myCopies(): Promise<Copy[]> {
+      const userId = await currentUserId(client);
+      const rows = await run<CopyRow[]>(
+        client.from('copies').select(COPY_SELECT).eq('user_id', userId).order('created_at', { ascending: false }),
+      );
+      return rows.map((row) => copyFromRow(row));
+    },
+
+    /**
+     * Crea o cambia un ejemplar. Una misma obra puede tener varios: la clave es la edición,
+     * y el mismo usuario puede tener dos ejemplares de la misma edición, uno en papel y otro digital.
+     */
+    async saveCopy(input: CopyInput): Promise<Copy> {
+      const userId = await currentUserId(client);
+      if (!input.id) await ensureOwnProfile(client, userId);
+      const columns = { edition_id: input.editionId, medium: input.medium };
+      const saved = input.id
+        ? await run<CopyRow[]>(
+            client.from('copies').update(columns).eq('id', input.id).eq('user_id', userId).select(COPY_SELECT),
+          )
+        : await run<CopyRow[]>(client.from('copies').insert({ user_id: userId, ...columns }).select(COPY_SELECT));
+      const row = saved[0];
+      // Sin fila devuelta no se guardó nada: RLS lo filtró. Nunca se informa de un éxito.
+      if (!row) throw new DataError('permission', 'El ejemplar no se guardó');
+
+      const note = input.note?.trim() ?? '';
+      if (note.length > 0) {
+        await run(client.from('copy_notes').upsert({ copy_id: row.id, user_id: userId, note }));
+      } else if (input.id) {
+        await run(client.from('copy_notes').delete().eq('copy_id', row.id).eq('user_id', userId));
+      }
+      return copyFromRow({ ...row, copy_notes: note.length > 0 ? [{ note }] : null });
+    },
+
+    /** Quita un ejemplar propio. Su nota se va con él por `on delete cascade`. */
+    async removeCopy(id: string): Promise<void> {
+      const userId = await currentUserId(client);
+      const deleted = await run<{ id: string }[]>(
+        client.from('copies').delete().eq('id', id).eq('user_id', userId).select('id'),
+      );
+      if (deleted.length === 0) throw new DataError('permission', 'No se quitó ningún ejemplar');
+    },
+
+    async myWishlist(): Promise<WishlistEntry[]> {
+      const userId = await currentUserId(client);
+      const rows = await run<WishlistRow[]>(
+        client
+          .from('wishlist_entries')
+          .select(WISHLIST_SELECT)
+          .eq('user_id', userId)
+          .order('created_at', { ascending: false }),
+      );
+      return rows.map((row) => wishlistEntryFromRow(row));
+    },
+
+    /** Un deseo es de una obra, y opcionalmente de una edición concreta. Nace privado. */
+    async addWishlistEntry(workId: string, editionId: string | null): Promise<WishlistEntry> {
+      const userId = await currentUserId(client);
+      await ensureOwnProfile(client, userId);
+      const saved = await run<WishlistRow[]>(
+        client
+          .from('wishlist_entries')
+          .insert({ user_id: userId, work_id: workId, edition_id: editionId, visibility: 'private' })
+          .select(WISHLIST_SELECT),
+      );
+      const row = saved[0];
+      if (!row) throw new DataError('permission', 'El deseo no se guardó');
+      return wishlistEntryFromRow(row);
+    },
+
+    async removeWishlistEntry(id: string): Promise<void> {
+      const userId = await currentUserId(client);
+      const deleted = await run<{ id: string }[]>(
+        client.from('wishlist_entries').delete().eq('id', id).eq('user_id', userId).select('id'),
+      );
+      if (deleted.length === 0) throw new DataError('permission', 'No se quitó ningún deseo');
     },
   };
 }

@@ -28,6 +28,9 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
       async editionsOfWork(workId) {
         return data.editions.filter((edition) => edition.workIds.includes(workId));
       },
+      async editionsByIds(ids) {
+        return data.editions.filter((edition) => ids.includes(edition.id));
+      },
     },
     library: {
       async myReadingLogs() {
@@ -52,6 +55,32 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
         const mine = data.readingLogs.filter((log) => log.userId === viewerId && log.workId === workId);
         data = { ...data, readingLogs: data.readingLogs.filter((log) => !mine.includes(log)) };
         return mine.length;
+      },
+      async saveCopy(input) {
+        const existing = input.id ? data.copies.find((copy) => copy.id === input.id && copy.userId === viewerId) : undefined;
+        const copy = {
+          id: existing?.id ?? `cp-${Date.now()}`,
+          userId: viewerId,
+          editionId: input.editionId,
+          medium: input.medium,
+          note: input.note?.trim() ? input.note.trim() : null,
+        };
+        data = {
+          ...data,
+          copies: existing ? data.copies.map((item) => (item.id === existing.id ? copy : item)) : [...data.copies, copy],
+        };
+        return copy;
+      },
+      async removeCopy(id) {
+        data = { ...data, copies: data.copies.filter((copy) => !(copy.id === id && copy.userId === viewerId)) };
+      },
+      async addWishlistEntry(workId, editionId) {
+        const entry = { id: `wl-${Date.now()}`, userId: viewerId, workId, editionId };
+        data = { ...data, wishlist: [...data.wishlist, entry] };
+        return entry;
+      },
+      async removeWishlistEntry(id) {
+        data = { ...data, wishlist: data.wishlist.filter((entry) => !(entry.id === id && entry.userId === viewerId)) };
       },
       async visibleCopiesOf(userId) {
         const owner = data.profiles.find((profile) => profile.id === userId);

@@ -142,13 +142,13 @@ export function NCopyTile(props: CopyProps & { width: number }) {
 }
 
 /** Mi colección en filas, para texto ampliado. */
-export function NCopyRow(props: CopyProps) {
-  const { copy, edition, works, readingStatus } = props;
+export function NCopyRow(props: CopyProps & { onPress?: () => void }) {
+  const { copy, edition, works, readingStatus, onPress } = props;
   const facts = copyFacts(props);
   const work = works[0];
   if (!work) return null;
   return (
-    <Row work={work} label={facts.label}>
+    <Row work={work} onPress={onPress} label={facts.label}>
       <NText variant="workTitle">{edition.title}</NText>
       <NText variant="meta">{facts.format}</NText>
       {facts.collected ? <NText variant="meta">{facts.collected}</NText> : null}
@@ -160,15 +160,16 @@ export function NCopyRow(props: CopyProps) {
 }
 
 /** Biblioteca · Deseados: el objetivo de adquisición manda; el estado de lectura, si existe, va aparte. */
-export function NWishRow({ entry, work, edition, readingStatus }: {
+export function NWishRow({ entry, work, edition, readingStatus, onPress }: {
   entry: WishlistEntry;
   work: Work;
   edition: Edition | null;
   readingStatus: ReadingStatus | null;
+  onPress?: () => void;
 }) {
   const target = entry.editionId && edition ? edition.title : strings.library.wantedAnyEdition;
   return (
-    <Row work={work} label={`${work.title}. ${strings.library.wantedTag}`}>
+    <Row work={work} onPress={onPress} label={`${work.title}. ${strings.library.wantedTag}`}>
       <NText variant="workTitle">{work.title}</NText>
       <NText variant="meta">{byline(work)}</NText>
       <NLabel icon="bookmark-outline" tint={nocturne.accent.warm}>{strings.library.wantedEdition(target)}</NLabel>

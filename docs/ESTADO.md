@@ -36,6 +36,7 @@ Actualizado: 2026-11-16.
 - [x] CAT-02A: condiciones de uso de once fuentes, consultadas el 2026-11-13, con correcciones a CAT-01. Detalle en `docs/CAT_02A_FUENTES.md`. Ninguna cubre ediciones españolas con licencia clara; DILVE sigue sin contrato a la vista.
 - [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
 - [x] **Primera importación real en `tintomo-dev`**, el 2026-11-14: nueve obras con su serie, publicación, edición e ISBN. Idempotente, verificada por la API pública (10 comprobaciones, 0 fallos) y sin tocar ningún dato de personas.
+- [x] **DEMO-01 · Etapa A:** Biblioteca completa con la cuenta. Mi colección y Deseados dejan de ser demostración: ejemplares con edición, ISBN, formato y nota, y deseos de una edición o de cualquiera. Tener, leer y desear comprobados como independientes en `tintomo-dev`. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -73,7 +74,7 @@ Actualizado: 2026-11-16.
 |---|---|---|
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
-| `mobile/` | `npm test` | 146 de 146 |
+| `mobile/` | `npm test` | 160 de 160 |
 | `mobile/` | `npx expo-doctor` | **20 de 20** el 2026-11-16, tras subir `expo` a 58.0.25 y `expo-sqlite` a 58.0.17 |
 | `mobile/` | Emulador con Supabase local (DATA-02B1) | 302 comprobaciones correctas; los 2 fallos reales se corrigieron y se repitieron. Véase `DATA_02B1_PRUEBAS.md` |
 | `mobile/` | `npx expo export --platform android` | Bundle generado |

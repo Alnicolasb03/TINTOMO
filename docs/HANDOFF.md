@@ -2,6 +2,33 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-24 — DEMO-01 · Fase 0 y Etapa A
+
+Nueva fase aprobada: conseguir una demo completa y creíble para portfolio. Rama **`demo-01`**, abierta desde `data-02b1-auth-lecturas`. **Sin fusionar y sin push.**
+
+### Hecho
+- **`docs/DEMO_01_PLAN.md`:** auditoría y plan en ocho etapas, con riesgos y criterios de aceptación.
+- **Etapa A, Biblioteca completa:** Mi colección y Deseados dejan de ser demostración.
+  - `createSupabaseCollection`: ejemplares y deseos, con sus escrituras.
+  - `editionsOfWork` y `editionsByIds` en el repositorio de catálogo.
+  - `MyCollectionProvider`, hermano de `MyReadingsProvider`.
+  - `AccountCollection` y `AccountWishlist`.
+  - Cuatro pantallas: añadir y editar ejemplar, añadir y quitar deseado.
+
+### Comprobado
+- Jest **160 de 160**, con 14 pruebas nuevas. Tipos y lint limpios. Los otros tres paquetes sin fallos.
+- **Recorrido en Android contra `tintomo-dev`**, con verificación en la base de cada paso.
+- **Los tres conjuntos son independientes:** Berserk leída sin tener, Arrugas tenida sin leer, Batman deseado sin ninguna de las dos.
+
+### Cuidado
+- **El año de la edición no se guarda.** El esquema solo tiene `released_on`, que es una fecha completa, y el importador no la rellena. Poner el 1 de enero sería inventarlo. **Hace falta una migración** con `release_year`, que necesita autorización.
+- PostgREST exige nombrar las claves ajenas al encadenar `editions` con `publishers` y `publications` con `publication_contents`. Hay prueba que lo fija.
+- La cuenta de producto tiene ahora un ejemplar de Arrugas y un deseado de Batman, creados en la prueba.
+
+### Siguiente decisión
+- Autorizar la migración del año de edición.
+- Seguir con la etapa B: ampliar el catálogo a 30-50 obras.
+
 ## Sesión 2026-11-16 (noche) — Validación final de DATA-02B1
 
 ### Hecho

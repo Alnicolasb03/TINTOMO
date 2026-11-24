@@ -1,5 +1,5 @@
-import type { Work } from '@/domain/catalog';
-import type { ReadingLog, ReadingProgress } from '@/domain/library';
+import type { Binding, Edition, Work } from '@/domain/catalog';
+import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import type { Visibility } from '@/domain/visibility';
 import type { InkName } from '@/theme/tokens';
 
@@ -66,6 +66,84 @@ const UNIT: Record<NonNullable<ReadingLogRow['progress_unit']>, ReadingProgress[
   chapter: 'chapters',
   page: 'pages',
 };
+
+export interface EditionRow {
+  id: string;
+  format_id: string | null;
+  released_on: string | null;
+  publishers: { name: string } | null;
+  publications: {
+    title: string | null;
+    number_label: string | null;
+    series: { title: string } | null;
+    publication_contents: { work_id: string }[];
+  } | null;
+  edition_identifiers: { scheme: string; value: string }[];
+}
+
+export interface CopyRow {
+  id: string;
+  user_id: string;
+  edition_id: string;
+  medium: Copy['medium'];
+  copy_notes: { note: string }[] | { note: string } | null;
+}
+
+export interface WishlistRow {
+  id: string;
+  user_id: string;
+  work_id: string;
+  edition_id: string | null;
+}
+
+/** Los cinco formatos del esquema se reducen a los tres que distingue la app. */
+const BINDING: Record<string, Binding> = {
+  hardcover: 'hardcover',
+  paperback: 'paperback',
+  paperback_flaps: 'paperback',
+  staple: 'paperback',
+  digital: 'digital',
+};
+
+export function editionFromRow(row: EditionRow): Edition {
+  const publication = row.publications;
+  const title = publication?.title ?? publication?.series?.title ?? '';
+  const isbn =
+    row.edition_identifiers.find((item) => item.scheme === 'isbn13')?.value ??
+    row.edition_identifiers.find((item) => item.scheme === 'isbn10')?.value ??
+    null;
+  return {
+    id: row.id,
+    workIds: (publication?.publication_contents ?? []).map((item) => item.work_id),
+    title,
+    publisher: row.publishers?.name ?? '',
+    // El año sale de la fecha de publicación; sin ella no se inventa ninguno.
+    year: row.released_on ? Number(row.released_on.slice(0, 4)) : 0,
+    binding: BINDING[row.format_id ?? ''] ?? 'paperback',
+    isbn,
+  };
+}
+
+/** supabase-js no sabe que copy_notes es uno a uno: puede llegar como objeto o como lista. */
+function firstNote(notes: CopyRow['copy_notes']): string | null {
+  if (!notes) return null;
+  const note = Array.isArray(notes) ? notes[0] : notes;
+  return note?.note ?? null;
+}
+
+export function copyFromRow(row: CopyRow): Copy {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    editionId: row.edition_id,
+    medium: row.medium,
+    note: firstNote(row.copy_notes),
+  };
+}
+
+export function wishlistEntryFromRow(row: WishlistRow): WishlistEntry {
+  return { id: row.id, userId: row.user_id, workId: row.work_id, editionId: row.edition_id };
+}
 
 export function readingLogFromRow(row: ReadingLogRow): ReadingLog {
   const progress: ReadingProgress | null =
