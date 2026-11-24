@@ -37,6 +37,7 @@ Actualizado: 2026-11-16.
 - [x] CAT-02B: primer catálogo de **29 obras reales** con edición española verificada, e importador reproducible en `tools/catalog-import/`. Probado en Supabase local, con deshacer que conserva las obras que alguien usa. Detalle en `docs/CAT_02B_PRIMER_CATALOGO.md`.
 - [x] **Primera importación real en `tintomo-dev`**, el 2026-11-14: nueve obras con su serie, publicación, edición e ISBN. Idempotente, verificada por la API pública (10 comprobaciones, 0 fallos) y sin tocar ningún dato de personas.
 - [x] **DEMO-01 · Etapa A:** Biblioteca completa con la cuenta. Mi colección y Deseados dejan de ser demostración: ejemplares con edición, ISBN, formato y nota, y deseos de una edición o de cualquiera. Tener, leer y desear comprobados como independientes en `tintomo-dev`. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
+- [ ] **DEMO-01 · Año de la edición:** migración `20261124001200` escrita y probada en local (`db-check` 84 de 84), **sin aplicar en `tintomo-dev`**. Guarda `released_precision` junto a `released_on` en vez de una columna de año. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.

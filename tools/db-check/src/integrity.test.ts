@@ -25,7 +25,7 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 11);
+    assert.equal(files.length, 12);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;
@@ -137,6 +137,28 @@ describe('integridad del catálogo', () => {
 
   it('no se puede borrar una obra con lecturas registradas', async () => {
     assert.match((await rejects(`delete from works where id = $1`, [WORKS.kofu])) ?? '', /foreign key/);
+  });
+
+  it('la fecha de salida lleva su precisión, y una precisión de año no esconde un día inventado', async () => {
+    // Fecha sin precisión: no se sabría si el día está comprobado.
+    assert.match(
+      (await rejects(`update editions set released_precision = null where id = '60000000-0000-4000-8000-000000000001'`)) ?? '',
+      /released_needs_precision/,
+    );
+    // Precisión de año con un día concreto: afirmaría un día que nadie ha verificado.
+    assert.match(
+      (await rejects(
+        `update editions set released_on = '2007-03-15', released_precision = 'year' where id = '60000000-0000-4000-8000-000000000001'`,
+      )) ?? '',
+      /released_precision_start_of_unit/,
+    );
+    // El año verificado sí se puede guardar: el 1 de enero con precisión de año.
+    assert.equal(
+      await rejects(
+        `update editions set released_on = '2007-01-01', released_precision = 'year' where id = '60000000-0000-4000-8000-000000000001'`,
+      ),
+      null,
+    );
   });
 
   it('una edición anunciada no tiene fecha real y su fecha prevista lleva precisión', async () => {

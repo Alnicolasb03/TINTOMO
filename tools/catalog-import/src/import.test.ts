@@ -453,3 +453,48 @@ test('ninguna obra del catálogo inicial es ficticia', () => {
   assert.ok(!raw.includes('prueba de desarrollo'), 'el catálogo real no puede contener obras de prueba');
   assert.ok(!raw.includes('is_fictional_demo'));
 });
+
+// ── El año de la edición ─────────────────────────────────────────────────────
+
+function workWithYear(year: number | null): WorkRecord {
+  return baseWork({
+    spanishEdition: {
+      sampleId: 'TST-20',
+      publisher: 'Editorial Ejemplo',
+      publicationKind: 'volume',
+      numberLabel: null,
+      numberSort: null,
+      title: 'Obra ejemplo',
+      year,
+      isbn13: null,
+      isbn10: null,
+      format: 'paperback',
+      editionLabel: null,
+      isReissue: false,
+      evidence: [{ url: 'https://ejemplo.test/f', checkedOn: '2026-11-24', observed: ['year'] }],
+    },
+  });
+}
+
+test('el año verificado se guarda con precisión de año, no como un día cualquiera', () => {
+  const plan = buildImportSql({ version: '0', generatedOn: '2026-11-24', works: [workWithYear(2007)] });
+  const insert = plan.sql.split('\n').find((line) => line.startsWith('insert into public.editions'));
+  assert.ok(insert, 'falta el insert de la edición');
+  assert.ok(insert.includes("'2007-01-01', 'year'"), insert);
+});
+
+test('una edición sin año comprobado no inventa fecha ni precisión', () => {
+  const plan = buildImportSql({ version: '0', generatedOn: '2026-11-24', works: [workWithYear(null)] });
+  const insert = plan.sql.split('\n').find((line) => line.startsWith('insert into public.editions'));
+  assert.ok(insert?.endsWith('null, null) on conflict (id) do nothing;'), insert);
+  assert.ok(!plan.sql.includes('released_on ='), 'no debe actualizar una fecha que no existe');
+});
+
+test('a una edición ya importada se le completa el año sin pisar una fecha más precisa', () => {
+  const plan = buildImportSql({ version: '0', generatedOn: '2026-11-24', works: [workWithYear(2007)] });
+  const update = plan.sql.split('\n').find((line) => line.startsWith('update public.editions'));
+  assert.ok(update, 'falta el update para las ediciones que ya existen');
+  assert.match(update, /set released_on = '2007-01-01', released_precision = 'year'/);
+  // Sin esta condición, el importador borraría un día verificado a mano.
+  assert.match(update, /and released_on is null;$/);
+});

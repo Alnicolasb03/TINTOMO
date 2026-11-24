@@ -202,6 +202,13 @@ Técnicas, propuestas en `CAT_02A_FUENTES.md` y `CAT_02B_PRIMER_CATALOGO.md`:
 - **La serie no es el tomo.** `series.title` y `publications.title` son campos distintos: la serie es «Marvel Essentials» y el tomo, «Marvel Essentials 34. Increíbles Spiderman y Lobezno».
 - **Un ISBN-13 calculado desde un ISBN-10 no se guarda** salvo que una fuente lo publique. El ISBN-10 se guarda en su propio esquema.
 
+## Decisiones de DEMO-01 (2026-11-24)
+
+- **El año de una edición se guarda con la precisión de su fecha, no en una columna de año.** `released_on` lleva ahora `released_precision`, igual que `expected_on` lleva `expected_precision`: «2007» es 2007-01-01 con precisión `year`. Una columna de año aparte duplicaría el mismo hecho y abriría la posibilidad de que las dos se contradigan. Dos restricciones impiden que una precisión de año esconda un día inventado.
+- **Las tres vistas de Biblioteca van contra Supabase.** Mi colección y Deseados dejan de ser demostración; cuando hay sesión, ninguna pantalla cae a datos ficticios, ni siquiera al fallar: dice qué ha pasado y ofrece reintentar.
+- **Elegir no guarda.** En ejemplares, deseos y lecturas, tocar una obra solo la selecciona; solo escribe el botón de confirmar.
+- **Una escritura cuenta solo si el servidor devuelve la fila.** Un `insert` o `delete` que RLS filtre se trata como error de permisos, nunca como éxito silencioso.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

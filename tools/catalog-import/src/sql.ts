@@ -29,6 +29,21 @@ function insert(row: Row): string {
   return `insert into ${row.table} (${cols}) values (${vals}) on conflict ${row.conflict} do nothing;`;
 }
 
+/**
+ * Completa una columna que quedó vacía en una fila que ya existe, sin tocar las demás.
+ * El `is null` la hace idempotente y además impide pisar un dato más preciso que
+ * alguien haya puesto a mano: si ya hay fecha, esta sentencia no hace nada.
+ */
+function fillIfNull(
+  table: string,
+  id: string,
+  values: Readonly<Record<string, string | number | boolean | null>>,
+  emptyColumn: string,
+): string {
+  const sets = Object.entries(values).map(([column, value]) => `${column} = ${literal(value)}`).join(', ');
+  return `update ${table} set ${sets} where id = ${quote(id)} and ${emptyColumn} is null;`;
+}
+
 /** Entidades que el importador crea; las lista el deshacer. */
 export interface ImportPlan {
   readonly workIds: readonly string[];
@@ -306,6 +321,10 @@ $$;`);
             'is_original_edition',
             'release_status',
             'catalog_state',
+            // El año verificado se guarda como el 1 de enero con precisión `year`:
+            // la fecha exacta no está comprobada y el esquema lo deja dicho.
+            'released_on',
+            'released_precision',
           ],
           values: [
             editionId,
@@ -318,10 +337,23 @@ $$;`);
             false,
             'published',
             'published',
+            edition.year === null ? null : `${edition.year}-01-01`,
+            edition.year === null ? null : 'year',
           ],
           conflict: '(id)',
         }),
       );
+      // Las ediciones importadas antes de que existiera la columna no tienen año.
+      if (edition.year !== null) {
+        lines.push(
+          fillIfNull(
+            'public.editions',
+            editionId,
+            { released_on: `${edition.year}-01-01`, released_precision: 'year' },
+            'released_on',
+          ),
+        );
+      }
       if (edition.isbn13) {
         lines.push(
           insert({

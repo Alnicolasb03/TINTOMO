@@ -65,8 +65,34 @@ Capturas en `docs/capturas/demo-01/`.
 
 ## 7. Limitaciones que quedan
 
-- **El año de la edición no se muestra**, porque no está en la base. El importador guarda el estado de publicación pero **no la fecha**, y el esquema solo tiene `released_on`, que es una fecha completa. Poner el 1 de enero sería inventar un día. **Propuesta: añadir `release_year` en una migración**, que necesita autorización. El año sí está verificado en el conjunto de datos de CAT-02B.
+- **El año de la edición: migración escrita, pendiente de aplicar en la nube.** Ver «El año de la edición» más abajo.
 - **No hay portadas**: etapa C.
 - **No se puede registrar un ejemplar de una obra sin ediciones publicadas.** Con el catálogo actual, todas las obras tienen una.
 - **Condición y fecha de adquisición** existen en la tabla pero no en la app todavía.
 - **La colección no se puede compartir** desde la app: la visibilidad del perfil llega en la etapa E.
+
+## 8. El año de la edición
+
+El año de la edición española está verificado en CAT-02B —Arrugas 2007, Berserk Maximum 2017— pero no se podía guardar: `editions.released_on` es una **fecha completa** y las fuentes editoriales acreditan solo el año. Guardar el 1 de enero, a secas, sería afirmar un día que nadie ha publicado.
+
+**No se ha añadido una columna de año.** El esquema ya resuelve esto para las fechas previstas: `expected_on` va acompañada de `expected_precision`. La migración `20261124001200_demo01_edition_year.sql` aplica el mismo patrón a la fecha de salida:
+
+| Columna | Qué dice |
+|---|---|
+| `released_on` | La fecha, al **inicio** de la unidad verificada: 2007-01-01 |
+| `released_precision` | Qué parte está comprobada: `year`, `quarter`, `month` o `day` |
+
+Dos restricciones impiden el error:
+
+- **`released_needs_precision`:** fecha y precisión van juntas o no van. No hay fechas de procedencia desconocida.
+- **`released_precision_start_of_unit`:** con precisión de año, el día y el mes tienen que ser 1. Así una precisión de año **no puede esconder** un 15 de marzo inventado.
+
+Las fechas que ya existían en el seed son completas y quedan con precisión `day`.
+
+**La app no necesitó ningún cambio.** El dominio solo expone `year`, un número, así que ninguna pantalla puede imprimir un 1 de enero que no se ha verificado. El año aparece en cuanto el dato está en la base.
+
+El importador ya escribe las dos columnas. Para las nueve ediciones que se importaron antes de que existieran, genera una sentencia por edición con `and released_on is null`: es idempotente y **nunca pisa** una fecha más precisa puesta a mano.
+
+### Estado
+- **Comprobado en local**, con las migraciones y el seed sobre PGlite: `db-check` 84 de 84, con tres comprobaciones nuevas de las restricciones.
+- **En `tintomo-dev` todavía no está aplicada.** Hacen falta dos comandos con autorización: el `db push` de la migración y las nueve sentencias del año.

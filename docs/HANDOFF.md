@@ -2,6 +2,34 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-24 (tarde) — DEMO-01 · El año de la edición
+
+Producto autorizó la migración del año. **Nada aplicado todavía en Supabase Cloud:** el `db push` lo denegó el clasificador del modo automático.
+
+### Hecho
+- **Migración `20261124001200_demo01_edition_year.sql`.** No añade una columna de año: añade `released_precision` y reutiliza el patrón que el esquema ya usa para `expected_on`. «2007» se guarda como 2007-01-01 con precisión `year`.
+  - `released_needs_precision`: fecha y precisión van juntas o no van.
+  - `released_precision_start_of_unit`: con precisión de año, día y mes son 1. Una precisión de año no puede esconder un día inventado.
+  - Las fechas que ya había quedan con precisión `day`: son completas.
+- **`supabase/seed.sql`:** las once ediciones ficticias llevan su precisión.
+- **Importador:** las inserciones de edición ya escriben las dos columnas, y para las ediciones importadas antes se emite un `update ... and released_on is null` por edición, idempotente y que nunca pisa una fecha más precisa. Nuevo helper `fillIfNull`.
+- **`results/anadir-anio-primera-importacion.sql`:** las nueve sentencias del año, en una transacción, para las ediciones que ya están en la nube.
+- **La app no necesitó cambios:** el dominio solo expone `year`, así que ninguna pantalla puede imprimir un 1 de enero sin verificar.
+
+### Comprobado
+- `db-check` **84 de 84** (migraciones y seed sobre PGlite), con tres comprobaciones nuevas: fecha sin precisión rechazada, precisión de año con día concreto rechazada, año legítimo aceptado.
+- `catalog-import` **32 de 32**, con tres pruebas nuevas del SQL del año.
+- App **160 de 160**. Tipos y lint limpios en los dos paquetes tocados y en la app.
+- `db push --remote --dry-run`: aplicaría **solo** la migración nueva.
+- Lectura previa de `tintomo-dev`: **9 ediciones, 0 con fecha.** La migración no puede alterar ningún dato existente.
+
+### Cuidado
+- **`tintomo-dev` sigue sin la columna y sin los años.** Los dos comandos están en la respuesta de esa sesión; necesitan que producto los autorice o los ejecute.
+- El año se decidió **sin columna propia**: lo que producto aprobó como «añadir el año» se resolvió con precisión de fecha, que no duplica el dato. Si prefiere una columna `release_year`, se revierte con otra migración.
+
+### Siguiente decisión
+- Aplicar el año en `tintomo-dev`, y después la etapa B.
+
 ## Sesión 2026-11-24 — DEMO-01 · Fase 0 y Etapa A
 
 Nueva fase aprobada: conseguir una demo completa y creíble para portfolio. Rama **`demo-01`**, abierta desde `data-02b1-auth-lecturas`. **Sin fusionar y sin push.**
@@ -21,12 +49,12 @@ Nueva fase aprobada: conseguir una demo completa y creíble para portfolio. Rama
 - **Los tres conjuntos son independientes:** Berserk leída sin tener, Arrugas tenida sin leer, Batman deseado sin ninguna de las dos.
 
 ### Cuidado
-- **El año de la edición no se guarda.** El esquema solo tiene `released_on`, que es una fecha completa, y el importador no la rellena. Poner el 1 de enero sería inventarlo. **Hace falta una migración** con `release_year`, que necesita autorización.
+- **El año de la edición: migración escrita y probada en local, SIN APLICAR en `tintomo-dev`.** Faltan dos comandos, los dos bloqueados por el clasificador del modo automático y a la espera de permiso: el `db push` y el fichero del año.
 - PostgREST exige nombrar las claves ajenas al encadenar `editions` con `publishers` y `publications` con `publication_contents`. Hay prueba que lo fija.
 - La cuenta de producto tiene ahora un ejemplar de Arrugas y un deseado de Batman, creados en la prueba.
 
 ### Siguiente decisión
-- Autorizar la migración del año de edición.
+- Permitir los dos comandos del año en `tintomo-dev` (ver la sesión siguiente).
 - Seguir con la etapa B: ampliar el catálogo a 30-50 obras.
 
 ## Sesión 2026-11-16 (noche) — Validación final de DATA-02B1
