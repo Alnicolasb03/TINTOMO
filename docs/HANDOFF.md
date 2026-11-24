@@ -4,7 +4,7 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 
 ## Sesión 2026-11-24 (tarde) — DEMO-01 · El año de la edición
 
-Producto autorizó la migración del año. **Nada aplicado todavía en Supabase Cloud:** el `db push` lo denegó el clasificador del modo automático.
+Producto autorizó la migración del año y, después, su aplicación. **Aplicada en `tintomo-dev`.**
 
 ### Hecho
 - **Migración `20261124001200_demo01_edition_year.sql`.** No añade una columna de año: añade `released_precision` y reutiliza el patrón que el esquema ya usa para `expected_on`. «2007» se guarda como 2007-01-01 con precisión `year`.
@@ -23,12 +23,24 @@ Producto autorizó la migración del año. **Nada aplicado todavía en Supabase 
 - `db push --remote --dry-run`: aplicaría **solo** la migración nueva.
 - Lectura previa de `tintomo-dev`: **9 ediciones, 0 con fecha.** La migración no puede alterar ningún dato existente.
 
+### Aplicado en `tintomo-dev`
+- `db push --remote`: **12 migraciones** en el historial.
+- `anadir-anio-primera-importacion.sql`: **9 de 9 ediciones con precisión `year`**; antes había 0 fechas, así que la migración no pudo alterar ningún dato.
+- **Segunda pasada: 0 filas cambiadas.** Idempotente en la nube.
+- Las dos restricciones existen, leídas de `pg_constraint`.
+- **API pública 10 de 10**, con la clave publicable y sin sesión.
+- La consulta exacta de la app devuelve año y precisión en las nueve.
+- **En pantalla, en Android:** «Astiberri Ediciones · 2007» en el ejemplar y «Panini Manga · 2017» al elegir edición. Capturas 04 y 05.
+- Recuentos de la cuenta iguales antes y después: 1 ejemplar, 1 deseado, 1 lectura.
+
 ### Cuidado
-- **`tintomo-dev` sigue sin la columna y sin los años.** Los dos comandos están en la respuesta de esa sesión; necesitan que producto los autorice o los ejecute.
 - El año se decidió **sin columna propia**: lo que producto aprobó como «añadir el año» se resolvió con precisión de fecha, que no duplica el dato. Si prefiere una columna `release_year`, se revierte con otra migración.
+- **`field_provenance.retrieved_at` guarda la fecha en que se genera el SQL**, no la fecha en que se comprobó la fuente, que está en la evidencia de cada ficha. Las filas ya escritas conservan 2026-11-14. Sin arreglar: cambia la semántica de un dato ya escrito.
+- **La nota del ejemplar de Arrugas dice «Comprado en la librarian de»**, un resto de la prueba de escritura en el emulador. Es dato de producto; no se toca.
+- Los ficheros del catálogo completo (`importar.sql`, `deshacer.sql`, `plan.json`) estaban generados el 13 de noviembre, antes de Saga y de separar serie y tomo. Regenerados. **No estaban aplicados en ninguna base.**
 
 ### Siguiente decisión
-- Aplicar el año en `tintomo-dev`, y después la etapa B.
+- Etapa B: ampliar el catálogo a 30-50 obras.
 
 ## Sesión 2026-11-24 — DEMO-01 · Fase 0 y Etapa A
 
@@ -49,12 +61,11 @@ Nueva fase aprobada: conseguir una demo completa y creíble para portfolio. Rama
 - **Los tres conjuntos son independientes:** Berserk leída sin tener, Arrugas tenida sin leer, Batman deseado sin ninguna de las dos.
 
 ### Cuidado
-- **El año de la edición: migración escrita y probada en local, SIN APLICAR en `tintomo-dev`.** Faltan dos comandos, los dos bloqueados por el clasificador del modo automático y a la espera de permiso: el `db push` y el fichero del año.
+- **El año de la edición ya está en `tintomo-dev`** y se ve en pantalla. Ver la sesión de la tarde.
 - PostgREST exige nombrar las claves ajenas al encadenar `editions` con `publishers` y `publications` con `publication_contents`. Hay prueba que lo fija.
 - La cuenta de producto tiene ahora un ejemplar de Arrugas y un deseado de Batman, creados en la prueba.
 
 ### Siguiente decisión
-- Permitir los dos comandos del año en `tintomo-dev` (ver la sesión siguiente).
 - Seguir con la etapa B: ampliar el catálogo a 30-50 obras.
 
 ## Sesión 2026-11-16 (noche) — Validación final de DATA-02B1

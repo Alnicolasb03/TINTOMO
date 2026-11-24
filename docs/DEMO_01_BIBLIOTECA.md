@@ -65,7 +65,7 @@ Capturas en `docs/capturas/demo-01/`.
 
 ## 7. Limitaciones que quedan
 
-- **El año de la edición: migración escrita, pendiente de aplicar en la nube.** Ver «El año de la edición» más abajo.
+- **El año de la edición ya se muestra.** Ver «El año de la edición» más abajo.
 - **No hay portadas**: etapa C.
 - **No se puede registrar un ejemplar de una obra sin ediciones publicadas.** Con el catálogo actual, todas las obras tienen una.
 - **Condición y fecha de adquisición** existen en la tabla pero no en la app todavía.
@@ -93,6 +93,19 @@ Las fechas que ya existían en el seed son completas y quedan con precisión `da
 
 El importador ya escribe las dos columnas. Para las nueve ediciones que se importaron antes de que existieran, genera una sentencia por edición con `and released_on is null`: es idempotente y **nunca pisa** una fecha más precisa puesta a mano.
 
-### Estado
-- **Comprobado en local**, con las migraciones y el seed sobre PGlite: `db-check` 84 de 84, con tres comprobaciones nuevas de las restricciones.
-- **En `tintomo-dev` todavía no está aplicada.** Hacen falta dos comandos con autorización: el `db push` de la migración y las nueve sentencias del año.
+### Estado: aplicado en `tintomo-dev` el 2026-11-24
+
+| Comprobación | Resultado |
+|---|---|
+| Migraciones en local sobre PGlite | `db-check` **84 de 84**, con tres comprobaciones nuevas de las restricciones |
+| `db push --remote` | 12 migraciones en el historial |
+| Las dos restricciones existen en la nube | Leídas de `pg_constraint`, con su definición |
+| Los nueve años | **9 de 9 con precisión `year`**; antes había 0 fechas |
+| Segunda pasada del fichero del año | **0 filas cambiadas**: idempotente |
+| API pública con la clave publicable | **10 de 10**, 0 fallos |
+| La consulta de la app, tal cual | Las nueve ediciones devuelven año y precisión |
+| **En pantalla, en Android** | «Astiberri Ediciones · 2007» en el ejemplar; «Panini Manga · 2017» al elegir edición |
+
+Capturas `04-ejemplar-con-anio.png` y `05-elegir-edicion-con-anio.png`.
+
+Los recuentos de la cuenta no cambiaron: **1 ejemplar, 1 deseado, 1 lectura** antes y después.
