@@ -2,6 +2,30 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-11-30 — `demo-01` subida a GitHub
+
+Autorizada por producto. **Solo subida: sin fusionar, sin `--force` y sin reescribir el historial.**
+
+### Hecho
+- **`git push --set-upstream origin demo-01`.** Rama nueva en el repositorio privado, en `195724d`, con seguimiento configurado.
+- **16 commits** que solo estaban en el portátil, del importador del catálogo real al año de la edición.
+
+### Comprobado
+- `origin` apunta solo a `https://github.com/Alnicolasb03/TINTOMO.git`.
+- `git ls-remote`: tres ramas, y `demo-01` en el mismo commit que la local.
+- **Sin claves en ningún fichero versionado.** Solo marcadores `sb_publishable_…` en la documentación y los tres `.env.example`.
+- Árbol de trabajo limpio antes y después.
+
+### Cuidado
+- **`data-02b1-auth-lecturas` figura «13 por delante» de su rama remota.** No falta nada por guardar: `demo-01` contiene esos trece commits y ya están en GitHub. Es solo que el puntero antiguo de esa rama no se movió.
+- **Las capturas llevan el correo personal** en la cabecera de Biblioteca, y el HANDOFF lo nombra. Da igual mientras el repositorio sea privado; **hay que limpiarlo antes de hacerlo público**.
+- **El README es del primer día** y dice que Supabase está «aún sin conectar». Es falso desde hace semanas. Fase 6.
+- **No hay licencia.**
+- Nada fusionado en `main`.
+
+### Siguiente decisión
+- Etapa B: ampliar el catálogo a 30-50 obras.
+
 ## Sesión 2026-11-24 (tarde) — DEMO-01 · El año de la edición
 
 Producto autorizó la migración del año y, después, su aplicación. **Aplicada en `tintomo-dev`.**

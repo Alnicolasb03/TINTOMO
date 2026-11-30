@@ -38,6 +38,7 @@ Actualizado: 2026-11-16.
 - [x] **Primera importación real en `tintomo-dev`**, el 2026-11-14: nueve obras con su serie, publicación, edición e ISBN. Idempotente, verificada por la API pública (10 comprobaciones, 0 fallos) y sin tocar ningún dato de personas.
 - [x] **DEMO-01 · Etapa A:** Biblioteca completa con la cuenta. Mi colección y Deseados dejan de ser demostración: ejemplares con edición, ISBN, formato y nota, y deseos de una edición o de cualquiera. Tener, leer y desear comprobados como independientes en `tintomo-dev`. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
 - [x] **DEMO-01 · Año de la edición**, aplicado en `tintomo-dev` el 2026-11-24: migración `20261124001200` y los nueve años verificados. Guarda `released_precision` junto a `released_on`, no una columna de año. 12 migraciones en el historial, API pública 10 de 10, idempotente, y el año en pantalla en Android. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
+- [x] **Rama `demo-01` en GitHub**, subida el 2026-11-30 al repositorio privado: 16 commits, con seguimiento, sin fusionar en `main` y sin reescribir el historial. Contiene también los 13 commits de `data-02b1-auth-lecturas`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
