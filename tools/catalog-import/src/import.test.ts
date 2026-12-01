@@ -420,10 +420,18 @@ test('la selección del catálogo inicial apunta a referencias que existen en CA
     readFileSync(resolve(root, '..', 'catalog-audit', 'sample', 'sample.json'), 'utf8'),
   ) as SampleReference[];
   const ids = new Set(samples.map((sample) => sample.id));
-  assert.ok(selections.works.length >= 20, 'el catálogo inicial debe tener al menos 20 obras');
-  assert.ok(selections.works.length <= 30, 'el catálogo inicial no debe pasar de 30 obras');
+  assert.ok(selections.works.length >= 20, 'el catálogo debe tener al menos 20 obras');
+  assert.ok(selections.works.length <= 50, 'el catálogo no debe pasar de 50 obras');
   for (const work of selections.works) {
-    assert.ok(ids.has(work.sampleId), `${work.key} apunta a ${work.sampleId}, que no está en la muestra`);
+    if (work.sampleId !== undefined) {
+      assert.ok(ids.has(work.sampleId), `${work.key} apunta a ${work.sampleId}, que no está en la muestra`);
+      continue;
+    }
+    // Una obra verificada fuera de la muestra de CAT-01 trae su propia procedencia.
+    assert.ok(
+      work.edicionEspanola && work.edicionEspanola.evidence.length > 0,
+      `${work.key} no está en la muestra de CAT-01 y tampoco trae edición española con procedencia`,
+    );
   }
 });
 

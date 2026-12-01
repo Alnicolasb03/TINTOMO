@@ -44,6 +44,16 @@
         "mortadelo-sulfato-atomico",
         "solo-leveling"
       ]
+    },
+    "lote-4": {
+      "descripcion": "DEMO-01 etapa B, cuarto lote: cinco obras verificadas fuera de la muestra de CAT-01, para pasar de treinta y reforzar lo británico, la bande dessinée, el manhwa y el deporte.",
+      "obras": [
+        "from-hell",
+        "haikyu",
+        "el-incal",
+        "tintin-loto-azul",
+        "tower-of-god"
+      ]
     }
   }
 }

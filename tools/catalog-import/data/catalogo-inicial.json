@@ -3211,6 +3211,489 @@
           }
         ]
       }
+    },
+    {
+      "key": "from-hell",
+      "canonicalTitle": "From Hell",
+      "originalLanguage": "en",
+      "countryOfOrigin": "GB",
+      "firstPublishedYear": null,
+      "status": "completed",
+      "titles": [
+        {
+          "title": "From Hell",
+          "languageCode": "en",
+          "kind": "original",
+          "isPrimary": true
+        },
+        {
+          "title": "From Hell",
+          "languageCode": "es",
+          "kind": "localized",
+          "isPrimary": true
+        }
+      ],
+      "credits": [
+        {
+          "name": "Alan Moore",
+          "role": "writer",
+          "countryCode": "GB"
+        },
+        {
+          "name": "Eddie Campbell",
+          "role": "artist",
+          "countryCode": "GB"
+        }
+      ],
+      "originalPublisher": null,
+      "tradition": "comic_british",
+      "demography": null,
+      "genres": [
+        "terror",
+        "historico",
+        "misterio"
+      ],
+      "wikidata": null,
+      "provenance": {
+        "canonicalTitle": "tintomo-editorial",
+        "titles": "tintomo-editorial",
+        "credits": "tintomo-editorial",
+        "tradition": "tintomo-editorial",
+        "genres": "tintomo-editorial",
+        "spanishEdition": "tintomo-editorial"
+      },
+      "evidence": [
+        {
+          "url": "https://www.planetadelibros.com/libro-from-hell-nueva-edicion/387775",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding"
+          ]
+        },
+        {
+          "url": "https://www.todostuslibros.com/libros/from-hell-nueva-edicion_9788411611398",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding"
+          ]
+        }
+      ],
+      "spanishEdition": {
+        "publisher": "Planeta Cómic",
+        "publicationKind": "integral",
+        "numberLabel": null,
+        "numberSort": null,
+        "title": "From Hell (nueva edición)",
+        "year": 2024,
+        "isbn13": "9788411611398",
+        "isbn10": null,
+        "format": "hardcover",
+        "editionLabel": "Reedición",
+        "isReissue": true,
+        "evidence": [
+          {
+            "url": "https://www.planetadelibros.com/libro-from-hell-nueva-edicion/387775",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding"
+            ]
+          },
+          {
+            "url": "https://www.todostuslibros.com/libros/from-hell-nueva-edicion_9788411611398",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding"
+            ]
+          }
+        ],
+        "sampleId": "manual:from-hell"
+      }
+    },
+    {
+      "key": "haikyu",
+      "canonicalTitle": "Haikyû!!",
+      "originalLanguage": "ja",
+      "countryOfOrigin": "JP",
+      "firstPublishedYear": null,
+      "status": "completed",
+      "titles": [
+        {
+          "title": "ハイキュー!!",
+          "languageCode": "ja",
+          "kind": "original",
+          "isPrimary": true
+        },
+        {
+          "title": "Haikyû!!",
+          "languageCode": "es",
+          "kind": "localized",
+          "isPrimary": true
+        }
+      ],
+      "credits": [
+        {
+          "name": "Haruichi Furudate",
+          "role": "creator",
+          "nativeName": "古舘 春一",
+          "countryCode": "JP"
+        }
+      ],
+      "originalPublisher": null,
+      "tradition": "manga",
+      "demography": "shonen",
+      "genres": [
+        "deportes",
+        "drama",
+        "comedia"
+      ],
+      "wikidata": null,
+      "provenance": {
+        "canonicalTitle": "tintomo-editorial",
+        "titles": "tintomo-editorial",
+        "credits": "tintomo-editorial",
+        "tradition": "tintomo-editorial",
+        "genres": "tintomo-editorial",
+        "demography": "tintomo-editorial",
+        "spanishEdition": "tintomo-editorial"
+      },
+      "evidence": [
+        {
+          "url": "https://www.planetadelibros.com/libro-haikyu-n-0145/334581",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding",
+            "creators"
+          ]
+        }
+      ],
+      "spanishEdition": {
+        "publisher": "Planeta Cómic",
+        "publicationKind": "volume",
+        "numberLabel": "nº 01/45",
+        "numberSort": 1,
+        "title": "Haikyû!! nº 01/45",
+        "year": 2021,
+        "isbn13": "9788413426259",
+        "isbn10": null,
+        "format": "paperback",
+        "editionLabel": null,
+        "isReissue": false,
+        "evidence": [
+          {
+            "url": "https://www.planetadelibros.com/libro-haikyu-n-0145/334581",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding",
+              "creators"
+            ]
+          }
+        ],
+        "sampleId": "manual:haikyu",
+        "seriesTitle": "Haikyû!!"
+      }
+    },
+    {
+      "key": "el-incal",
+      "canonicalTitle": "L'Incal",
+      "originalLanguage": "fr",
+      "countryOfOrigin": "FR",
+      "firstPublishedYear": null,
+      "status": "completed",
+      "titles": [
+        {
+          "title": "L'Incal",
+          "languageCode": "fr",
+          "kind": "original",
+          "isPrimary": true
+        },
+        {
+          "title": "El Incal",
+          "languageCode": "es",
+          "kind": "localized",
+          "isPrimary": true
+        }
+      ],
+      "credits": [
+        {
+          "name": "Alejandro Jodorowsky",
+          "role": "writer"
+        },
+        {
+          "name": "Mœbius",
+          "role": "artist",
+          "countryCode": "FR"
+        }
+      ],
+      "originalPublisher": null,
+      "tradition": "bande_dessinee",
+      "demography": null,
+      "genres": [
+        "ciencia_ficcion",
+        "aventura",
+        "fantasia"
+      ],
+      "wikidata": null,
+      "provenance": {
+        "canonicalTitle": "tintomo-editorial",
+        "titles": "tintomo-editorial",
+        "credits": "tintomo-editorial",
+        "tradition": "tintomo-editorial",
+        "genres": "tintomo-editorial",
+        "spanishEdition": "tintomo-editorial"
+      },
+      "evidence": [
+        {
+          "url": "https://www.polifemo.com/libros/el-incal-integral/207922/",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding"
+          ]
+        }
+      ],
+      "spanishEdition": {
+        "publisher": "Reservoir Books",
+        "publicationKind": "integral",
+        "numberLabel": null,
+        "numberSort": null,
+        "title": "El Incal (Integral)",
+        "year": 2017,
+        "isbn13": "9788416709298",
+        "isbn10": null,
+        "format": "hardcover",
+        "editionLabel": null,
+        "isReissue": null,
+        "evidence": [
+          {
+            "url": "https://www.polifemo.com/libros/el-incal-integral/207922/",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding"
+            ]
+          }
+        ],
+        "sampleId": "manual:el-incal"
+      }
+    },
+    {
+      "key": "tintin-loto-azul",
+      "canonicalTitle": "Le Lotus bleu",
+      "originalLanguage": "fr",
+      "countryOfOrigin": "BE",
+      "firstPublishedYear": null,
+      "status": "completed",
+      "titles": [
+        {
+          "title": "Le Lotus bleu",
+          "languageCode": "fr",
+          "kind": "original",
+          "isPrimary": true
+        },
+        {
+          "title": "El loto azul",
+          "languageCode": "es",
+          "kind": "localized",
+          "isPrimary": true
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hergé",
+          "role": "creator",
+          "countryCode": "BE"
+        }
+      ],
+      "originalPublisher": null,
+      "tradition": "bande_dessinee",
+      "demography": null,
+      "genres": [
+        "aventura",
+        "misterio"
+      ],
+      "wikidata": null,
+      "provenance": {
+        "canonicalTitle": "tintomo-editorial",
+        "titles": "tintomo-editorial",
+        "credits": "tintomo-editorial",
+        "tradition": "tintomo-editorial",
+        "genres": "tintomo-editorial",
+        "spanishEdition": "tintomo-editorial"
+      },
+      "evidence": [
+        {
+          "url": "https://www.polifemo.com/libros/el-loto-azul-las-aventuras-de-tintin-5/265006/",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding",
+            "collection"
+          ]
+        }
+      ],
+      "spanishEdition": {
+        "publisher": "Editorial Juventud",
+        "publicationKind": "album",
+        "numberLabel": "5",
+        "numberSort": 5,
+        "title": "El loto azul",
+        "year": 2024,
+        "isbn13": "9788426109262",
+        "isbn10": null,
+        "format": "hardcover",
+        "editionLabel": null,
+        "isReissue": null,
+        "evidence": [
+          {
+            "url": "https://www.polifemo.com/libros/el-loto-azul-las-aventuras-de-tintin-5/265006/",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding",
+              "collection"
+            ]
+          }
+        ],
+        "sampleId": "manual:tintin-loto-azul",
+        "seriesTitle": "Las aventuras de Tintín"
+      }
+    },
+    {
+      "key": "tower-of-god",
+      "canonicalTitle": "신의 탑",
+      "originalLanguage": "ko",
+      "countryOfOrigin": "KR",
+      "firstPublishedYear": null,
+      "status": "ongoing",
+      "titles": [
+        {
+          "title": "신의 탑",
+          "languageCode": "ko",
+          "kind": "original",
+          "isPrimary": true
+        },
+        {
+          "title": "Tower of God",
+          "languageCode": "es",
+          "kind": "localized",
+          "isPrimary": true
+        }
+      ],
+      "credits": [
+        {
+          "name": "SIU",
+          "role": "creator",
+          "countryCode": "KR"
+        }
+      ],
+      "originalPublisher": null,
+      "tradition": "manhwa",
+      "demography": null,
+      "genres": [
+        "fantasia",
+        "aventura",
+        "accion"
+      ],
+      "wikidata": null,
+      "provenance": {
+        "canonicalTitle": "tintomo-editorial",
+        "titles": "tintomo-editorial",
+        "credits": "tintomo-editorial",
+        "tradition": "tintomo-editorial",
+        "genres": "tintomo-editorial",
+        "spanishEdition": "tintomo-editorial"
+      },
+      "evidence": [
+        {
+          "url": "https://www.todostuslibros.com/libros/tower-of-god-1_9788411019422",
+          "checkedOn": "2026-12-01",
+          "observed": [
+            "isbn",
+            "publisher",
+            "year",
+            "title",
+            "pages",
+            "binding",
+            "creators"
+          ]
+        }
+      ],
+      "spanishEdition": {
+        "publisher": "Panini España",
+        "publicationKind": "volume",
+        "numberLabel": "1",
+        "numberSort": 1,
+        "title": "Tower of God 1",
+        "year": 2022,
+        "isbn13": "9788411019422",
+        "isbn10": null,
+        "format": "paperback",
+        "editionLabel": "Reedición",
+        "isReissue": true,
+        "evidence": [
+          {
+            "url": "https://www.todostuslibros.com/libros/tower-of-god-1_9788411019422",
+            "checkedOn": "2026-12-01",
+            "observed": [
+              "isbn",
+              "publisher",
+              "year",
+              "title",
+              "pages",
+              "binding",
+              "creators"
+            ]
+          }
+        ],
+        "sampleId": "manual:tower-of-god",
+        "seriesTitle": "Tower of God"
+      }
     }
   ]
 }

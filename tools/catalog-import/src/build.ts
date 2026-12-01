@@ -22,7 +22,12 @@ export interface SampleReference {
 /** Una decisión editorial del catálogo inicial. */
 export interface Selection {
   readonly key: string;
-  readonly sampleId: string;
+  /**
+   * Referencia de la muestra de CAT-01. Se puede omitir cuando la obra se
+   * verificó fuera de esa muestra; entonces `edicionEspanola` es obligatoria y
+   * aporta su propia procedencia.
+   */
+  readonly sampleId?: string;
   readonly canonicalTitle: string;
   readonly originalLanguage: string;
   readonly countryOfOrigin: string;
@@ -112,8 +117,14 @@ export function buildDataset(
   const byKey = new Map(confirmations.map((item) => [item.key, item]));
 
   const works: WorkRecord[] = selections.map((selection) => {
-    const sample = byId.get(selection.sampleId);
-    if (!sample) throw new Error(`La muestra de CAT-01 no tiene ${selection.sampleId} (${selection.key})`);
+    const sample = selection.sampleId === undefined ? undefined : byId.get(selection.sampleId);
+    if (selection.sampleId !== undefined && !sample) {
+      throw new Error(`La muestra de CAT-01 no tiene ${selection.sampleId} (${selection.key})`);
+    }
+    // Sin muestra, la edición verificada a mano es la única procedencia posible.
+    if (!sample && !selection.edicionEspanola) {
+      throw new Error(`«${selection.key}» no tiene muestra de CAT-01 ni edición española verificada`);
+    }
     const confirmed = selection.wikidataRechazado ? undefined : byKey.get(selection.key);
 
     const provenance: Record<string, SourceId> = {
@@ -135,7 +146,9 @@ export function buildDataset(
 
     const baseEdition = selection.edicionEspanola
       ? { ...selection.edicionEspanola, sampleId: selection.edicionEspanola.sampleId ?? `manual:${selection.key}` }
-      : buildSpanishEdition(sample);
+      : sample
+        ? buildSpanishEdition(sample)
+        : null;
     const spanishEdition: SpanishEdition | null = baseEdition
       ? {
           ...baseEdition,
@@ -164,11 +177,11 @@ export function buildDataset(
       // la hay; si no, la de la referencia de CAT-01.
       evidence: selection.edicionEspanola
         ? [...selection.edicionEspanola.evidence]
-        : toEvidence(sample.evidence),
+        : toEvidence(sample?.evidence ?? []),
       spanishEdition,
       ...(selection.wikidataRechazado
         ? { notes: `Wikidata rechazado a mano: ${selection.wikidataRechazado}` }
-        : sample.verification !== 'verificada'
+        : sample && sample.verification !== 'verificada'
           ? { notes: `La referencia ${sample.id} de CAT-01 es parcial: se importa la obra, no la edición.` }
           : {}),
     } satisfies WorkRecord;
