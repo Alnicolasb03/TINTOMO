@@ -2,6 +2,35 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-12-01 — DEMO-01 · Etapa B: el catálogo a 34 obras
+
+Autorizada lote a lote por producto. **Tres escrituras de catálogo en la nube, ninguna destructiva.**
+
+### Hecho
+- **Lotes 2 y 3:** las veinte obras que quedaban de CAT-02B. El catálogo pasa de 9 a 29.
+- **Lote 4:** cinco obras nuevas verificadas fuera de la muestra de CAT-01 —From Hell, Haikyû!!, El Incal, El loto azul y Tower of God—, que lo dejan en **34**.
+- **El importador admite obras sin `sampleId`** cuando traen su propia edición española con procedencia. Antes toda obra tenía que estar en la muestra de CAT-01.
+- `docs/DEMO_01_CATALOGO.md`.
+
+### Comprobado
+- Validación **0 errores** en los tres lotes; ninguno de los identificadores existía ya en la nube.
+- **Idempotencia:** segunda pasada de los lotes 2 y 4, 0 filas nuevas.
+- **API pública 10 de 10**, con la clave publicable y sin sesión.
+- **En la app:** el selector lista las **34** con título en español y autoría; «From Hell (nueva edición) · Planeta Cómic · 2024 · ISBN 9788411611398» en el paso de elegir edición. Capturas 06, 07 y 08.
+- **La cuenta no se tocó:** 1 lectura, 1 ejemplar y 1 deseado antes y después de cada lote.
+- Importador 32 de 32, `db-check` 84 de 84.
+- Tres fichas verificadas a mano antes de importar (One Piece, Nana, Astérix). La sospecha sobre el año de One Piece era infundada.
+
+### Cuidado
+- **El fumetto se queda con una sola obra.** Dylan Dog se descartó: la web de Aleta rechaza la conexión y la de Panini rompe el lector de páginas. No se importa nada sin fuente legible.
+- **El invierno del dibujante, descartado por datos contradictorios:** Astiberri da 144 páginas y «edición 10», Marcial Pons 139 y «7ª ed.», y solo una da año.
+- **El Incal entró sin identificador de Wikidata ni año de primera publicación:** el candidato no acreditaba a sus autores.
+- **Los manhwa se muestran como «Otros»** en la app: la sección no los distingue. Etapa D.
+- Sin cubiertas: etapa C.
+
+### Siguiente decisión
+- Etapa C: portadas, con la investigación de derechos por delante.
+
 ## Sesión 2026-11-30 — `demo-01` subida a GitHub
 
 Autorizada por producto. **Solo subida: sin fusionar, sin `--force` y sin reescribir el historial.**
