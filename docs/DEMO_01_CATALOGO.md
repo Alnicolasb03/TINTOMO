@@ -63,7 +63,17 @@ Elegí las tres que más dudas daban:
 
 ## 5. Lo que falta
 
-- **Pasar de treinta.** Veintinueve se queda justo por debajo del mínimo acordado. El **lote 4** está preparado con cinco obras verificadas fuera de la muestra de CAT-01.
+- **Pasar de treinta.** Veintinueve se queda justo por debajo del mínimo acordado. El **lote 4** está generado y validado, a la espera de autorización: cinco obras verificadas fuera de la muestra de CAT-01, con 0 errores, ninguno de sus identificadores ya en la nube y su deshacer. Dejaría el catálogo en **34**.
+
+| Obra | Edición española | Wikidata |
+|---|---|---|
+| From Hell | Planeta Cómic, 2024, 9788411611398 | Q513101, 1989 |
+| Haikyû!! nº 01/45 | Planeta Cómic, 2021, 9788413426259 | Q326642, 2012 |
+| El Incal (Integral) | Reservoir Books, 2017, 9788416709298 | **Sin confirmar** |
+| El loto azul | Editorial Juventud, 2024, 9788426109262 | Q76210, 1936 |
+| Tower of God 1 | Panini España, 2022, 9788411019422 | Q487202, 2010 |
+
+La consulta a Wikidata no cambió el identificador ni el año de ninguna de las 29 ya importadas. El Incal entraría sin identificador externo ni año de primera publicación: el candidato que devolvió Wikidata no acreditaba a sus autores, y no se acepta una coincidencia que no se pueda comprobar.
 - **El fumetto sigue con una sola obra.** Lo intenté con Dylan Dog y no pude: la web de Aleta rechaza la conexión y la de Panini rompe el lector de páginas. No se importa nada sin fuente legible.
 - **El manhwa se muestra como «Otros»** en la app. La sección no distingue manhwa de cómic; es cosa de la etapa D.
 - **Sin cubiertas**, que es la etapa C.

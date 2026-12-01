@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-13",
+  "checkedOn": "2026-12-01",
   "confirmations": [
     {
       "key": "one-piece",
@@ -174,6 +174,36 @@
       "qid": "Q65551313",
       "firstPublishedYear": 2016,
       "publisherLabel": "D&C Media"
+    },
+    {
+      "key": "from-hell",
+      "qid": "Q513101",
+      "firstPublishedYear": 1989,
+      "publisherLabel": null
+    },
+    {
+      "key": "haikyu",
+      "qid": "Q326642",
+      "firstPublishedYear": 2012,
+      "publisherLabel": "Jump Comics"
+    },
+    {
+      "key": "el-incal",
+      "qid": null,
+      "firstPublishedYear": null,
+      "publisherLabel": null
+    },
+    {
+      "key": "tintin-loto-azul",
+      "qid": "Q76210",
+      "firstPublishedYear": 1936,
+      "publisherLabel": "Casterman"
+    },
+    {
+      "key": "tower-of-god",
+      "qid": "Q487202",
+      "firstPublishedYear": 2010,
+      "publisherLabel": "Naver"
     }
   ],
   "log": [
@@ -454,6 +484,55 @@
         "Q1667921"
       ],
       "label": "Solo leveling"
+    },
+    {
+      "key": "from-hell",
+      "query": "From Hell",
+      "decision": "aceptado por autoría: Alan Moore",
+      "qid": "Q513101",
+      "instanceOf": [
+        "Q3297186"
+      ],
+      "label": "From Hell"
+    },
+    {
+      "key": "haikyu",
+      "query": "Haikyû!!",
+      "decision": "aceptado por autoría: Haruichi Furudate",
+      "qid": "Q326642",
+      "instanceOf": [
+        "Q21198342"
+      ],
+      "label": "Haikyū!!"
+    },
+    {
+      "key": "el-incal",
+      "query": "El Incal",
+      "decision": "ningún candidato válido — Q92796: autores sin autor",
+      "qid": null,
+      "instanceOf": [],
+      "label": null
+    },
+    {
+      "key": "tintin-loto-azul",
+      "query": "Le Lotus bleu",
+      "decision": "aceptado por autoría: Hergé",
+      "qid": "Q76210",
+      "instanceOf": [
+        "Q2831984"
+      ],
+      "label": "El Loto Azul"
+    },
+    {
+      "key": "tower-of-god",
+      "query": "신의 탑",
+      "decision": "aceptado por autoría: SIU",
+      "qid": "Q487202",
+      "instanceOf": [
+        "Q7978994",
+        "Q74262765"
+      ],
+      "label": "Torre de Dios"
     }
   ]
 }
