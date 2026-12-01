@@ -14,6 +14,36 @@
         "arrugas",
         "saga"
       ]
+    },
+    "lote-2": {
+      "descripcion": "DEMO-01 etapa B, segundo lote: diez obras ya verificadas en CAT-02B. Shonen, shojo, seinen, Image, Skybound, bande dessinée, fumetto y cómic español.",
+      "obras": [
+        "one-piece",
+        "dragon-ball",
+        "monster",
+        "nana",
+        "sailor-moon",
+        "the-walking-dead",
+        "invincible",
+        "blacksad",
+        "corto-maltes-balada",
+        "paracuellos"
+      ]
+    },
+    "lote-3": {
+      "descripcion": "DEMO-01 etapa B, tercer lote: las diez restantes de CAT-02B. Completa seinen, shojo, DC, bande dessinée, británico, humor español y manhwa.",
+      "obras": [
+        "akira",
+        "chainsaw-man",
+        "kimetsu-no-yaiba",
+        "fruits-basket",
+        "batman-year-one",
+        "asterix-le-gaulois",
+        "persepolis",
+        "judge-dredd-vs-death",
+        "mortadelo-sulfato-atomico",
+        "solo-leveling"
+      ]
     }
   }
 }

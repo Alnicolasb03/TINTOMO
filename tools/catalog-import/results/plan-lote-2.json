@@ -1,0 +1,22 @@
+{
+  "subconjunto": "lote-2",
+  "obras": [
+    "one-piece",
+    "dragon-ball",
+    "monster",
+    "nana",
+    "sailor-moon",
+    "the-walking-dead",
+    "invincible",
+    "blacksad",
+    "corto-maltes-balada",
+    "paracuellos"
+  ],
+  "generatedOn": "2026-12-01",
+  "works": 10,
+  "people": 13,
+  "publishers": 4,
+  "series": 10,
+  "publications": 10,
+  "editions": 10
+}

@@ -1,0 +1,22 @@
+{
+  "subconjunto": "lote-3",
+  "obras": [
+    "akira",
+    "chainsaw-man",
+    "kimetsu-no-yaiba",
+    "fruits-basket",
+    "batman-year-one",
+    "asterix-le-gaulois",
+    "persepolis",
+    "judge-dredd-vs-death",
+    "mortadelo-sulfato-atomico",
+    "solo-leveling"
+  ],
+  "generatedOn": "2026-12-01",
+  "works": 10,
+  "people": 15,
+  "publishers": 6,
+  "series": 10,
+  "publications": 10,
+  "editions": 10
+}
