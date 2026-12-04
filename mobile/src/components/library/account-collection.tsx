@@ -32,6 +32,7 @@ function unavailableWork(id: string): Work {
     workFormats: [],
     ink: 'cyan',
     volumes: null,
+  cover: null,
   };
 }
 

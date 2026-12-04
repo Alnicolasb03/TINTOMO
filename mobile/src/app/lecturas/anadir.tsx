@@ -9,6 +9,8 @@ import { NText } from '@/components/nocturne/n-text';
 import type { Work } from '@/domain/catalog';
 import { sectionOf } from '@/domain/taxonomy';
 import type { DataErrorKind } from '@/data/supabase/errors';
+import { CoverArt } from '@/components/cover-art';
+import { CoverCredit } from '@/components/cover-credit';
 import { strings } from '@/i18n/es';
 import { useAuth } from '@/state/auth';
 import { useMyReadings } from '@/state/my-readings';
@@ -136,24 +138,33 @@ export default function AddReadingScreen() {
                   disabled={already}
                   onPress={() => setChosen(work)}
                   style={styles.row}>
-                  <NText variant="workTitle">{work.title}</NText>
-                  <NText variant="meta">{byline}</NText>
-                  {already ? (
-                    <NText variant="metaStrong" style={{ color: nocturne.accent.primary }}>
-                      {strings.readings.alreadyAdded}
-                    </NText>
-                  ) : null}
+                  {/* La portada es decorativa: la fila ya se nombra entera. */}
+                  <CoverArt work={work} width={COVER_WIDTH} showTitle={false} decorative />
+                  <View style={styles.rowText}>
+                    <NText variant="workTitle">{work.title}</NText>
+                    <NText variant="meta">{byline}</NText>
+                    {already ? (
+                      <NText variant="metaStrong" style={{ color: nocturne.accent.primary }}>
+                        {strings.readings.alreadyAdded}
+                      </NText>
+                    ) : null}
+                  </View>
                 </NPress>
               </View>
             );
           })}
+          <CoverCredit works={works} />
         </View>
       ) : null}
     </NScreen>
   );
 }
 
+/** Ancho de la portada en la lista del selector. */
+const COVER_WIDTH = 44;
+
 const styles = StyleSheet.create({
   block: { gap: space[3] },
-  row: { minHeight: TOUCH_TARGET, paddingVertical: space[3], gap: space[1] },
+  row: { minHeight: TOUCH_TARGET, paddingVertical: space[3], flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  rowText: { flex: 1, gap: space[1] },
 });

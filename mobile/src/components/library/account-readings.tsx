@@ -10,6 +10,7 @@ import { NReadingRow } from '@/components/nocturne/n-works';
 import type { Work } from '@/domain/catalog';
 import { countByStatus, filterReadings, READING_STATUSES, type SectionFilter, type StatusFilter } from '@/domain/library';
 import { SECTIONS } from '@/domain/taxonomy';
+import { CoverCredit } from '@/components/cover-credit';
 import { strings } from '@/i18n/es';
 import { useAuth } from '@/state/auth';
 import { useMyReadings } from '@/state/my-readings';
@@ -26,7 +27,7 @@ const SECTION_OPTIONS: readonly { value: SectionFilter; label: string }[] = [
  * para que no desaparezca sin explicación y se pueda seguir editando.
  */
 function unavailableWork(id: string): Work {
-  return { id, title: strings.readings.workUnavailable, creators: [], tradition: 'comic_other', workFormats: [], ink: 'cyan', volumes: null };
+  return { id, title: strings.readings.workUnavailable, creators: [], tradition: 'comic_other', workFormats: [], ink: 'cyan', volumes: null, cover: null };
 }
 
 const STATUS_ORDER = new Map(READING_STATUSES.map((status, index) => [status, index]));
@@ -136,6 +137,7 @@ export function AccountReadings({ format, onFormatChange, status, onStatusChange
               );
             })}
           </View>
+          <CoverCredit works={visible.map((log) => works.get(log.workId) ?? unavailableWork(log.workId))} />
         </>
       )}
     </View>

@@ -2,29 +2,40 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
-## Sesión 2026-12-04 — DEMO-01 · Etapa C: derechos de las portadas
+## Sesión 2026-12-04 — DEMO-01 · Etapa C: portadas
 
-**Etapa autorizada. La investigación está hecha; la decisión sobre qué hacer con las portadas sigue pendiente.** Nada se ha aplicado a la nube y **no se ha descargado ninguna imagen**.
+**Opción 2 autorizada por producto: enlazar desde Open Library.** Investigación, esquema, datos y app hechos. **Falta aplicarlo a la nube**, que son dos comandos, y comprobarlo en Android. **No se ha descargado ninguna imagen en ningún momento.**
 
 ### Hecho
-- **`docs/COVER_RIGHTS.md`:** los cuatro usos que no son lo mismo, lo que dice cada fuente con su enlace, la jurisprudencia del TJUE sobre enlazar, la disponibilidad real, las reglas que no se rompen y tres opciones con recomendación.
-- **`tools/catalog-import/src/covers.ts` y el subcomando `check-covers`:** pregunta por cada ISBN, en serie y con pausa, y **descarta el cuerpo de cada respuesta**. No escribe ninguna imagen.
-- **`supabase/migrations/20261204001300_demo01_cover_link.sql`, sin aplicar a la nube:** `storage_path` pasa a opcional, llega `source_url`, el origen `external_link` y tres restricciones (`cover_one_location`, `linked_needs_origin`, `linked_is_https`).
+- **`docs/COVER_RIGHTS.md`:** los cuatro usos que no son lo mismo, lo que dice cada fuente con su enlace, la jurisprudencia del TJUE sobre enlazar, la revisión a ojo y lo que se hizo.
+- **`tools/catalog-import`:** `covers.ts` con `check-covers` y `build-cover-sql`. Pregunta por cada ISBN, lee las medidas de la cabecera JPEG en memoria y **descarta el cuerpo de la respuesta**.
+- **La calidad se decide con una regla**, `coverQuality`: fuera lo que mida menos de 150 px de ancho o se salga de la proporción 1,2–1,8.
+- **`supabase/migrations/20261204001300_demo01_cover_link.sql`**, aplicada en local y **no en la nube**: `source_url`, origen `external_link` y tres restricciones.
+- **`mobile/src/visual/covers.ts`:** interruptor `SHOW_LINKED_COVERS`, hosts admitidos y enlace de cortesía. `CoverArt` prefiere la portada enlazada; `CoverCredit` acredita a Open Library; el selector de lecturas ya muestra portada junto al título.
 
 ### Comprobado
-- **24 de 34 ediciones tienen portada en Open Library**, 10 no. Evidencia por ISBN en `tools/catalog-import/results/portadas-openlibrary.json`.
-- Importador **36 de 36**, `db-check` **90 de 90** con la migración aplicada en local y 6 pruebas nuevas de `cover_assets`. Typecheck limpio en los dos.
-- `cover_assets` tiene **0 filas** en `tintomo-dev`, leído antes de escribir la migración: no puede dañar datos.
-- Condiciones leídas palabra por palabra: Open Library (API de portadas y licencia), Planeta §7, Norma.
+- **24 de 34 con portada**, **21 aprobadas** tras descartar Watchmen, Batman: Año Uno y Haikyû!!.
+- Importador **38 de 38**, `db-check` **90 de 90**, app **167 de 167**. Typecheck y lint limpios.
+- **La consulta de portadas contra el PostgREST real de `tintomo-dev` responde HTTP 200**: la forma del encadenado es válida contra el esquema real. Devuelve `[]` porque la tabla está vacía.
+- `cover_assets` tenía **0 filas** antes de tocar nada.
+
+### Lo que falta, y lo tiene que lanzar producto
+El clasificador de permisos vuelve a bloquear `db push --remote`, igual que con la migración del año. Son estos dos, en la raíz del proyecto:
+
+```powershell
+npx supabase db push --remote --yes
+```
+
+```powershell
+npx supabase db query --remote --yes --file tools/catalog-import/results/importar-portadas.sql
+```
+
+Para deshacer: `tools/catalog-import/results/deshacer-portadas.sql` retira las 21 filas y no toca nada más.
 
 ### Cuidado
-- **Ninguna editorial concede licencia.** Planeta lo dice expresamente: «no concede ningún tipo de licencia o autorización de uso».
-- **El permiso de Open Library es del operador, no de los titulares.** Internet Archive avisa de que puede haber problemas de derechos en algunas aportaciones. Ese es el punto débil de la opción recomendada, y está escrito como tal.
-- **La portada de Watchmen pesa 4,5 kB:** probablemente mala. Y **las 24 no se han comparado a ojo** con la ficha de su editorial.
-- Open Library limita a **100 peticiones por IP cada 5 minutos** el acceso por ISBN, y pide no rastrear la API.
-
-### Siguiente decisión
-Elegir opción en §6 de `COVER_RIGHTS.md`. Si es la 2, autorizar además la migración en `tintomo-dev`.
+- **El permiso de Open Library es del operador, no de los titulares.** Internet Archive avisa de que puede haber problemas de derechos en algunas aportaciones. El amparo depende de que esto no tenga ánimo de lucro.
+- Open Library limita a **100 peticiones por IP cada 5 minutos** el acceso por ISBN. En un móvil, cada aparato tiene su propia IP.
+- **13 obras siguen sin portada.** Casi todas españolas y francobelgas. El único camino para ellas es pedir permiso a su editorial.
 
 ## Sesión 2026-12-01 — DEMO-01 · Etapa B: el catálogo a 34 obras
 

@@ -33,7 +33,7 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ workId: 'w1' }),
 }));
 
-const WORK: Work = { id: 'w1', title: 'Obra de prueba', creators: ['Autora Ficticia'], tradition: 'manga', workFormats: [], ink: 'cyan', volumes: null };
+const WORK: Work = { id: 'w1', title: 'Obra de prueba', creators: ['Autora Ficticia'], tradition: 'manga', workFormats: [], ink: 'cyan', volumes: null, cover: null };
 const LOG: ReadingLog = { id: 'r1', userId: 'u1', workId: 'w1', status: 'reading', progress: { unit: 'volumes', current: 2, total: 5 }, visibility: 'private' };
 const DEMO_TITLE = 'El último tranvía de Kōfu';
 

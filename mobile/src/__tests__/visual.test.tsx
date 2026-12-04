@@ -3,6 +3,9 @@ import { renderRouter, screen as routerScreen, fireEvent as routerEvent } from '
 import { StyleSheet } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
+import { CoverCredit } from '@/components/cover-credit';
+import { coversFromRows } from '@/data/repositories/mappers';
+import { COVER_CREDIT, isAllowedCoverUrl } from '@/visual/covers';
 import { strings } from '@/i18n/es';
 import { columnWidth, shelfCoverWidth, textLevelOf } from '@/theme/layout';
 import { color, COVER_ASPECT, typeScale } from '@/theme/tokens';
@@ -262,6 +265,66 @@ describe('CoverArt', () => {
     await render(<CoverArt work={work} width={100} art={asset()} />);
     await fireEvent(screen.getByLabelText('Portada de prueba'), 'error');
     expect(screen.getByLabelText(strings.cover.provisional(work.title))).toBeTruthy();
+  });
+
+  const linked = {
+    url: 'https://covers.openlibrary.org/b/isbn/9788468471525-L.jpg',
+    width: 313,
+    height: 500,
+    alt: 'Portada de One Piece nº 001',
+  };
+
+  it('la portada enlazada se muestra y se nombra con su texto alternativo', async () => {
+    await render(<CoverArt work={{ ...work, cover: linked }} width={100} art={null} />);
+    const image = screen.getByLabelText(linked.alt);
+    expect(image.props.source).toEqual({ uri: linked.url });
+    expect(StyleSheet.flatten(image.props.style).height).toBe(100 * COVER_ASPECT);
+  });
+
+  it('una portada de un host desconocido no se muestra', async () => {
+    const intrusa = { ...linked, url: 'https://ejemplo.invalido/portada.jpg' };
+    await render(<CoverArt work={{ ...work, cover: intrusa }} width={100} art={null} />);
+    expect(screen.queryByLabelText(intrusa.alt)).toBeNull();
+    expect(screen.getByLabelText(strings.cover.provisional(work.title))).toBeTruthy();
+  });
+
+  it('una portada por http tampoco se muestra', () => {
+    expect(isAllowedCoverUrl('http://covers.openlibrary.org/b/isbn/9788468471525-L.jpg')).toBe(false);
+    expect(isAllowedCoverUrl(linked.url)).toBe(true);
+  });
+
+  it('si la portada enlazada falla, cae a la cubierta provisional', async () => {
+    await render(<CoverArt work={{ ...work, cover: linked }} width={100} art={null} />);
+    await fireEvent(screen.getByLabelText(linked.alt), 'error');
+    expect(screen.getByLabelText(strings.cover.provisional(work.title))).toBeTruthy();
+  });
+});
+
+describe('Portadas enlazadas', () => {
+  const fila = (workId: string, url: string | null) => ({
+    source_url: url,
+    width: 313,
+    height: 500,
+    alt_text: 'Portada',
+    editions: { publications: { publication_contents: [{ work_id: workId }] } },
+  });
+
+  it('cada portada se asigna a las obras de su edición', () => {
+    const covers = coversFromRows([fila('w1', 'https://covers.openlibrary.org/a.jpg')]);
+    expect(covers.get('w1')?.url).toBe('https://covers.openlibrary.org/a.jpg');
+    expect(covers.get('w2')).toBeUndefined();
+  });
+
+  it('una portada alojada por nosotros no es una portada enlazada', () => {
+    expect(coversFromRows([fila('w1', null)]).size).toBe(0);
+  });
+
+  it('el crédito solo aparece si hay alguna portada enlazada en pantalla', async () => {
+    const con = { cover: { url: 'https://covers.openlibrary.org/a.jpg', width: 1, height: 1, alt: 'a' } };
+    await render(<CoverCredit works={[{ cover: null }]} />);
+    expect(screen.queryByText(COVER_CREDIT.label)).toBeNull();
+    await render(<CoverCredit works={[{ cover: null }, con]} />);
+    expect(screen.getByText(COVER_CREDIT.label)).toBeTruthy();
   });
 });
 

@@ -28,6 +28,7 @@ export const es = {
   },
   cover: {
     provisional: (title: string) => `Cubierta provisional de ${title}`,
+    creditHint: 'Abre Open Library, de donde se muestran las portadas.',
   },
   /** Textos alternativos de los recursos del manifiesto. */
   art: {

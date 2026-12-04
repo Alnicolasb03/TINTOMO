@@ -2,7 +2,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDataset, type SampleReference, type Selection, type WikidataConfirmation } from './build.ts';
-import { probeCovers, summarizeCovers } from './covers.ts';
+import { buildCoverSql, buildCoverUndoSql } from './cover-sql.ts';
+import { probeCovers, summarizeCovers, type CoverProbe, type CoverSize } from './covers.ts';
 import { buildImportSql, buildUndoSql } from './sql.ts';
 import type { Dataset } from './types.ts';
 import { hasErrors, validateDataset } from './validate.ts';
@@ -111,7 +112,7 @@ async function verifyWikidata(): Promise<void> {
  * No descarga ninguna imagen: solo guarda el estado por ISBN como evidencia
  * para `docs/COVER_RIGHTS.md`.
  */
-async function checkCovers(subsetName?: string): Promise<void> {
+async function checkCovers(subsetName?: string, size: CoverSize = 'L'): Promise<void> {
   const dataset = composeDataset(subsetName);
   const targets = dataset.works
     .map((work) => ({ key: work.key, isbn13: work.spanishEdition?.isbn13 ?? null }))
@@ -119,6 +120,7 @@ async function checkCovers(subsetName?: string): Promise<void> {
   const sinIsbn = dataset.works.length - targets.length;
 
   const probes = await probeCovers(targets, {
+    size,
     onResult: (probe) => process.stdout.write(`${probe.key}: ${probe.availability} (${probe.status})\n`),
   });
   const summary = summarizeCovers(probes);
@@ -126,6 +128,7 @@ async function checkCovers(subsetName?: string): Promise<void> {
   writeJson(COVERS, {
     checkedOn: today(),
     fuente: 'https://openlibrary.org/dev/docs/api/covers',
+    tamano: size,
     nota: 'Disponibilidad técnica, no permiso de uso. La decisión de derechos está en docs/COVER_RIGHTS.md.',
     obrasSinIsbn: sinIsbn,
     resumen: summary,
@@ -196,7 +199,26 @@ async function main(): Promise<void> {
   }
 
   if (command === 'check-covers') {
-    await checkCovers(subset);
+    // --tamano S|M|L. L es el que usa la app: 180 px de ancho se ve pobre en un móvil.
+    const sizeFlag = process.argv.indexOf('--tamano');
+    const asked = sizeFlag === -1 ? 'L' : process.argv[sizeFlag + 1];
+    if (asked !== 'S' && asked !== 'M' && asked !== 'L') throw new Error('--tamano acepta S, M o L');
+    await checkCovers(subset, asked);
+    return;
+  }
+
+  if (command === 'build-cover-sql') {
+    const dataset = composeDataset();
+    const file = readJson<{ checkedOn: string; portadas: CoverProbe[] }>(COVERS);
+    const plan = buildCoverSql(dataset, file.portadas, file.checkedOn);
+    mkdirSync(OUT_DIR, { recursive: true });
+    writeFileSync(resolve(OUT_DIR, 'importar-portadas.sql'), plan.sql, 'utf8');
+    writeFileSync(resolve(OUT_DIR, 'deshacer-portadas.sql'), buildCoverUndoSql(plan), 'utf8');
+    for (const fuera of plan.descartadas) process.stdout.write(`fuera  ${fuera.workKey}: ${fuera.motivo}\n`);
+    process.stdout.write(
+      `\n${plan.rows.length} portadas enlazadas, ${plan.descartadas.length} descartadas.\n` +
+        'SQL en results/importar-portadas.sql y results/deshacer-portadas.sql\n',
+    );
     return;
   }
 
@@ -239,10 +261,12 @@ async function main(): Promise<void> {
   }
 
   process.stdout.write(
-    'Uso: tsx src/cli.ts <verify-wikidata|check-covers|validate|build-sql> [--subconjunto <nombre>]\n\n' +
+    'Uso: tsx src/cli.ts <verify-wikidata|check-covers|build-cover-sql|validate|build-sql> [--subconjunto <nombre>]\n\n' +
       '  verify-wikidata  Confirma cada obra contra Wikidata y guarda results/wikidata.json\n' +
       '  check-covers     Pregunta a Open Library qué ISBN tienen portada. No descarga imágenes\n' +
-      '  validate         Compone data/catalogo-inicial.json y lo comprueba\n' +
+      '                   --tamano S|M|L (L por omisión)\n' +
+      '  build-cover-sql  Genera el SQL de las portadas enlazadas desde esa comprobación\n' +
+      '  validate      Compone data/catalogo-inicial.json y lo comprueba\n' +
       '  build-sql        Genera results/importar.sql y results/deshacer.sql\n\n' +
       '  --subconjunto <nombre>  Limita a las obras de ese subconjunto de data/subconjuntos.json;\n' +
       '                          los archivos salen con el nombre al final (importar-<nombre>.sql).\n',

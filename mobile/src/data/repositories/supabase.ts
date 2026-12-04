@@ -2,13 +2,16 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import { sectionOf } from '@/domain/taxonomy';
+import type { LinkedCover } from '@/domain/catalog';
 import {
   copyFromRow,
+  coversFromRows,
   editionFromRow,
   readingLogFromRow,
   wishlistEntryFromRow,
   workFromRow,
   type CopyRow,
+  type CoverRow,
   type EditionRow,
   type ReadingLogRow,
   type WishlistRow,
@@ -16,6 +19,7 @@ import {
 } from '@/data/repositories/mappers';
 import type { CatalogRepository, CopyInput, LibraryRepository, ReadingLogInput } from '@/data/repositories/types';
 import { classifyError, DataError } from '@/data/supabase/errors';
+import { SHOW_LINKED_COVERS } from '@/visual/covers';
 
 /**
  * Implementación con Supabase de lo que conecta DATA-02B1: el catálogo publicado y mis lecturas.
@@ -39,6 +43,15 @@ const EDITION_SELECT =
   'id, format_id, released_on, publishers!editions_publisher_id_fkey(name), ' +
   'publications(title, number_label, series(title), publication_contents!publication_contents_publication_id_fkey(work_id)), ' +
   'edition_identifiers(scheme, value)';
+
+/**
+ * Portadas aprobadas. RLS solo devuelve las que tienen `status = 'approved'`, y
+ * `source_url` no nulo deja fuera cualquier imagen alojada por nosotros.
+ * Se sube desde la portada hasta la obra: cover → edición → publicación → contenido.
+ */
+const COVER_SELECT =
+  'source_url, width, height, alt_text, ' +
+  'editions(publications(publication_contents!publication_contents_publication_id_fkey(work_id)))';
 
 const COPY_SELECT = 'id, user_id, edition_id, medium, copy_notes(note)';
 
@@ -97,16 +110,37 @@ export async function ensureOwnProfile(client: SupabaseClient, userId: string): 
 }
 
 export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepository, 'listWorks' | 'worksByIds' | 'editionsOfWork' | 'editionsByIds'> {
+  /**
+   * Las portadas van en su propia consulta, no encajadas en la de obras: son un
+   * recurso con derechos propios y pueden fallar sin que el catálogo se caiga.
+   * Si la consulta falla, se devuelven las obras sin portada.
+   */
+  const covers = async (): Promise<Map<string, LinkedCover>> => {
+    if (!SHOW_LINKED_COVERS) return new Map();
+    try {
+      const rows = await run<CoverRow[]>(client.from('cover_assets').select(COVER_SELECT).not('source_url', 'is', null));
+      return coversFromRows(rows);
+    } catch {
+      return new Map();
+    }
+  };
+
   return {
     async listWorks(filter) {
-      const rows = await run<WorkRow[]>(client.from('works').select(WORK_SELECT).order('canonical_title'));
-      const works = rows.map((row) => workFromRow(row));
+      const [rows, art] = await Promise.all([
+        run<WorkRow[]>(client.from('works').select(WORK_SELECT).order('canonical_title')),
+        covers(),
+      ]);
+      const works = rows.map((row) => workFromRow(row, 'es', art.get(row.id) ?? null));
       return filter?.section ? works.filter((work) => sectionOf(work) === filter.section) : works;
     },
     async worksByIds(ids) {
       if (ids.length === 0) return [];
-      const rows = await run<WorkRow[]>(client.from('works').select(WORK_SELECT).in('id', [...ids]));
-      return rows.map((row) => workFromRow(row));
+      const [rows, art] = await Promise.all([
+        run<WorkRow[]>(client.from('works').select(WORK_SELECT).in('id', [...ids])),
+        covers(),
+      ]);
+      return rows.map((row) => workFromRow(row, 'es', art.get(row.id) ?? null));
     },
 
     /** Las ediciones publicadas de una obra, con su editorial y su ISBN. */

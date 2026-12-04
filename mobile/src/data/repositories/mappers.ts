@@ -1,4 +1,4 @@
-import type { Binding, Edition, Work } from '@/domain/catalog';
+import type { Binding, Edition, LinkedCover, Work } from '@/domain/catalog';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import type { Visibility } from '@/domain/visibility';
 import type { InkName } from '@/theme/tokens';
@@ -7,6 +7,17 @@ import type { InkName } from '@/theme/tokens';
  * Filas tal como las devuelve Supabase para el esquema de supabase/migrations. Cuando exista
  * el proyecto se sustituirán por los tipos generados con `supabase gen types typescript`.
  */
+/** Portada aprobada, con la obra que ilustra resuelta desde la edición. */
+export interface CoverRow {
+  source_url: string | null;
+  width: number;
+  height: number;
+  alt_text: string;
+  editions: {
+    publications: { publication_contents: { work_id: string }[] | null } | null;
+  } | null;
+}
+
 export interface WorkRow {
   id: string;
   canonical_title: string;
@@ -38,7 +49,7 @@ function inkFor(id: string): InkName {
 const AUTHOR_ROLES = new Set(['creator', 'writer', 'artist', 'original_story']);
 
 /** Fila de obra con sus títulos, créditos y términos → obra de la app, en el idioma pedido. */
-export function workFromRow(row: WorkRow, language = 'es'): Work {
+export function workFromRow(row: WorkRow, language = 'es', cover: LinkedCover | null = null): Work {
   const title =
     row.work_titles.find((item) => item.language_code === language && item.is_primary)?.title ??
     row.work_titles.find((item) => item.is_primary)?.title ??
@@ -58,6 +69,7 @@ export function workFromRow(row: WorkRow, language = 'es'): Work {
     ink: inkFor(row.id),
     // El número de tomos sale de las publicaciones de la serie; lo calculará el repositorio.
     volumes: null,
+    cover,
   };
 }
 
@@ -151,4 +163,29 @@ export function readingLogFromRow(row: ReadingLogRow): ReadingLog {
       ? { unit: UNIT[row.progress_unit], current: row.progress_current, total: row.progress_total }
       : null;
   return { id: row.id, userId: row.user_id, workId: row.work_id, status: row.status, progress, visibility: row.visibility };
+}
+
+/**
+ * Una fila de `cover_assets` por cada obra que ilustra. Solo se queda con las
+ * enlazadas: una portada sin `source_url` está alojada por nosotros y no es
+ * esto. RLS ya ha filtrado las que no están aprobadas.
+ */
+export function coversFromRows(rows: readonly CoverRow[]): Map<string, LinkedCover> {
+  const covers = new Map<string, LinkedCover>();
+  for (const row of rows) {
+    if (!row.source_url) continue;
+    const contents = row.editions?.publications?.publication_contents ?? [];
+    for (const content of contents) {
+      // La primera gana: un recopilatorio no pisa la portada propia de otra obra.
+      if (!covers.has(content.work_id)) {
+        covers.set(content.work_id, {
+          url: row.source_url,
+          width: row.width,
+          height: row.height,
+          alt: row.alt_text,
+        });
+      }
+    }
+  }
+  return covers;
 }

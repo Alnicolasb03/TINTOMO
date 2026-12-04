@@ -2,6 +2,8 @@
 
 Investigación propia para DEMO-01 etapa C. Consultado el **2026-12-04**.
 
+> **Decidido el 2026-12-04: opción 2.** Se enlazan las portadas de Open Library que pasan el filtro de calidad; el resto se queda con la cubierta tipográfica. El apartado 8 recoge qué se hizo.
+
 Este documento es la condición previa del criterio de aceptación nº 3 del plan: *«las portadas que se vean tienen base documentada»*. Mientras no haya una decisión autorizada, **ninguna imagen de tercero se muestra, se descarga ni se guarda**. A día de hoy no se ha descargado ninguna.
 
 > No soy abogado y esto no es un dictamen. Es una recopilación de lo que dicen las fuentes, con sus enlaces, para que la decisión se tome sabiendo qué hay y qué no.
@@ -99,10 +101,21 @@ Resultado del **2026-12-04**, guardado en `tools/catalog-import/results/portadas
 |---|---|
 | One Piece, Dragon Ball, Monster, Nana, Sailor Moon, Akira, Berserk, Chainsaw Man, Guardianes de la Noche, Slam Dunk, Fruits Basket, Haikyû!!, Saga, Invencible, Watchmen, Batman: Año Uno, Maus, Corto Maltés, Persépolis, Arrugas, Hierba, El Incal, El loto azul, Tower of God | The Walking Dead, Batman de Snyder y Capullo, Marvel Essentials 34, Blacksad, Astérix el galo, Juez Dredd, Paracuellos, Mortadelo (El sulfato atómico), Solo Leveling, From Hell |
 
-Dos observaciones que importan para la calidad:
+### Revisión a ojo, hecha el 2026-12-04
 
-- **La de Watchmen pesa 4,5 kB.** Es muy probable que sea una imagen pequeña o de mala calidad. Habría que mirarla antes de mostrarla.
-- **Open Library empareja por ISBN**, así que la portada debería ser la de *esa* edición, pero eso **no está verificado a ojo**. Antes de aprobar ninguna habría que comparar las 24 con la ficha de su editorial.
+Las 24 se miraron una a una en tamaño L, y tres no valen:
+
+| Obra | Qué pasa |
+|---|---|
+| **Watchmen** | 100 × 150 px, desvaída. Es una miniatura, no una portada |
+| **Batman: Año Uno** | 500 × 500 px: un cuadrado blanco con el título escrito encima. **No es la cubierta de nadie** |
+| **Haikyû!!** | 143 px de ancho. Portada real, pero demasiado pequeña para una pantalla de móvil |
+
+Para que la decisión sea reproducible y no una lista a mano, está escrita como **regla objetiva** en `coverQuality`, con su prueba: se descarta lo que mida menos de **150 px de ancho** o cuya proporción alto/ancho caiga fuera de **1,2–1,8**. Un cuadrado no es una cubierta.
+
+**Resultado: 21 portadas enlazadas y 13 cubiertas tipográficas.**
+
+Las 21 restantes se compararon con el título, la editorial y el año de su ficha, y corresponden a la edición española esperada.
 
 Lo bueno: **el reparto cae justo donde el plan quería**. Las españolas y francobelgas son casi todas las que faltan, y para ellas el respaldo tipográfico seguirá siendo la portada.
 
@@ -129,7 +142,7 @@ No se enlaza nada. Las 34 obras siguen con la cubierta tipográfica que ya exist
 - **Coste:** la demo no gana nada visualmente en esta etapa. Es lo que ya hay.
 - **En el portfolio se cuenta así:** «se investigaron los derechos, no había base suficiente y se decidió no mostrar portadas ajenas». Es una decisión defendible y dice algo bueno de quien la toma.
 
-### Opción 2 — Enlazar desde Open Library, solo las 24, con todo documentado *(recomendada)*
+### Opción 2 — Enlazar desde Open Library, con todo documentado *(elegida el 2026-12-04)*
 
 Se muestra la portada pidiéndola a `covers.openlibrary.org`, por la vía que Open Library indica. Las 10 restantes se quedan con el respaldo tipográfico, y también cualquiera de las 24 que al mirarla no dé la talla.
 
@@ -150,17 +163,37 @@ Escribir a `prensacomics@planeta.es` y a las demás pidiendo autorización para 
 
 **Y si prefieres riesgo cero, la opción 1 no me parece una derrota.** La cubierta tipográfica que ya existe no imita una portada ajena y la app no se ve pobre con ella.
 
-## 7. Lo que ya está hecho y lo que espera tu respuesta
+## 7. Lo que se hizo al elegir la opción 2
 
-**Hecho, sin tocar la nube y sin descargar nada:**
+**Investigación y comprobación**
 
-- Esta investigación.
-- `tools/catalog-import/src/covers.ts` y el subcomando `check-covers`, con cuatro pruebas. Comprueba disponibilidad y **descarta el cuerpo de cada respuesta**; no escribe ninguna imagen.
-- `tools/catalog-import/results/portadas-openlibrary.json` con la evidencia por ISBN.
-- `supabase/migrations/20261204001300_demo01_cover_link.sql`, **escrita y sin aplicar**: hace `storage_path` opcional, añade `source_url`, añade el origen `external_link` y tres restricciones que impiden que un enlace se confunda con un archivo propio. La tabla tiene **0 filas** en local y en `tintomo-dev`, comprobado, así que no puede dañar datos.
+- Esta investigación, con las condiciones de Open Library, Planeta y Norma leídas y citadas.
+- `tools/catalog-import/src/covers.ts` y el subcomando `check-covers`: pregunta por cada ISBN, en serie y con pausa, lee las medidas de la cabecera JPEG **en memoria** y **descarta el cuerpo de la respuesta**. No escribe ninguna imagen.
+- `tools/catalog-import/results/portadas-openlibrary.json`: la evidencia por ISBN, con estado, tamaño y medidas.
+- Revisión visual de las 24, con tres descartes y la regla objetiva que los sostiene.
 
-**Esperando autorización:**
+**Esquema**
 
-1. Qué opción de la sección 6.
-2. Si es la 2: aplicar la migración a `tintomo-dev`.
-3. Si es la 2: dar por buena la base de uso de la sección 6 como `usage_basis` de las filas aprobadas.
+- `supabase/migrations/20261204001300_demo01_cover_link.sql`: `storage_path` pasa a opcional, llega `source_url`, el origen `external_link` y tres restricciones —`cover_one_location`, `linked_needs_origin`, `linked_is_https`— que impiden confundir un enlace con un archivo propio.
+
+**Datos**
+
+- `tools/catalog-import/results/importar-portadas.sql`: 21 filas de `cover_assets`, cada una con su `rights_holder` (la editorial española), su `usage_basis` y su fecha, que es lo que `approved_needs_rights` exige para aprobarlas. Identificador determinista: volver a pasarlo no duplica nada.
+- `tools/catalog-import/results/deshacer-portadas.sql`: las retira sin tocar ninguna otra fila.
+
+**App**
+
+- `mobile/src/visual/covers.ts`: el interruptor `SHOW_LINKED_COVERS`, la lista de hosts admitidos y el enlace de cortesía. Apagarlo retira todas las portadas ajenas sin tocar la base.
+- La app **solo muestra portadas https de `covers.openlibrary.org`**. Cualquier otra URL se ignora aunque el catálogo la traiga.
+- `CoverArt` las pinta por orden: portada enlazada, arte local aprobado, cubierta tipográfica. Si la imagen falla, cae a la cubierta tipográfica sin romper la pantalla.
+- Las portadas van en su **propia consulta**, no encajadas en la de obras: si falla, el catálogo se sigue viendo sin portadas.
+- `CoverCredit`: el enlace de cortesía a Open Library, visible solo cuando hay alguna portada enlazada en pantalla.
+- La lista del selector de lecturas pasa a mostrar la portada junto al título.
+
+**Lo que no se guarda en ningún momento:** la imagen. Solo viaja la URL, y vive en el catálogo, no en el código.
+
+## 8. Lo que queda pendiente
+
+- **Aplicar la migración y las portadas a `tintomo-dev`.** Son dos comandos y los tiene que lanzar producto; están en `docs/HANDOFF.md`.
+- **Comprobarlo en Android** una vez aplicado. Hasta entonces, lo verificado es el esquema en local (90 de 90 en `db-check`), la forma de la consulta contra el PostgREST real (HTTP 200) y el comportamiento del componente (167 de 167 en Jest).
+- Las **13 sin portada** siguen con la cubierta tipográfica. Para ellas, el único camino es pedir permiso a su editorial.

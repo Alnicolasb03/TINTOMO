@@ -6,10 +6,11 @@ import type { Work } from '@/domain/catalog';
 import { strings } from '@/i18n/es';
 import { border, color, COVER_ASPECT, radius } from '@/theme/tokens';
 import { artFor } from '@/visual/art';
+import { isAllowedCoverUrl, SHOW_LINKED_COVERS } from '@/visual/covers';
 import type { ArtAsset } from '@/visual/manifest';
 
 interface CoverArtProps {
-  work: Pick<Work, 'id' | 'title' | 'ink'>;
+  work: Pick<Work, 'id' | 'title' | 'ink'> & Partial<Pick<Work, 'cover'>>;
   width: number;
   showTitle?: boolean;
   decorative?: boolean;
@@ -17,10 +18,31 @@ interface CoverArtProps {
   art?: ArtAsset | null;
 }
 
-/** Portada de una obra: imagen aprobada si existe; si no o si falla, cubierta provisional. */
+/**
+ * Portada de una obra, por orden: la portada enlazada que el catálogo aprueba,
+ * el arte local aprobado, y si no hay ninguna o falla, la cubierta tipográfica.
+ * Nada se descarga: la imagen enlazada la sirve su host y solo se muestra.
+ */
 export function CoverArt({ work, width, showTitle, decorative = false, art }: CoverArtProps) {
+  const [linkFailed, setLinkFailed] = useState(false);
   const [failed, setFailed] = useState(false);
   const asset = art === undefined ? artFor('cover', work.id) : art;
+  const linked =
+    SHOW_LINKED_COVERS && work.cover && isAllowedCoverUrl(work.cover.url) ? work.cover : null;
+
+  if (linked && !linkFailed) {
+    return (
+      <Image
+        source={{ uri: linked.url }}
+        resizeMode="cover"
+        onError={() => setLinkFailed(true)}
+        accessible={!decorative}
+        accessibilityRole={decorative ? undefined : 'image'}
+        accessibilityLabel={decorative ? undefined : linked.alt}
+        style={[styles.image, { width, height: Math.round(width * COVER_ASPECT) }]}
+      />
+    );
+  }
 
   if (asset && !failed) {
     return (

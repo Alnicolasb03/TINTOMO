@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { buildDataset, type SampleReference, type Selection } from './build.ts';
-import { classifyCover, coverUrl, probeCovers, summarizeCovers } from './covers.ts';
+import { classifyCover, coverQuality, coverUrl, jpegSize, probeCovers, summarizeCovers } from './covers.ts';
 import { entityId, personKey, uuidV5 } from './ids.ts';
 import { isValidIsbn10, isValidIsbn13, isbn10ToIsbn13, mapFormat, mapPublicationKind, numberSortFrom } from './reference.ts';
 import { buildImportSql, buildUndoSql } from './sql.ts';
@@ -568,4 +568,34 @@ test('ninguna obra del catálogo declara una portada como campo de la edición',
       `${String(work.key)} lleva una portada dentro de la edición; la portada es un recurso aparte`,
     );
   }
+});
+
+test('las medidas se leen de la cabecera JPEG, sin descodificar la imagen', () => {
+  // JPEG mínimo: SOI, un APP0 que hay que saltar, y un SOF0 de 450 × 300.
+  const jpeg = new Uint8Array([
+    0xff, 0xd8,
+    0xff, 0xe0, 0x00, 0x04, 0x00, 0x00,
+    0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0xc2, 0x01, 0x2c, 0x03, 0x01, 0x11, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01,
+  ]);
+  assert.deepEqual(jpegSize(jpeg), { width: 300, height: 450 });
+  // Lo que no es un JPEG no se adivina.
+  assert.equal(jpegSize(new Uint8Array([0x89, 0x50, 0x4e, 0x47])), null);
+  assert.equal(jpegSize(new Uint8Array([])), null);
+});
+
+test('la calidad de una portada se decide con una regla, no con una lista a mano', () => {
+  const probe = (width: number | null, height: number | null, availability = 'disponible') =>
+    ({ key: 'k', isbn13: '9788468471525', url: 'https://x', status: 200, bytes: 50000, availability, width, height }) as never;
+
+  // Portada normal de Open Library.
+  assert.equal(coverQuality(probe(313, 500)), null);
+  // Watchmen: 100 × 150, una miniatura borrosa.
+  assert.equal(coverQuality(probe(100, 150)), 'estrecha');
+  // Batman: Año Uno: 500 × 500, un cuadrado con el título escrito, no una cubierta.
+  assert.equal(coverQuality(probe(500, 500)), 'proporcion');
+  // Haikyû!!, pequeña pero con proporción de cubierta.
+  assert.equal(coverQuality(probe(143, 236)), 'estrecha');
+  assert.equal(coverQuality(probe(220, 324)), null);
+  assert.equal(coverQuality(probe(null, null)), 'sin-medidas');
+  assert.equal(coverQuality(probe(313, 500, 'sin-portada')), 'no-disponible');
 });

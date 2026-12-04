@@ -5,6 +5,19 @@ import type { InkName } from '@/theme/tokens';
  * Una obra no es una edición: una edición puede recopilar varias obras.
  */
 
+/**
+ * Portada enlazada: la imagen la sirve un tercero y la app solo la muestra.
+ * Nunca se descarga ni se guarda. Derechos y límites en docs/COVER_RIGHTS.md.
+ */
+export interface LinkedCover {
+  /** URL https de la imagen, servida por quien la aloja. */
+  url: string;
+  width: number;
+  height: number;
+  /** Texto alternativo, tal como lo guarda el catálogo. */
+  alt: string;
+}
+
 export interface Work {
   id: string;
   title: string;
@@ -16,6 +29,8 @@ export interface Work {
   ink: InkName;
   /** Tomos publicados, cuando la obra es una serie. */
   volumes: number | null;
+  /** Portada aprobada con derechos documentados, si la hay. */
+  cover: LinkedCover | null;
 }
 
 export type Binding = 'hardcover' | 'paperback' | 'digital';
