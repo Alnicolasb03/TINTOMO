@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDataset, type SampleReference, type Selection, type WikidataConfirmation } from './build.ts';
+import { probeCovers, summarizeCovers } from './covers.ts';
 import { buildImportSql, buildUndoSql } from './sql.ts';
 import type { Dataset } from './types.ts';
 import { hasErrors, validateDataset } from './validate.ts';
@@ -14,6 +15,7 @@ const SELECTION = resolve(root, 'data', 'seleccion.json');
 const DATASET = resolve(root, 'data', 'catalogo-inicial.json');
 const WIKIDATA = resolve(root, 'results', 'wikidata.json');
 const SUBSETS = resolve(root, 'data', 'subconjuntos.json');
+const COVERS = resolve(root, 'results', 'portadas-openlibrary.json');
 const OUT_DIR = resolve(root, 'results');
 
 interface Subset {
@@ -105,6 +107,42 @@ async function verifyWikidata(): Promise<void> {
 }
 
 /**
+ * Pregunta a Open Library qué ediciones del catálogo tendrían portada.
+ * No descarga ninguna imagen: solo guarda el estado por ISBN como evidencia
+ * para `docs/COVER_RIGHTS.md`.
+ */
+async function checkCovers(subsetName?: string): Promise<void> {
+  const dataset = composeDataset(subsetName);
+  const targets = dataset.works
+    .map((work) => ({ key: work.key, isbn13: work.spanishEdition?.isbn13 ?? null }))
+    .filter((target): target is { key: string; isbn13: string } => target.isbn13 !== null);
+  const sinIsbn = dataset.works.length - targets.length;
+
+  const probes = await probeCovers(targets, {
+    onResult: (probe) => process.stdout.write(`${probe.key}: ${probe.availability} (${probe.status})\n`),
+  });
+  const summary = summarizeCovers(probes);
+
+  writeJson(COVERS, {
+    checkedOn: today(),
+    fuente: 'https://openlibrary.org/dev/docs/api/covers',
+    nota: 'Disponibilidad técnica, no permiso de uso. La decisión de derechos está en docs/COVER_RIGHTS.md.',
+    obrasSinIsbn: sinIsbn,
+    resumen: summary,
+    portadas: probes,
+  });
+
+  process.stdout.write(
+    `\n${probes.length} ISBN comprobados · ${summary.disponibles} con portada · ` +
+      `${summary.sinPortada} sin portada · ${summary.limitados} limitados · ` +
+      `${summary.indeterminados} indeterminados\n` +
+      `${sinIsbn} obras del catálogo no tienen ISBN que consultar.\n` +
+      'Guardado en results/portadas-openlibrary.json. No se ha descargado ninguna imagen.\n',
+  );
+  if (summary.limitados > 0) process.exitCode = 1;
+}
+
+/**
  * Limita la selección a un subconjunto de `data/subconjuntos.json`.
  * Los identificadores no cambian: el mismo subconjunto aplicado después del
  * conjunto completo no duplica nada.
@@ -157,6 +195,11 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'check-covers') {
+    await checkCovers(subset);
+    return;
+  }
+
   if (command === 'validate') {
     const dataset = composeDataset(subset);
     if (!subset) writeJson(DATASET, dataset);
@@ -196,8 +239,9 @@ async function main(): Promise<void> {
   }
 
   process.stdout.write(
-    'Uso: tsx src/cli.ts <verify-wikidata|validate|build-sql> [--subconjunto <nombre>]\n\n' +
+    'Uso: tsx src/cli.ts <verify-wikidata|check-covers|validate|build-sql> [--subconjunto <nombre>]\n\n' +
       '  verify-wikidata  Confirma cada obra contra Wikidata y guarda results/wikidata.json\n' +
+      '  check-covers     Pregunta a Open Library qué ISBN tienen portada. No descarga imágenes\n' +
       '  validate         Compone data/catalogo-inicial.json y lo comprueba\n' +
       '  build-sql        Genera results/importar.sql y results/deshacer.sql\n\n' +
       '  --subconjunto <nombre>  Limita a las obras de ese subconjunto de data/subconjuntos.json;\n' +

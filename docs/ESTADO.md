@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-11-16.
+Actualizado: 2026-12-04.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -64,6 +64,12 @@ Actualizado: 2026-11-16.
   - **Cierre de calidad del 2026-11-16:** añadir pide confirmación expresa y ya no guarda al primer toque; se puede quitar una lectura con confirmación, usando solo la sesión del usuario; los filtros tienen 48 dp de zona táctil real, comprobada tocando el emulador.
   - Accesibilidad con las pantallas nuevas: **90 comprobaciones, 0 fallos** en seis tamaños. Expo Doctor **20 de 20**. Jest **146 de 146**.
   - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; **la persistencia está verificada en los dos casos**, cerrar la aplicación y reiniciar el dispositivo sin borrar datos; **TalkBack sigue sin escucharse a mano**, con el guion en `docs/DATA_02B1_TALKBACK.md`; iOS, móvil físico y compilación nativa siguen sin probar.
+- **DEMO-01 etapa C, investigación: HECHA. Decisión de derechos: PENDIENTE de autorización.**
+  - Investigación en `docs/COVER_RIGHTS.md`, con las condiciones de Open Library, Planeta y Norma leídas y citadas, y la jurisprudencia del TJUE sobre enlazar.
+  - **Ninguna editorial concede licencia.** Open Library invita a mostrar portadas enlazadas, pero no concede licencia sobre las imágenes y avisa de que puede haber problemas de derechos.
+  - Disponibilidad comprobada sin descargar nada: **24 de 34 ediciones tienen portada en Open Library**, 10 no. `tools/catalog-import/results/portadas-openlibrary.json`.
+  - `supabase/migrations/20261204001300_demo01_cover_link.sql` **escrita y sin aplicar a la nube**. Aplicada y probada solo en local.
+  - **Ninguna imagen de tercero descargada, guardada ni mostrada.**
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.
@@ -75,6 +81,10 @@ Actualizado: 2026-11-16.
 
 | Área | Comando | Resultado |
 |---|---|---|
+| `tools/catalog-import/` | `npm test` tras añadir `covers.ts` | **36 de 36** |
+| `tools/catalog-import/` | `npx tsx src/cli.ts check-covers` contra Open Library | **24 con portada, 10 sin portada, 0 limitados**; ninguna imagen descargada |
+| `tools/db-check/` | `npm test` con la migración de portadas enlazadas | **90 de 90**, con 6 pruebas nuevas de `cover_assets` |
+| `tools/db-check/` | `pg_constraint` de `cover_assets` en `tintomo-dev` | Restricciones y nombre `cover_assets_origin_check` confirmados; **0 filas** en la tabla |
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
 | `mobile/` | `npm test` | 160 de 160 |

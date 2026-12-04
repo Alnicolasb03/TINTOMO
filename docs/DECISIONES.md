@@ -209,6 +209,17 @@ Técnicas, propuestas en `CAT_02A_FUENTES.md` y `CAT_02B_PRIMER_CATALOGO.md`:
 - **Elegir no guarda.** En ejemplares, deseos y lecturas, tocar una obra solo la selecciona; solo escribe el botón de confirmar.
 - **Una escritura cuenta solo si el servidor devuelve la fila.** Un `insert` o `delete` que RLS filtre se trata como error de permisos, nunca como éxito silencioso.
 
+## Portadas (DEMO-01 etapa C, 2026-12-04)
+
+Investigación completa en `docs/COVER_RIGHTS.md`. La **elección de opción sigue pendiente**; lo que queda decidido es el marco.
+
+- **Enlazar no es redistribuir, y el esquema lo distingue.** `cover_assets` gana `source_url` y el origen `external_link`, con `storage_path` ya opcional y tres restricciones que impiden confundir un enlace con un archivo propio. Meter una URL en `storage_path` habría borrado justo la diferencia que importa.
+- **Ninguna portada de tercero viaja en el repositorio ni en el APK**, ni se guarda en disco. La caché en memoria de `Image`, que se vacía al cerrar la app, es el límite.
+- **Ninguna portada generada por IA sobre una obra real.** Ya lo impedía el disparador `check_cover_subject`; ahora hay prueba que lo vigila.
+- **Una portada se muestra solo aprobada y con su base de uso escrita en la fila**, con titular y fecha. Lo exige `approved_needs_rights` y lo refuerza la política RLS, que solo deja ver las aprobadas.
+- **Lo que no tenga base comprobada se queda con la cubierta tipográfica**, que no imita ninguna portada ajena. Son al menos 10 de las 34 obras, porque Open Library no tiene imagen para ellas.
+- **Si TINTOMO deja de ser una demo sin ánimo de lucro, esto se revisa desde cero:** el amparo de la jurisprudencia del TJUE sobre enlaces depende de la ausencia de lucro.
+
 ## Pendientes tras CAT-01
 
 Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.

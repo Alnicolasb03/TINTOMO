@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { buildDataset, type SampleReference, type Selection } from './build.ts';
+import { classifyCover, coverUrl, probeCovers, summarizeCovers } from './covers.ts';
 import { entityId, personKey, uuidV5 } from './ids.ts';
 import { isValidIsbn10, isValidIsbn13, isbn10ToIsbn13, mapFormat, mapPublicationKind, numberSortFrom } from './reference.ts';
 import { buildImportSql, buildUndoSql } from './sql.ts';
@@ -505,4 +506,66 @@ test('a una edición ya importada se le completa el año sin pisar una fecha má
   assert.match(update, /set released_on = '2007-01-01', released_precision = 'year'/);
   // Sin esta condición, el importador borraría un día verificado a mano.
   assert.match(update, /and released_on is null;$/);
+});
+
+// --- Portadas: disponibilidad en Open Library (DEMO-01 etapa C) ---
+
+test('la URL de portada pide 404 en lugar de imagen en blanco', () => {
+  const url = coverUrl('9788468471525');
+  assert.equal(url, 'https://covers.openlibrary.org/b/isbn/9788468471525-M.jpg?default=false');
+  assert.ok(url.includes('default=false'), 'sin default=false no se distingue «no hay portada»');
+});
+
+test('clasificar respuestas de Open Library', () => {
+  assert.equal(classifyCover(200, 27003), 'disponible');
+  assert.equal(classifyCover(404, 0), 'sin-portada');
+  assert.equal(classifyCover(403, 0), 'limitado', '403 es el límite de ritmo, no ausencia de portada');
+  assert.equal(classifyCover(429, 0), 'limitado');
+  // Una respuesta de 200 con casi nada dentro no acredita una portada.
+  assert.equal(classifyCover(200, 120), 'indeterminado');
+  assert.equal(classifyCover(0, 0), 'indeterminado');
+});
+
+test('la comprobación va en serie y no guarda ninguna imagen', async () => {
+  const visited: string[] = [];
+  const probes = await probeCovers(
+    [
+      { key: 'con-portada', isbn13: '9788468471525' },
+      { key: 'sin-portada', isbn13: '9788411611398' },
+    ],
+    {
+      pauseMs: 0,
+      fetchImpl: (async (url: string) => {
+        visited.push(String(url));
+        const found = String(url).includes('9788468471525');
+        return {
+          status: found ? 200 : 404,
+          arrayBuffer: async () => new ArrayBuffer(found ? 27003 : 0),
+        } as unknown as Response;
+      }) as unknown as typeof fetch,
+    },
+  );
+
+  assert.equal(visited.length, 2, 'una petición por ISBN, en orden');
+  assert.deepEqual(
+    probes.map((probe) => probe.availability),
+    ['disponible', 'sin-portada'],
+  );
+  assert.deepEqual(summarizeCovers(probes), {
+    disponibles: 1,
+    sinPortada: 1,
+    limitados: 0,
+    indeterminados: 0,
+  });
+});
+
+test('ninguna obra del catálogo declara una portada como campo de la edición', () => {
+  const dataset = JSON.parse(readFileSync(resolve(root, 'data', 'catalogo-inicial.json'), 'utf8')) as { works: Record<string, unknown>[] };
+  for (const work of dataset.works) {
+    const edition = work.spanishEdition as Record<string, unknown> | null;
+    assert.ok(
+      edition === null || !('coverUrl' in edition) && !('cover' in edition),
+      `${String(work.key)} lleva una portada dentro de la edición; la portada es un recurso aparte`,
+    );
+  }
 });

@@ -1,0 +1,286 @@
+{
+  "checkedOn": "2026-12-04",
+  "fuente": "https://openlibrary.org/dev/docs/api/covers",
+  "nota": "Disponibilidad técnica, no permiso de uso. La decisión de derechos está en docs/COVER_RIGHTS.md.",
+  "obrasSinIsbn": 0,
+  "resumen": {
+    "disponibles": 24,
+    "sinPortada": 10,
+    "limitados": 0,
+    "indeterminados": 0
+  },
+  "portadas": [
+    {
+      "key": "one-piece",
+      "isbn13": "9788468471525",
+      "url": "https://covers.openlibrary.org/b/isbn/9788468471525-M.jpg?default=false",
+      "status": 200,
+      "bytes": 27003,
+      "availability": "disponible"
+    },
+    {
+      "key": "dragon-ball",
+      "isbn13": "9788416889631",
+      "url": "https://covers.openlibrary.org/b/isbn/9788416889631-M.jpg?default=false",
+      "status": 200,
+      "bytes": 30177,
+      "availability": "disponible"
+    },
+    {
+      "key": "monster",
+      "isbn13": "9788467476613",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467476613-M.jpg?default=false",
+      "status": 200,
+      "bytes": 17177,
+      "availability": "disponible"
+    },
+    {
+      "key": "nana",
+      "isbn13": "9788411618250",
+      "url": "https://covers.openlibrary.org/b/isbn/9788411618250-M.jpg?default=false",
+      "status": 200,
+      "bytes": 28571,
+      "availability": "disponible"
+    },
+    {
+      "key": "sailor-moon",
+      "isbn13": "9788467908688",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467908688-M.jpg?default=false",
+      "status": 200,
+      "bytes": 21381,
+      "availability": "disponible"
+    },
+    {
+      "key": "akira",
+      "isbn13": "9788467932560",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467932560-M.jpg?default=false",
+      "status": 200,
+      "bytes": 22685,
+      "availability": "disponible"
+    },
+    {
+      "key": "berserk",
+      "isbn13": "9788491670155",
+      "url": "https://covers.openlibrary.org/b/isbn/9788491670155-M.jpg?default=false",
+      "status": 200,
+      "bytes": 16860,
+      "availability": "disponible"
+    },
+    {
+      "key": "chainsaw-man",
+      "isbn13": "9788467941159",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467941159-M.jpg?default=false",
+      "status": 200,
+      "bytes": 26434,
+      "availability": "disponible"
+    },
+    {
+      "key": "kimetsu-no-yaiba",
+      "isbn13": "9788467960969",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467960969-M.jpg?default=false",
+      "status": 200,
+      "bytes": 30045,
+      "availability": "disponible"
+    },
+    {
+      "key": "slam-dunk",
+      "isbn13": "9788492905102",
+      "url": "https://covers.openlibrary.org/b/isbn/9788492905102-M.jpg?default=false",
+      "status": 200,
+      "bytes": 20071,
+      "availability": "disponible"
+    },
+    {
+      "key": "fruits-basket",
+      "isbn13": "9788467928150",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467928150-M.jpg?default=false",
+      "status": 200,
+      "bytes": 13579,
+      "availability": "disponible"
+    },
+    {
+      "key": "saga",
+      "isbn13": "9788468478876",
+      "url": "https://covers.openlibrary.org/b/isbn/9788468478876-M.jpg?default=false",
+      "status": 200,
+      "bytes": 16469,
+      "availability": "disponible"
+    },
+    {
+      "key": "the-walking-dead",
+      "isbn13": "9788410471108",
+      "url": "https://covers.openlibrary.org/b/isbn/9788410471108-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "invincible",
+      "isbn13": "9788496587465",
+      "url": "https://covers.openlibrary.org/b/isbn/9788496587465-M.jpg?default=false",
+      "status": 200,
+      "bytes": 26261,
+      "availability": "disponible"
+    },
+    {
+      "key": "watchmen",
+      "isbn13": "9788484311393",
+      "url": "https://covers.openlibrary.org/b/isbn/9788484311393-M.jpg?default=false",
+      "status": 200,
+      "bytes": 4561,
+      "availability": "disponible"
+    },
+    {
+      "key": "batman-year-one",
+      "isbn13": "9788417176136",
+      "url": "https://covers.openlibrary.org/b/isbn/9788417176136-M.jpg?default=false",
+      "status": 200,
+      "bytes": 11236,
+      "availability": "disponible"
+    },
+    {
+      "key": "batman-snyder-capullo",
+      "isbn13": "9788410497528",
+      "url": "https://covers.openlibrary.org/b/isbn/9788410497528-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "astonishing-spiderman-wolverine",
+      "isbn13": "9791370132446",
+      "url": "https://covers.openlibrary.org/b/isbn/9791370132446-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "maus",
+      "isbn13": "9788439720713",
+      "url": "https://covers.openlibrary.org/b/isbn/9788439720713-M.jpg?default=false",
+      "status": 200,
+      "bytes": 12365,
+      "availability": "disponible"
+    },
+    {
+      "key": "blacksad",
+      "isbn13": "9788467961898",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467961898-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "corto-maltes-balada",
+      "isbn13": "9788467935820",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467935820-M.jpg?default=false",
+      "status": 200,
+      "bytes": 18126,
+      "availability": "disponible"
+    },
+    {
+      "key": "asterix-le-gaulois",
+      "isbn13": "9788469642863",
+      "url": "https://covers.openlibrary.org/b/isbn/9788469642863-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "persepolis",
+      "isbn13": "9788417910143",
+      "url": "https://covers.openlibrary.org/b/isbn/9788417910143-M.jpg?default=false",
+      "status": 200,
+      "bytes": 14298,
+      "availability": "disponible"
+    },
+    {
+      "key": "judge-dredd-vs-death",
+      "isbn13": "9788419740885",
+      "url": "https://covers.openlibrary.org/b/isbn/9788419740885-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "paracuellos",
+      "isbn13": "9788410352681",
+      "url": "https://covers.openlibrary.org/b/isbn/9788410352681-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "arrugas",
+      "isbn13": "9788496815391",
+      "url": "https://covers.openlibrary.org/b/isbn/9788496815391-M.jpg?default=false",
+      "status": 200,
+      "bytes": 12235,
+      "availability": "disponible"
+    },
+    {
+      "key": "mortadelo-sulfato-atomico",
+      "isbn13": "9788402429308",
+      "url": "https://covers.openlibrary.org/b/isbn/9788402429308-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "hierba",
+      "isbn13": "9788418052071",
+      "url": "https://covers.openlibrary.org/b/isbn/9788418052071-M.jpg?default=false",
+      "status": 200,
+      "bytes": 16150,
+      "availability": "disponible"
+    },
+    {
+      "key": "solo-leveling",
+      "isbn13": "9788467945850",
+      "url": "https://covers.openlibrary.org/b/isbn/9788467945850-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "from-hell",
+      "isbn13": "9788411611398",
+      "url": "https://covers.openlibrary.org/b/isbn/9788411611398-M.jpg?default=false",
+      "status": 404,
+      "bytes": 0,
+      "availability": "sin-portada"
+    },
+    {
+      "key": "haikyu",
+      "isbn13": "9788413426259",
+      "url": "https://covers.openlibrary.org/b/isbn/9788413426259-M.jpg?default=false",
+      "status": 200,
+      "bytes": 15544,
+      "availability": "disponible"
+    },
+    {
+      "key": "el-incal",
+      "isbn13": "9788416709298",
+      "url": "https://covers.openlibrary.org/b/isbn/9788416709298-M.jpg?default=false",
+      "status": 200,
+      "bytes": 17489,
+      "availability": "disponible"
+    },
+    {
+      "key": "tintin-loto-azul",
+      "isbn13": "9788426109262",
+      "url": "https://covers.openlibrary.org/b/isbn/9788426109262-M.jpg?default=false",
+      "status": 200,
+      "bytes": 9273,
+      "availability": "disponible"
+    },
+    {
+      "key": "tower-of-god",
+      "isbn13": "9788411019422",
+      "url": "https://covers.openlibrary.org/b/isbn/9788411019422-M.jpg?default=false",
+      "status": 200,
+      "bytes": 14914,
+      "availability": "disponible"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 12);
+    assert.equal(files.length, 13);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;
@@ -413,5 +413,82 @@ describe('biblioteca personal', () => {
       )) ?? '',
       /reason_target/,
     );
+  });
+});
+
+describe('portadas', () => {
+  const EDITION = '60000000-0000-4000-8000-000000000001';
+  const link = (overrides: Record<string, string | null> = {}) => {
+    const row = {
+      edition_id: `'${EDITION}'`,
+      storage_path: 'null',
+      source_url: `'https://covers.openlibrary.org/b/isbn/9788468471525-M.jpg'`,
+      origin: `'external_link'`,
+      ...overrides,
+    };
+    return `insert into cover_assets (edition_id, storage_path, source_url, width, height, alt_text, origin)
+            values (${row.edition_id}, ${row.storage_path}, ${row.source_url}, 300, 450, 'Portada de prueba', ${row.origin})`;
+  };
+
+  it('una portada enlazada se guarda sin alojar el archivo', async () => {
+    assert.equal(await rejects(link()), null);
+  });
+
+  it('una portada está alojada o enlazada, nunca en los dos sitios ni en ninguno', async () => {
+    assert.match(
+      (await rejects(link({ storage_path: `'portadas/prueba.jpg'` }))) ?? '',
+      /cover_one_location/,
+      'con archivo y enlace a la vez no se sabría qué se está mostrando',
+    );
+    assert.match(
+      (await rejects(link({ source_url: 'null', origin: `'own'` }))) ?? '',
+      /cover_one_location/,
+      'sin archivo ni enlace la fila no apunta a ninguna imagen',
+    );
+  });
+
+  it('el origen dice la verdad sobre de dónde sale la imagen', async () => {
+    // Un enlace presentado como licencia ocultaría que la imagen es de un tercero.
+    assert.match((await rejects(link({ origin: `'licensed'` }))) ?? '', /linked_needs_origin/);
+    // Y al revés: external_link sin enlace no tiene sentido.
+    assert.match(
+      (await rejects(link({ source_url: 'null', storage_path: `'portadas/prueba.jpg'` }))) ?? '',
+      /linked_needs_origin/,
+    );
+  });
+
+  it('un enlace de portada es https', async () => {
+    assert.match(
+      (await rejects(link({ source_url: `'http://covers.openlibrary.org/b/isbn/9788468471525-M.jpg'` }))) ?? '',
+      /linked_is_https/,
+    );
+  });
+
+  it('aprobar una portada exige titular, base de uso y fecha', async () => {
+    const approved = (extra: string) =>
+      `insert into cover_assets (edition_id, source_url, width, height, alt_text, origin, status${extra ? ', rights_holder, usage_basis, usage_documented_on' : ''})
+       values ('${EDITION}', 'https://covers.openlibrary.org/b/isbn/9788468471525-M.jpg', 300, 450, 'Portada', 'external_link', 'approved'${extra})`;
+    assert.match((await rejects(approved(''))) ?? '', /approved_needs_rights/);
+    assert.equal(
+      await rejects(approved(`, 'Planeta Cómic', 'Enlace a covers.openlibrary.org; ver docs/COVER_RIGHTS.md', '2026-12-04'`)),
+      null,
+    );
+  });
+
+  it('el arte generado sigue prohibido sobre una obra real', async () => {
+    let message: string | null = null;
+    await isolated(db, async () => {
+      await db.query(
+        `insert into works (id, canonical_title, original_language, country_of_origin, catalog_state, is_fictional_demo)
+         values ('10000000-0000-4000-8000-0000000000aa', 'Obra real de prueba', 'es', 'ES', 'published', false)`,
+      );
+      message = await failure(
+        db.query(
+          `insert into cover_assets (work_id, storage_path, width, height, alt_text, origin)
+           values ('10000000-0000-4000-8000-0000000000aa', 'portadas/inventada.jpg', 300, 450, 'Inventada', 'ai_generated')`,
+        ),
+      );
+    });
+    assert.match(message ?? '', /asignado a una obra real/);
   });
 });

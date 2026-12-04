@@ -2,6 +2,30 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-12-04 — DEMO-01 · Etapa C: derechos de las portadas
+
+**Etapa autorizada. La investigación está hecha; la decisión sobre qué hacer con las portadas sigue pendiente.** Nada se ha aplicado a la nube y **no se ha descargado ninguna imagen**.
+
+### Hecho
+- **`docs/COVER_RIGHTS.md`:** los cuatro usos que no son lo mismo, lo que dice cada fuente con su enlace, la jurisprudencia del TJUE sobre enlazar, la disponibilidad real, las reglas que no se rompen y tres opciones con recomendación.
+- **`tools/catalog-import/src/covers.ts` y el subcomando `check-covers`:** pregunta por cada ISBN, en serie y con pausa, y **descarta el cuerpo de cada respuesta**. No escribe ninguna imagen.
+- **`supabase/migrations/20261204001300_demo01_cover_link.sql`, sin aplicar a la nube:** `storage_path` pasa a opcional, llega `source_url`, el origen `external_link` y tres restricciones (`cover_one_location`, `linked_needs_origin`, `linked_is_https`).
+
+### Comprobado
+- **24 de 34 ediciones tienen portada en Open Library**, 10 no. Evidencia por ISBN en `tools/catalog-import/results/portadas-openlibrary.json`.
+- Importador **36 de 36**, `db-check` **90 de 90** con la migración aplicada en local y 6 pruebas nuevas de `cover_assets`. Typecheck limpio en los dos.
+- `cover_assets` tiene **0 filas** en `tintomo-dev`, leído antes de escribir la migración: no puede dañar datos.
+- Condiciones leídas palabra por palabra: Open Library (API de portadas y licencia), Planeta §7, Norma.
+
+### Cuidado
+- **Ninguna editorial concede licencia.** Planeta lo dice expresamente: «no concede ningún tipo de licencia o autorización de uso».
+- **El permiso de Open Library es del operador, no de los titulares.** Internet Archive avisa de que puede haber problemas de derechos en algunas aportaciones. Ese es el punto débil de la opción recomendada, y está escrito como tal.
+- **La portada de Watchmen pesa 4,5 kB:** probablemente mala. Y **las 24 no se han comparado a ojo** con la ficha de su editorial.
+- Open Library limita a **100 peticiones por IP cada 5 minutos** el acceso por ISBN, y pide no rastrear la API.
+
+### Siguiente decisión
+Elegir opción en §6 de `COVER_RIGHTS.md`. Si es la 2, autorizar además la migración en `tintomo-dev`.
+
 ## Sesión 2026-12-01 — DEMO-01 · Etapa B: el catálogo a 34 obras
 
 Autorizada lote a lote por producto. **Tres escrituras de catálogo en la nube, ninguna destructiva.**
