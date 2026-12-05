@@ -234,3 +234,31 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 5. Definir contacto para el User-Agent.
 6. Hecho el 2026-11-06: primer commit `eab63ab`.
 7. Instalar un JDK actual para compilar de forma nativa.
+
+## Explorar y ficha de obra (DEMO-01 etapa D, 2026-12-05)
+
+- **Manhwa y manhua tienen sección propia y visible.** Resuelve el punto 1 de
+  `PRODUCT_03_TAXONOMIAS.md` §6. **Siguen sin ser manga**: la sección es suya. Estaba
+  preparada y oculta desde `20261109000800`; con Solo Leveling, Tower of God y Hierba en
+  el catálogo, tenerla oculta dejaba tres obras reales sin apartado en Explorar y
+  etiquetadas «Otros».
+- **Las secciones las trae el catálogo, no las escribe la app.** `listSections()` lee
+  `catalog_sections`, `catalog_section_labels` y `catalog_section_terms`. Sacar una
+  sección a la luz o cambiar qué tradiciones entran en ella es cambiar una fila, no
+  publicar una versión. Las constantes de `domain/taxonomy.ts` quedan solo para los datos
+  demo y para cuando no hay catálogo; una prueba comprueba que no se separen de la
+  migración de datos de referencia.
+- **Explorar no pide sesión.** El catálogo publicado es legible sin cuenta y quien decide
+  qué se ve es RLS, no un filtro de la pantalla.
+- **La búsqueda es del cliente, y está dicho.** Sobre decenas de obras es inmediata y
+  honesta; con miles habría que llevarla a `websearch_to_tsquery` en PostgreSQL. Vive en
+  `domain/search.ts`, aparte de la pantalla, para poder cambiarla sin tocar la interfaz.
+  Perdona mayúsculas y tildes: «persepolis» encuentra «Persépolis».
+- **La ficha de obra escribe en la cuenta de verdad**, con la misma regla de las demás
+  pantallas: elegir no guarda, solo el botón de confirmar; y una escritura cuenta solo si
+  el servidor devuelve la fila. Sin sesión se mira, pero no se guarda, y lo dice.
+- **Las obras de los datos demo siguen abriéndose**, porque Inicio y Comunidad enlazan a
+  ellas, pero la ficha avisa de que no se pueden guardar en la cuenta. No se simula un
+  guardado que no existe.
+- **«No existe» no es «cargando».** Un identificador que no está ni en el catálogo ni en
+  los datos demo lo dice; no deja la pantalla girando.

@@ -107,9 +107,9 @@ describe('secciones del catálogo', () => {
     expect(data.works.filter((work) => sectionOf(work) === 'manga')).toHaveLength(3);
   });
 
-  it('manhwa y manhua no se clasifican como manga', () => {
-    expect(sectionOf({ tradition: 'manhwa' })).toBeNull();
-    expect(sectionOf({ tradition: 'manhua' })).toBeNull();
+  it('manhwa y manhua no se clasifican como manga: tienen sección propia', () => {
+    expect(sectionOf({ tradition: 'manhwa' })).toBe('manhwa_manhua');
+    expect(sectionOf({ tradition: 'manhua' })).toBe('manhwa_manhua');
     expect(sectionOf({ tradition: 'manga' })).toBe('manga');
   });
 
@@ -119,6 +119,9 @@ describe('secciones del catálogo', () => {
     const comicsRule = sql.match(/select 'comics', id from public\.taxonomy_terms\s+where scheme_id = 'tradition' and slug in \(([^)]*)\)/);
     const slugs = comicsRule?.[1]?.match(/'([a-z_]+)'/g)?.map((value) => value.slice(1, -1));
     expect(slugs).toEqual([...SECTION_TRADITIONS.comics]);
+    const manhwaRule = sql.match(/select 'manhwa_manhua', id from public\.taxonomy_terms\s+where scheme_id = 'tradition' and slug in \(([^)]*)\)/);
+    const manhwaSlugs = manhwaRule?.[1]?.match(/'([a-z_]+)'/g)?.map((value) => value.slice(1, -1));
+    expect(manhwaSlugs).toEqual([...SECTION_TRADITIONS.manhwa_manhua]);
   });
 
   it('calculan el progreso', () => {

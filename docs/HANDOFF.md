@@ -2,6 +2,40 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-12-05 — DEMO-01 · Etapa D: Explorar y ficha de obra
+
+Explorar y la ficha de obra van ya contra el catálogo real, con búsqueda, filtro por sección y acciones que escriben en la cuenta. **Falta un comando en la nube**, que el clasificador de permisos me bloquea, para que manhwa y manhua dejen de ser «Otros».
+
+### Lo que tiene que lanzar producto
+
+```
+cd C:\Proyectos\COMIC_APP_NUEVO
+npx supabase db push --remote --yes
+```
+
+Aplica `supabase/migrations/20261205000100_demo01_manhwa_visible.sql`, una sola línea: `catalog_sections.is_visible = true` para `manhwa_manhua`. No crea ni borra nada. Para deshacerlo, la misma fila con `false`.
+
+### Hecho
+- **La sección «Manhwa y manhua» se hace visible** (migración de arriba). Resuelve el punto 1 de `PRODUCT_03_TAXONOMIAS.md` §6. **Manhwa y manhua siguen sin ser manga.**
+- **Las secciones las trae el catálogo:** `listSections()` lee `catalog_sections`, sus etiquetas y sus términos. La app deja de escribirlas: sacar una a la luz es cambiar una fila. Las constantes de `domain/taxonomy.ts` quedan para los datos demo, y una prueba comprueba que no se separen de la migración de referencia.
+- **`mobile/src/domain/search.ts`:** búsqueda en el cliente por título y autoría, sin mayúsculas ni tildes, todas las palabras han de aparecer. Está escrito que con miles de obras habría que llevarla a `websearch_to_tsquery`.
+- **Explorar reescrita** sobre `listWorks()` + `listSections()`: caja de búsqueda, chips de sección, recuento, estados de carga, error con reintento, vacío y sin resultados. **No pide sesión.**
+- **Ficha de obra reescrita** sobre `getWork()` + `editionsOfWork()`: portada, autoría, sección y tradición, tu lectura con barra de progreso, tus ejemplares, las ediciones con encuadernación, editorial, año e ISBN, y reseñas. Acciones reales: añadir a lecturas, tener un ejemplar y desearlo, **cada una tras confirmar**.
+- Las obras de los datos demo (`d1`…`d12`), a las que enlazan Inicio y Comunidad, se siguen abriendo, pero la ficha avisa de que no se pueden guardar en la cuenta.
+- **Explorar y la ficha pasan al sistema visual B**, y la barra inferior adopta su paleta también en Explorar. Quedan Comunidad y Perfil.
+
+### Comprobado
+- `tsc` sin errores, `expo lint` sin avisos, **Jest 200 de 200** (32 nuevas), **db-check 90 de 90**.
+- **En Android, contra `tintomo-dev`:** Explorar con 34 obras y portadas reales; `persepolis` encuentra Persépolis (1 de 34); una búsqueda imposible dice que no hay nada; la ficha de Persépolis muestra Tapa dura · Reservoir Books · 2020 e ISBN 9788417910143.
+- **Elegir no guarda:** el botón solo abre la confirmación. Al confirmar, «Guardado en tu cuenta», y la fila se leyó de vuelta en la base: Persépolis `pending`, `private`.
+- Capturas 11 a 16 en `docs/capturas/demo-01/`. Ninguna lleva datos personales.
+
+### Cuidado
+- **Hasta que se lance el comando de arriba**, Explorar solo enseña los chips Cómics y Manga, y Solo Leveling, Tower of God y Hierba salen como «Otros». La captura `16-manhwa-como-otros-antes.png` es justo ese estado.
+- **La app se cayó al arrancar con «Cannot find native module 'ExpoSQLite'».** Era otra vez la caché de Metro: `npx expo start -c`. Si el puerto sigue ocupado por un Metro anterior, hay que matar el proceso de node que escucha en el 8082.
+- Las reseñas de la ficha siguen saliendo de los datos demo: la parte social es la etapa F.
+- La búsqueda es del cliente. Con 34 obras va sobrada; no es una promesa para miles.
+
 ## Sesión 2026-12-04 — DEMO-01 · Etapa C: portadas
 
 **Opción 2 autorizada por producto: enlazar desde Open Library.** Investigación, esquema, datos y app hechos. **Falta aplicarlo a la nube**, que son dos comandos, y comprobarlo en Android. **No se ha descargado ninguna imagen en ningún momento.**

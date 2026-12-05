@@ -13,7 +13,7 @@ export const es = {
   common: {
     back: 'Volver',
     all: 'Todo',
-    allSections: 'Cómics y manga',
+    allSections: 'Todas',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
     sessionOnly: 'Los cambios duran hasta cerrar la app: esta demo no guarda nada.',
   },
@@ -41,7 +41,16 @@ export const es = {
   } as Record<string, string>,
   explore: {
     title: 'Explorar',
-    intro: 'La búsqueda real llegará cuando el catálogo esté validado.',
+    intro: 'El catálogo real. No hace falta cuenta para mirarlo.',
+    searchLabel: 'Buscar',
+    searchHint: 'Por título o autoría. No distingue mayúsculas ni tildes.',
+    loading: 'Cargando el catálogo…',
+    empty: 'El catálogo aún no tiene obras publicadas.',
+    noResults: 'Ninguna obra coincide con esa búsqueda.',
+    count: (shown: number, total: number) =>
+      shown === total
+        ? `${total} ${total === 1 ? 'obra' : 'obras'}`
+        : `${shown} de ${total} obras`,
   },
   library: {
     title: 'Biblioteca',
@@ -218,8 +227,8 @@ export const es = {
   },
   binding: { hardcover: 'Tapa dura', paperback: 'Rústica', digital: 'Digital' },
   /** Secciones del catálogo (plural) y nombre de una obra de la sección (singular). */
-  section: { comics: 'Cómics', manga: 'Manga' },
-  sectionItem: { comics: 'Cómic', manga: 'Manga', other: 'Otros' },
+  section: { comics: 'Cómics', manga: 'Manga', manhwa_manhua: 'Manhwa y manhua' },
+  sectionItem: { comics: 'Cómic', manga: 'Manga', manhwa_manhua: 'Manhwa', other: 'Otros' },
   /** Etiquetas de los términos; en la base de datos están en taxonomy_term_labels. */
   tradition: {
     comic_us: 'Cómic estadounidense',
@@ -243,6 +252,23 @@ export const es = {
     noReading: 'No has registrado ninguna lectura de esta obra.',
     noReviews: 'Aún no hay reseñas públicas.',
     notFound: 'Esta obra no existe en la demo.',
+    loading: 'Cargando la obra…',
+    notPublished: 'Esta obra no está en el catálogo publicado.',
+    signInToSave: 'Entra para registrar lecturas, ejemplares y deseos.',
+    addReading: 'Añadir a Mis lecturas',
+    addReadingHint: 'Se guardará como «Pendiente de leer» y privada.',
+    alreadyReading: 'Ya está en tus lecturas.',
+    ownEdition: 'Tengo este ejemplar',
+    ownEditionHint: 'Se guardará en Mi colección como ejemplar físico.',
+    alreadyOwned: 'Ya está en tu colección.',
+    wantEdition: 'Lo quiero',
+    wantEditionHint: 'Se guardará en Deseados.',
+    alreadyWanted: 'Ya está en tus deseados.',
+    confirm: 'Confirmar',
+    cancel: 'Cancelar',
+    saved: 'Guardado en tu cuenta.',
+    noEditions: 'Todavía no hay ninguna edición publicada de esta obra.',
+    demoNotice: 'Obra de demostración: no se puede guardar en tu cuenta.',
   },
   community: {
     title: 'Comunidad',

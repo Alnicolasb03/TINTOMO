@@ -19,15 +19,18 @@ import { border, color, radius, space, TOUCH_TARGET } from '@/theme/tokens';
 const ICON_SIZE = 24;
 
 /**
- * Piloto DESIGN-03A: la barra adopta la paleta «Biblioteca nocturna» solo cuando la pestaña activa
+ * La barra adopta la paleta «Biblioteca nocturna» solo cuando la pestaña activa
  * ya está migrada, para no mezclar paletas en una misma pantalla. El resto sigue igual.
+ *
+ * Empezó como piloto (DESIGN-03A) en Inicio y Biblioteca; Explorar se suma en
+ * DEMO-01 etapa D. Quedan Comunidad y Perfil.
  */
-const PILOT_ROUTES = new Set(['index', 'biblioteca']);
+const MIGRATED_ROUTES = new Set(['index', 'biblioteca', 'explorar']);
 const LEGACY = { bg: color.bg.base, line: color.line.subtle, active: color.accent.primary, idle: color.text.secondary };
 const NOCTURNE = { bg: nocturne.bg.canvas, line: nocturne.line.subtle, active: nocturne.accent.primary, idle: nocturne.text.secondary };
 
 export function tabBarPalette(activeRoute: string | undefined) {
-  return activeRoute && PILOT_ROUTES.has(activeRoute) ? NOCTURNE : LEGACY;
+  return activeRoute && MIGRATED_ROUTES.has(activeRoute) ? NOCTURNE : LEGACY;
 }
 const HINT_MS = 1500;
 

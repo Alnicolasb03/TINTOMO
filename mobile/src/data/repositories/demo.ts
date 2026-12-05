@@ -2,7 +2,7 @@ import { byId } from '@/domain/catalog';
 import { copiesOf, readingLogsOf, wishlistOf } from '@/domain/library';
 import { canView, type Visibility } from '@/domain/visibility';
 import { isFollowing, type SocialSource } from '@/domain/social';
-import { sectionOf } from '@/domain/taxonomy';
+import { DEFAULT_SECTIONS, sectionOf } from '@/domain/taxonomy';
 import type { ReadingLogInput, Repositories } from '@/data/repositories/types';
 
 /**
@@ -18,6 +18,10 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
     catalog: {
       async listWorks(filter) {
         return data.works.filter((work) => !filter?.section || sectionOf(work) === filter.section);
+      },
+      /** Los datos demo no tienen catálogo detrás: las secciones son las de serie. */
+      async listSections() {
+        return [...DEFAULT_SECTIONS];
       },
       async getWork(id) {
         return byId(data.works).get(id) ?? null;

@@ -1,7 +1,7 @@
 import type { Edition, Work } from '@/domain/catalog';
 import type { Copy, ReadingLog, ReadingStatus, WishlistEntry } from '@/domain/library';
 import type { ReadingList, Review, UserProfile } from '@/domain/social';
-import type { SectionKey } from '@/domain/taxonomy';
+import type { CatalogSection, SectionKey } from '@/domain/taxonomy';
 import type { Visibility } from '@/domain/visibility';
 
 /**
@@ -14,6 +14,8 @@ import type { Visibility } from '@/domain/visibility';
  */
 export interface CatalogRepository {
   listWorks(filter?: { section?: SectionKey }): Promise<Work[]>;
+  /** Las secciones visibles del catálogo, con su etiqueta y sus tradiciones. */
+  listSections(): Promise<CatalogSection[]>;
   getWork(id: string): Promise<Work | null>;
   /** Varias obras de una vez (las de mis lecturas), sin cargar el catálogo entero. */
   worksByIds(ids: readonly string[]): Promise<Work[]>;

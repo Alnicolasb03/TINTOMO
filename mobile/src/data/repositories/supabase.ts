@@ -7,12 +7,14 @@ import {
   copyFromRow,
   coversFromRows,
   editionFromRow,
+  sectionsFromRows,
   readingLogFromRow,
   wishlistEntryFromRow,
   workFromRow,
   type CopyRow,
   type CoverRow,
   type EditionRow,
+  type SectionRow,
   type ReadingLogRow,
   type WishlistRow,
   type WorkRow,
@@ -52,6 +54,13 @@ const EDITION_SELECT =
 const COVER_SELECT =
   'source_url, width, height, alt_text, ' +
   'editions(publications(publication_contents!publication_contents_publication_id_fkey(work_id)))';
+
+/**
+ * Secciones visibles con su etiqueta y sus tradiciones. Lo que ve Explorar lo
+ * decide el catálogo, no el código: sacar una sección a la luz es una fila.
+ */
+const SECTION_SELECT =
+  'id, sort, catalog_section_labels(language_code, label), catalog_section_terms(taxonomy_terms(slug))';
 
 const COPY_SELECT = 'id, user_id, edition_id, medium, copy_notes(note)';
 
@@ -109,7 +118,9 @@ export async function ensureOwnProfile(client: SupabaseClient, userId: string): 
   if (!inserted[0]) throw new DataError('permission', 'No se pudo crear el perfil');
 }
 
-export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepository, 'listWorks' | 'worksByIds' | 'editionsOfWork' | 'editionsByIds'> {
+export function createSupabaseCatalog(
+  client: SupabaseClient,
+): Pick<CatalogRepository, 'listWorks' | 'listSections' | 'getWork' | 'worksByIds' | 'editionsOfWork' | 'editionsByIds'> {
   /**
    * Las portadas van en su propia consulta, no encajadas en la de obras: son un
    * recurso con derechos propios y pueden fallar sin que el catálogo se caiga.
@@ -134,6 +145,24 @@ export function createSupabaseCatalog(client: SupabaseClient): Pick<CatalogRepos
       const works = rows.map((row) => workFromRow(row, 'es', art.get(row.id) ?? null));
       return filter?.section ? works.filter((work) => sectionOf(work) === filter.section) : works;
     },
+    /** Las secciones que el catálogo declara visibles, en su orden. */
+    async listSections() {
+      const rows = await run<SectionRow[]>(
+        client.from('catalog_sections').select(SECTION_SELECT).eq('is_visible', true).order('sort'),
+      );
+      return sectionsFromRows(rows);
+    },
+
+    /** Una obra concreta. null si no está publicada: RLS no la devuelve. */
+    async getWork(id) {
+      const [rows, art] = await Promise.all([
+        run<WorkRow[]>(client.from('works').select(WORK_SELECT).eq('id', id).limit(1)),
+        covers(),
+      ]);
+      const row = rows[0];
+      return row ? workFromRow(row, 'es', art.get(row.id) ?? null) : null;
+    },
+
     async worksByIds(ids) {
       if (ids.length === 0) return [];
       const [rows, art] = await Promise.all([

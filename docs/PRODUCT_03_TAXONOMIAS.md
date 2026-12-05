@@ -54,7 +54,11 @@ Pendiente de interfaz: accesos destacados, filtros por demografía o género, y 
 
 ## 6. Decisiones pendientes de producto
 
-1. ¿Se muestra la sección «Manhwa y manhua», o esas obras van como filtro dentro de otra sección?
+1. ~~¿Se muestra la sección «Manhwa y manhua», o esas obras van como filtro dentro de otra sección?~~
+   **Resuelto el 2026-12-05: sección propia y visible** (DEMO-01 etapa D, migración
+   `20261205000100_demo01_manhwa_visible.sql`). Manhwa y manhua siguen sin ser manga.
+   Estaba oculta desde `20261109000800`; con Solo Leveling, Tower of God y Hierba en el
+   catálogo, tenerla oculta dejaba esas obras sin apartado en Explorar.
 2. ¿Bastan las listas iniciales de géneros y temáticas? Ampliarlas es solo cuestión de datos.
 3. ¿Quién mantiene las taxonomías? Hará falta una herramienta de administración con `service_role`.
 4. ¿Se admiten demografías en manhwa o manhua? El esquema no lo impide; hoy solo se usan en manga.

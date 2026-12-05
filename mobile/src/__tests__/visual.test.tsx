@@ -92,15 +92,22 @@ describe('sistema B · Biblioteca nocturna', () => {
     expect(contrast(nocturne.line.subtle, nocturne.bg.canvas)).toBeLessThan(3);
   });
 
-  it('la barra solo adopta la paleta B en las pestañas del piloto', () => {
-    expect(tabBarPalette('index').bg).toBe(nocturne.bg.canvas);
-    expect(tabBarPalette('biblioteca').bg).toBe(nocturne.bg.canvas);
-    for (const route of ['explorar', 'comunidad', 'perfil', undefined]) expect(tabBarPalette(route).bg).toBe(color.bg.base);
+  it('la barra solo adopta la paleta B en las pestañas migradas', () => {
+    for (const route of ['index', 'biblioteca', 'explorar']) expect(tabBarPalette(route).bg).toBe(nocturne.bg.canvas);
+    for (const route of ['comunidad', 'perfil', undefined]) expect(tabBarPalette(route).bg).toBe(color.bg.base);
   });
 
   it('las pantallas sin migrar no importan el sistema B', () => {
-    for (const source of ['src/app/(tabs)/explorar.tsx', 'src/app/(tabs)/comunidad.tsx', 'src/app/(tabs)/perfil.tsx', 'src/app/obra/[id].tsx', 'src/components/screen.tsx']) {
+    for (const source of ['src/app/(tabs)/comunidad.tsx', 'src/app/(tabs)/perfil.tsx', 'src/components/screen.tsx']) {
       expect(readFileSync(source, 'utf8')).not.toMatch(/nocturne/);
+    }
+  });
+
+  it('Explorar y la ficha de obra usan el sistema B, no el antiguo', () => {
+    for (const source of ['src/app/(tabs)/explorar.tsx', 'src/app/obra/[id].tsx']) {
+      const code = readFileSync(source, 'utf8');
+      expect(code).toMatch(/nocturne/);
+      expect(code).not.toMatch(/from '@\/components\/screen'/);
     }
   });
 

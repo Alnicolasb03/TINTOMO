@@ -25,7 +25,7 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 13);
+    assert.equal(files.length, 14);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;
@@ -236,12 +236,12 @@ describe('taxonomías', () => {
     ]);
   });
 
-  it('las secciones salen de datos: Cómics y Manga visibles; manhwa y manhua aparte y ocultos', async () => {
+  it('las secciones salen de datos: las tres visibles, manhwa y manhua aparte de manga', async () => {
     const sections = (await db.query<{ id: string; is_visible: boolean }>(`select id, is_visible from catalog_sections order by sort`)).rows;
     assert.deepEqual(sections, [
       { id: 'comics', is_visible: true },
       { id: 'manga', is_visible: true },
-      { id: 'manhwa_manhua', is_visible: false },
+      { id: 'manhwa_manhua', is_visible: true },
     ]);
     const bySection = (await db.query<{ section_id: string; n: number }>(
       `select st.section_id, count(distinct wt.work_id)::int n from catalog_section_terms st

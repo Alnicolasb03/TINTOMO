@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-12-04.
+Actualizado: 2026-12-05.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -40,6 +40,8 @@ Actualizado: 2026-12-04.
 - [x] **DEMO-01 · Año de la edición**, aplicado en `tintomo-dev` el 2026-11-24: migración `20261124001200` y los nueve años verificados. Guarda `released_precision` junto a `released_on`, no una columna de año. 12 migraciones en el historial, API pública 10 de 10, idempotente, y el año en pantalla en Android. Detalle en `docs/DEMO_01_BIBLIOTECA.md`.
 - [x] **Rama `demo-01` en GitHub**, subida el 2026-11-30 al repositorio privado: 16 commits, con seguimiento, sin fusionar en `main` y sin reescribir el historial. Contiene también los 13 commits de `data-02b1-auth-lecturas`.
 - [x] **DEMO-01 · Etapa B:** catálogo real de **34 obras** en `tintomo-dev`, en cuatro lotes, todas con edición española, ISBN y año. Siete tradiciones. API pública 10 de 10, importación idempotente y las 34 vistas en la app. Detalle en `docs/DEMO_01_CATALOGO.md`.
+- [x] **DEMO-01 · Etapa C:** veintiuna portadas reales enlazadas desde Open Library, ninguna imagen guardada en el repositorio ni en el APK. Derechos investigados y escritos en `docs/COVER_RIGHTS.md`.
+- [ ] **DEMO-01 · Etapa D:** Explorar sobre el catálogo real con búsqueda y filtro por sección, y ficha de obra con sus ediciones y acciones reales. **Probado en Android.** Falta aplicar en `tintomo-dev` la migración `20261205000100_demo01_manhwa_visible.sql`: hasta entonces, Solo Leveling, Tower of God y Hierba siguen saliendo como «Otros» y no hay chip «Manhwa y manhua».
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -131,6 +133,18 @@ Actualizado: 2026-12-04.
 | Raíz | Auditoría de secretos en los 17 commits y en los archivos actuales | 0 hallazgos; los valores reales de los tres `.env` no aparecen en el historial |
 | Raíz | `git ls-remote --heads origin` | `main` `c63e273` y `data-02b1-auth-lecturas` `d6d1aea`, idénticos a los locales; 0 commits pendientes |
 | Raíz | API de GitHub sin sesión sobre `Alnicolasb03/TINTOMO` | HTTP 404 antes y después de la subida: el repositorio no es público |
+
+| `mobile/` | `npx tsc --noEmit` | Sin errores |
+| `mobile/` | `npx expo lint` | 0 errores, 0 avisos |
+| `mobile/` | `npx jest` | **200 de 200**, con 32 pruebas nuevas de etapa D (búsqueda, secciones, Explorar y ficha) |
+| `tools/db-check/` | `npm test` | **90 de 90**, con la sección manhwa visible y 14 migraciones |
+| Android | Explorar sobre `tintomo-dev` | **34 obras**, portadas reales, chips de sección traídos del catálogo |
+| Android | Búsqueda sin tildes: `persepolis` | 1 de 34 obras: Persépolis |
+| Android | Búsqueda sin resultados: `persepolissolo` | 0 de 34 y aviso, no pantalla en blanco |
+| Android | Ficha de Persépolis | Portada, Cómics · Bande dessinée, edición Tapa dura · Reservoir Books · 2020 e ISBN 9788417910143 |
+| Android | Añadir a Mis lecturas | Elegir no guarda; confirmar sí: «Guardado en tu cuenta» y «Pendiente de leer» |
+| `tintomo-dev` | Lectura leída de vuelta en la base | Persépolis `pending` y `private`: la escritura llegó al servidor |
+| Android | Sección manhwa **antes** de la migración | Solo Leveling sale como «Otros» y no hay chip propio: es justo lo que falta aplicar |
 
 ## Versiones
 

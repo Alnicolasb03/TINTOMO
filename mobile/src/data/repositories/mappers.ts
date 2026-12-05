@@ -1,4 +1,5 @@
 import type { Binding, Edition, LinkedCover, Work } from '@/domain/catalog';
+import type { CatalogSection } from '@/domain/taxonomy';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import type { Visibility } from '@/domain/visibility';
 import type { InkName } from '@/theme/tokens';
@@ -188,4 +189,26 @@ export function coversFromRows(rows: readonly CoverRow[]): Map<string, LinkedCov
     }
   }
   return covers;
+}
+
+export interface SectionRow {
+  id: string;
+  sort: number;
+  catalog_section_labels: { language_code: string; label: string }[];
+  catalog_section_terms: { taxonomy_terms: { slug: string } | null }[];
+}
+
+/**
+ * Filas de `catalog_sections` → secciones de la interfaz. Sin etiqueta en el
+ * idioma pedido se usa el identificador, que es feo pero honesto: mejor eso que
+ * esconder una sección porque falta una traducción.
+ */
+export function sectionsFromRows(rows: readonly SectionRow[], language = 'es'): CatalogSection[] {
+  return rows.map((row) => ({
+    id: row.id,
+    label: row.catalog_section_labels.find((item) => item.language_code === language)?.label ?? row.id,
+    traditions: row.catalog_section_terms.flatMap((item) =>
+      item.taxonomy_terms ? [item.taxonomy_terms.slug] : [],
+    ),
+  }));
 }
