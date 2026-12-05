@@ -41,7 +41,7 @@ Actualizado: 2026-12-05.
 - [x] **Rama `demo-01` en GitHub**, subida el 2026-11-30 al repositorio privado: 16 commits, con seguimiento, sin fusionar en `main` y sin reescribir el historial. Contiene también los 13 commits de `data-02b1-auth-lecturas`.
 - [x] **DEMO-01 · Etapa B:** catálogo real de **34 obras** en `tintomo-dev`, en cuatro lotes, todas con edición española, ISBN y año. Siete tradiciones. API pública 10 de 10, importación idempotente y las 34 vistas en la app. Detalle en `docs/DEMO_01_CATALOGO.md`.
 - [x] **DEMO-01 · Etapa C:** veintiuna portadas reales enlazadas desde Open Library, ninguna imagen guardada en el repositorio ni en el APK. Derechos investigados y escritos en `docs/COVER_RIGHTS.md`.
-- [ ] **DEMO-01 · Etapa D:** Explorar sobre el catálogo real con búsqueda y filtro por sección, y ficha de obra con sus ediciones y acciones reales. **Probado en Android.** Falta aplicar en `tintomo-dev` la migración `20261205000100_demo01_manhwa_visible.sql`: hasta entonces, Solo Leveling, Tower of God y Hierba siguen saliendo como «Otros» y no hay chip «Manhwa y manhua».
+- [x] **DEMO-01 · Etapa D:** Explorar sobre el catálogo real con búsqueda y filtro por sección, y ficha de obra con sus ediciones y acciones reales. Migración `20261205000100` **aplicada en `tintomo-dev` el 2026-12-05**: 14 migraciones, las tres secciones visibles y las 34 obras repartidas 19 · 12 · 3, ninguna en «Otros». Probado en Android. Detalle en `docs/DEMO_01_EXPLORAR.md`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -144,7 +144,11 @@ Actualizado: 2026-12-05.
 | Android | Ficha de Persépolis | Portada, Cómics · Bande dessinée, edición Tapa dura · Reservoir Books · 2020 e ISBN 9788417910143 |
 | Android | Añadir a Mis lecturas | Elegir no guarda; confirmar sí: «Guardado en tu cuenta» y «Pendiente de leer» |
 | `tintomo-dev` | Lectura leída de vuelta en la base | Persépolis `pending` y `private`: la escritura llegó al servidor |
-| Android | Sección manhwa **antes** de la migración | Solo Leveling sale como «Otros» y no hay chip propio: es justo lo que falta aplicar |
+| Android | Sección manhwa **antes** de la migración | Solo Leveling sale como «Otros» y no hay chip propio |
+| `tintomo-dev` | `db push --remote`, lanzado por producto | 14 migraciones, local y remoto idénticos |
+| `tintomo-dev` | Las tres secciones | `comics`, `manga` y `manhwa_manhua`, las tres visibles |
+| `tintomo-dev` | Obras por sección | 19 · 12 · 3 = **34**: ninguna obra se queda sin sección |
+| Android | Sección manhwa **después** | Chip «Manhwa y manhua» y 3 de 34: Solo Leveling, Tower of God y Hierba, cada una con su sección |
 
 ## Versiones
 

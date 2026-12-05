@@ -4,16 +4,16 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 
 ## Sesión 2026-12-05 — DEMO-01 · Etapa D: Explorar y ficha de obra
 
-Explorar y la ficha de obra van ya contra el catálogo real, con búsqueda, filtro por sección y acciones que escriben en la cuenta. **Falta un comando en la nube**, que el clasificador de permisos me bloquea, para que manhwa y manhua dejen de ser «Otros».
+Explorar y la ficha de obra van ya contra el catálogo real, con búsqueda, filtro por sección y acciones que escriben en la cuenta. La sección «Manhwa y manhua» se aplicó en `tintomo-dev` el mismo día y se comprobó en Android: **etapa D completa**.
 
-### Lo que tiene que lanzar producto
+### Aplicado en la nube el 2026-12-05
 
-```
-cd C:\Proyectos\COMIC_APP_NUEVO
-npx supabase db push --remote --yes
-```
+Producto lanzó `npx supabase db push --remote --yes`, que el clasificador de permisos bloquea para mí. Aplicó `20261205000100_demo01_manhwa_visible.sql`, una sola línea: `catalog_sections.is_visible = true` para `manhwa_manhua`. Para deshacerlo, la misma fila con `false`.
 
-Aplica `supabase/migrations/20261205000100_demo01_manhwa_visible.sql`, una sola línea: `catalog_sections.is_visible = true` para `manhwa_manhua`. No crea ni borra nada. Para deshacerlo, la misma fila con `false`.
+- **14 migraciones** en el historial, local y remoto idénticos.
+- Las **tres secciones visibles**: `comics`, `manga` y `manhwa_manhua` con su etiqueta en español y sus términos (7, 1 y 2).
+- **Obras por sección: 19 · 12 · 3 = 34.** Ninguna obra se queda fuera de una sección.
+- **En Android:** aparece el chip «Manhwa y manhua» y, al tocarlo, 3 de 34: Solo Leveling, Tower of God y Hierba, cada una etiquetada con su sección en vez de «Otros». Capturas 17 y 18.
 
 ### Hecho
 - **La sección «Manhwa y manhua» se hace visible** (migración de arriba). Resuelve el punto 1 de `PRODUCT_03_TAXONOMIAS.md` §6. **Manhwa y manhua siguen sin ser manga.**
@@ -31,7 +31,7 @@ Aplica `supabase/migrations/20261205000100_demo01_manhwa_visible.sql`, una sola 
 - Capturas 11 a 16 en `docs/capturas/demo-01/`. Ninguna lleva datos personales.
 
 ### Cuidado
-- **Hasta que se lance el comando de arriba**, Explorar solo enseña los chips Cómics y Manga, y Solo Leveling, Tower of God y Hierba salen como «Otros». La captura `16-manhwa-como-otros-antes.png` es justo ese estado.
+- La captura `16-manhwa-como-otros-antes.png` es el estado **anterior** a la migración, con esas tres obras como «Otros». Se guarda a propósito, para que se vea qué cambió.
 - **La app se cayó al arrancar con «Cannot find native module 'ExpoSQLite'».** Era otra vez la caché de Metro: `npx expo start -c`. Si el puerto sigue ocupado por un Metro anterior, hay que matar el proceso de node que escucha en el 8082.
 - Las reseñas de la ficha siguen saliendo de los datos demo: la parte social es la etapa F.
 - La búsqueda es del cliente. Con 34 obras va sobrada; no es una promesa para miles.

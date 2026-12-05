@@ -84,14 +84,16 @@ los datos demo lo dice; no deja la pantalla girando.
 | Android | Añadir a Mis lecturas | Confirmación primero; luego «Guardado en tu cuenta» |
 | `tintomo-dev` | La fila, leída de vuelta | Persépolis `pending`, `private` |
 
-Capturas 11 a 16 en `docs/capturas/demo-01/`.
+| `tintomo-dev` | `db push --remote` (lanzado por producto) | 14 migraciones, local y remoto idénticos |
+| `tintomo-dev` | Las tres secciones | Visibles, con etiqueta en español y 7 · 1 · 2 términos |
+| `tintomo-dev` | Obras por sección | 19 · 12 · 3 = 34: ninguna sin sección |
+| Android | Chip «Manhwa y manhua» | 3 de 34: Solo Leveling, Tower of God y Hierba, con su sección |
+
+Capturas 11 a 18 en `docs/capturas/demo-01/`. La 16 es el estado **anterior** a la
+migración, con esas tres obras como «Otros»; la 17 y la 18, el de después.
 
 ## 6. Lo que falta
 
-- **La migración de la sección manhwa no está aplicada en `tintomo-dev`.** El comando
-  `npx supabase db push --remote --yes` lo bloquea el clasificador de permisos, así que
-  lo lanza producto. Hasta entonces Explorar solo enseña Cómics y Manga, y esas tres
-  obras salen como «Otros»: `16-manhwa-como-otros-antes.png` es ese estado exacto.
 - Las reseñas de la ficha siguen saliendo de los datos demo. La parte social es la etapa F.
 - Faltan los filtros por demografía y género que prevé el plan; de momento solo hay
   sección.
