@@ -19,23 +19,24 @@ Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, c
 - **La consulta de portadas contra el PostgREST real de `tintomo-dev` responde HTTP 200**: la forma del encadenado es válida contra el esquema real. Devuelve `[]` porque la tabla está vacía.
 - `cover_assets` tenía **0 filas** antes de tocar nada.
 
-### Lo que falta, y lo tiene que lanzar producto
-El clasificador de permisos vuelve a bloquear `db push --remote`, igual que con la migración del año. Son estos dos, en la raíz del proyecto:
+### Aplicado y comprobado el 2026-12-05
+Producto lanzó `db push --remote` y el archivo de portadas, que el clasificador de permisos vuelve a bloquear para mí.
 
-```powershell
-npx supabase db push --remote --yes
-```
+- **21 filas** en `cover_assets`, todas aprobadas y enlazadas, **0 alojadas**, **0 sin titular, base de uso o fecha**.
+- **Segunda pasada: 0 filas nuevas.** `catalog-check:remote`: **10 OK, 0 fallos**.
+- **Por la API pública:** 21 filas, 21 obras distintas, ningún host ajeno, todo https.
+- **En Android:** Akira, Arrugas, Berserk, Invencible, Guardianes de la Noche, El Incal, El loto azul, Maus, Monster, Nana, Saga, Slam Dunk, Corto Maltés, Tower of God y Hierba con su portada; Astérix, Spiderman y Lobezno, los dos Batman, Haikyû!!, Juez Dredd, The Walking Dead, Solo Leveling y Watchmen con cubierta tipográfica. **«Portada: Open Library» al pie de la lista.**
+- **La cuenta no se movió:** 1 lectura, 1 ejemplar y 1 deseado.
+- Capturas `09-portadas-selector.png` y `10-portadas-credito.png`.
 
-```powershell
-npx supabase db query --remote --yes --file tools/catalog-import/results/importar-portadas.sql
-```
-
-Para deshacer: `tools/catalog-import/results/deshacer-portadas.sql` retira las 21 filas y no toca nada más.
+Para deshacer: `tools/catalog-import/results/deshacer-portadas.sql` retira las 21 filas y no toca nada más. `SHOW_LINKED_COVERS = false` las apaga sin tocar la base.
 
 ### Cuidado
 - **El permiso de Open Library es del operador, no de los titulares.** Internet Archive avisa de que puede haber problemas de derechos en algunas aportaciones. El amparo depende de que esto no tenga ánimo de lucro.
 - Open Library limita a **100 peticiones por IP cada 5 minutos** el acceso por ISBN. En un móvil, cada aparato tiene su propia IP.
 - **13 obras siguen sin portada.** Casi todas españolas y francobelgas. El único camino para ellas es pedir permiso a su editorial.
+- **Solo Leveling, Tower of God y Hierba se siguen etiquetando «Otros»** en la lista: la sección solo distingue cómic y manga. Pendiente de la etapa D, y ahora se nota más porque esas tres sí tienen portada.
+- La captura de Mis lecturas muestra el correo de la cuenta, así que **no se ha guardado en el repositorio**. Las dos que sí están no llevan datos personales.
 
 ## Sesión 2026-12-01 — DEMO-01 · Etapa B: el catálogo a 34 obras
 

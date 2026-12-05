@@ -192,8 +192,24 @@ Escribir a `prensacomics@planeta.es` y a las demás pidiendo autorización para 
 
 **Lo que no se guarda en ningún momento:** la imagen. Solo viaja la URL, y vive en el catálogo, no en el código.
 
-## 8. Lo que queda pendiente
+## 8. Comprobado en `tintomo-dev` y en Android
 
-- **Aplicar la migración y las portadas a `tintomo-dev`.** Son dos comandos y los tiene que lanzar producto; están en `docs/HANDOFF.md`.
-- **Comprobarlo en Android** una vez aplicado. Hasta entonces, lo verificado es el esquema en local (90 de 90 en `db-check`), la forma de la consulta contra el PostgREST real (HTTP 200) y el comportamiento del componente (167 de 167 en Jest).
+Producto aplicó la migración y el archivo de portadas el 2026-12-05.
+
+| Qué | Resultado |
+|---|---|
+| Filas en `cover_assets` | **21**, todas `approved` y `external_link` |
+| Portadas alojadas por nosotros | **0** |
+| Filas sin titular, base de uso o fecha | **0** |
+| Segunda pasada del archivo | **0 filas nuevas**: idempotente |
+| API pública con la clave publicable | **21 filas**, 21 obras distintas, 0 hosts no admitidos, 0 sin https |
+| `catalog-check:remote` | **10 OK, 0 fallos** |
+| En Android, Expo Go | Las portadas se ven; las 13 sin portada mantienen la cubierta tipográfica; el crédito a Open Library aparece al pie |
+| La cuenta | 1 lectura, 1 ejemplar y 1 deseado, antes y después |
+
+Capturas: `docs/capturas/demo-01/09-portadas-selector.png` y `10-portadas-credito.png`.
+
+## 9. Lo que queda pendiente
+
 - Las **13 sin portada** siguen con la cubierta tipográfica. Para ellas, el único camino es pedir permiso a su editorial.
+- **Revisar esto si TINTOMO deja de ser una demo sin ánimo de lucro.**

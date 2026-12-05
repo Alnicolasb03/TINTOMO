@@ -64,12 +64,14 @@ Actualizado: 2026-12-04.
   - **Cierre de calidad del 2026-11-16:** añadir pide confirmación expresa y ya no guarda al primer toque; se puede quitar una lectura con confirmación, usando solo la sesión del usuario; los filtros tienen 48 dp de zona táctil real, comprobada tocando el emulador.
   - Accesibilidad con las pantallas nuevas: **90 comprobaciones, 0 fallos** en seis tamaños. Expo Doctor **20 de 20**. Jest **146 de 146**.
   - **Salvedades:** cierre de sesión, recuperación, caducidad, sin conexión y catálogo vacío se probaron en local y no se repitieron en la nube; **la persistencia está verificada en los dos casos**, cerrar la aplicación y reiniciar el dispositivo sin borrar datos; **TalkBack sigue sin escucharse a mano**, con el guion en `docs/DATA_02B1_TALKBACK.md`; iOS, móvil físico y compilación nativa siguen sin probar.
-- **DEMO-01 etapa C: código hecho, PENDIENTE de aplicar a la nube.** Opción 2 autorizada el 2026-12-04: portadas enlazadas desde Open Library.
+- **DEMO-01 etapa C: SUPERADA** en `tintomo-dev` y en Android el 2026-12-05. Opción 2: portadas enlazadas desde Open Library.
   - Investigación en `docs/COVER_RIGHTS.md`. Ninguna editorial concede licencia; Open Library invita a enlazar pero no concede licencia sobre las imágenes.
   - **21 portadas enlazadas y 13 cubiertas tipográficas.** De las 24 disponibles se descartaron tres por calidad, con regla objetiva y prueba: Watchmen (100 px), Batman: Año Uno (cuadrado con el título escrito) y Haikyû!! (143 px).
   - **Ninguna imagen se descarga ni se guarda.** Solo viaja la URL, y vive en el catálogo.
   - Interruptor `SHOW_LINKED_COVERS` y lista de hosts admitidos: la app solo muestra https de `covers.openlibrary.org`.
-  - **Falta aplicar a `tintomo-dev`** la migración y `importar-portadas.sql`, y comprobarlo en Android.
+  - **En la nube:** 21 filas, todas aprobadas y enlazadas, 0 alojadas, 0 sin base de uso. Segunda pasada con 0 filas nuevas. API pública: 21 filas y 21 obras distintas, sin hosts ajenos.
+  - **En Android:** las portadas se ven, las 13 restantes mantienen la cubierta tipográfica y el crédito a Open Library aparece al pie. Capturas 09 y 10.
+  - La cuenta no se movió: 1 lectura, 1 ejemplar y 1 deseado.
 - **DATA-02A: SUPERADO**, en local y en `tintomo-dev`.
   - En la nube: 11 migraciones; pgTAP 56 de 56 con `01`, `03`, `04` y `05`; Security Advisor sin avisos de seguridad; verificador por API con 47 OK, 0 fallos y 1 omitida (cubierta por `05`).
   - Pendientes que no bloquean: `02_rls` en la nube (necesita el seed), avisos informativos de rendimiento y parches de Expo.
@@ -87,7 +89,10 @@ Actualizado: 2026-12-04.
 | `tools/db-check/` | `npm test` con la migración de portadas | **90 de 90**, con 6 pruebas nuevas de `cover_assets` |
 | `tools/db-check/` | `pg_constraint` de `cover_assets` en `tintomo-dev` | **0 filas** en la tabla antes de tocar nada |
 | `mobile/` | `npm test` | **167 de 167**, con 7 pruebas nuevas de portada enlazada |
-| Raíz | Consulta de portadas contra el PostgREST real de `tintomo-dev` | **HTTP 200**: la forma de la consulta es válida contra el esquema real |
+| Raíz | Consulta de portadas por la API pública de `tintomo-dev` | **21 filas, 21 obras distintas**, 0 hosts no admitidos, 0 sin https |
+| Raíz | Segunda pasada de `importar-portadas.sql` | **0 filas nuevas**: idempotente |
+| `tools/db-check/` | `npm run catalog-check:remote` | **10 OK, 0 fallos** |
+| Android | Expo Go, selector del catálogo y Mis lecturas | Portadas visibles, respaldo tipográfico donde no hay, crédito al pie |
 | Revisión a ojo | Las 24 portadas en tamaño L, una a una | 3 descartadas; las 21 restantes corresponden a su edición española |
 | `mobile/` | `npm run typecheck` | Sin errores |
 | `mobile/` | `npm run lint` | Sin errores |
