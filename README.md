@@ -92,7 +92,7 @@ Las migraciones de `supabase/migrations/` se aplican con la CLI de Supabase. El 
 `.env.example` no contiene secretos, y `.env*` está fuera del repositorio.
 
 No hay APK todavía: la compilación nativa choca con el límite de 260 caracteres por ruta de
-Windows en dos dependencias, y las dos salidas que quedan necesitan autorización. Está contado
+Windows en dos dependencias, y mover el proyecto a una ruta más corta no basta. Está contado
 con números en [`docs/DEMO_01_INSTALABLE.md`](docs/DEMO_01_INSTALABLE.md). Mientras tanto la
 demostración se enseña con Expo Go sobre el emulador o un móvil en la misma red.
 

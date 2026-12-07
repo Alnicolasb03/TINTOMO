@@ -37,13 +37,33 @@ carpeta de compilación a dos letras— quedarían unos 305. Sobran más de cien
 dependen de la configuración, sino de dónde vive el proyecto y de cómo se llaman los archivos
 de dos dependencias.
 
-## Las dos salidas que sí hay
+## Corrección del 7 de diciembre: la ruta corta tampoco sirve
 
-1. **Compilar el proyecto desde una ruta corta.** Copiar el repositorio a algo como `C:\t\`
-   y repetir `expo prebuild` + `gradlew assembleRelease` desde ahí. Eso recorta los 28
-   caracteres de `C:\Proyectos\COMIC_APP_NUEVO` y, con la carpeta de compilación reubicada,
-   cae por debajo del límite. No se hizo porque está fuera de la carpeta de trabajo y eso
-   requiere autorización.
+Lo primero que escribí aquí fue que copiar el proyecto a `C:\t\` bastaría. **Es falso.** Hice
+esa cuenta contra la ruta de `reanimated` (254 caracteres, que sí cabía) y no la rehíce contra
+la de `gesture-handler`, que descubrí después y mide mucho más. Medida ahora, con la carpeta de
+compilación ya reubicada y el proyecto colgando de la raíz más corta posible:
+
+| Raíz del proyecto | Peor ruta de objeto |
+| --- | --- |
+| `C:\Proyectos\COMIC_APP_NUEVO\mobile` | 363 |
+| `C:\t\mobile` | 315 |
+| `C:\t` | **301** |
+
+El límite es 260. De esos 301, **253 no dependen de dónde viva el proyecto**: 96 los pone el
+nombre que la generación de código de React Native le da al objetivo
+(`rngesturehandler_codegen_autolinked_build\CMakeFiles\react_codegen_rngesturehandler_codegen.dir`),
+32 los pone el complemento de Android (`RelWithDebInfo\<hash>\arm64-v8a`) y 152 la posición del
+archivo dentro de `node_modules`. Mover el proyecto no basta ni poniéndolo en la raíz del disco.
+
+## Las salidas que quedan
+
+1. **Un `ninja` que entienda rutas largas.** El del SDK es la versión 1.10.2 y no declara
+   compatibilidad con rutas largas, así que el límite de 260 le aplica aunque el registro de
+   Windows diga lo contrario. No hay otro `ninja` en este equipo: buscado en todo `Program
+   Files` y en `AppData`. Habría que descargar una versión más moderna de CMake o de `ninja` y
+   comprobar si la suya sí la declara. **No está comprobado que lo arregle**: es la única vía
+   local que queda por probar.
 2. **Compilar en la nube con EAS.** `eas build --platform android --profile preview`. Requiere
    cuenta de Expo, que no está autorizada.
 

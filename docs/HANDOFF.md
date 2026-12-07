@@ -2,6 +2,17 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Corrección 2026-12-07 — la ruta corta no arregla el APK
+
+En la etapa H escribí que copiar el proyecto a `C:\t\` permitiría compilar el APK. **No es cierto, y no lo había comprobado.**
+
+- Hice la cuenta contra la ruta de `reanimated`, que mide 254 caracteres y sí cabía. Después apareció la de `gesture-handler`, mucho más larga, y no rehíce la cuenta antes de escribir la salida.
+- Medido ahora: la peor ruta de objeto son **363** caracteres en la ubicación actual, **315** con el proyecto en `C:\t\mobile` y **301** con el proyecto en `C:\t`. El límite es 260.
+- De esos 301, **253 no dependen de dónde viva el proyecto**: los ponen el nombre del objetivo que genera la generación de código de React Native, el complemento de Android y la posición del archivo dentro de `node_modules`.
+- No se copió nada: la cuenta se hizo antes de mover un solo archivo.
+
+Queda una vía local sin probar —un `ninja` más moderno que declare compatibilidad con rutas largas; el del SDK es el 1.10.2 y no la declara, y no hay otro en el equipo— y la nube con EAS, que pide cuenta de Expo. `docs/DEMO_01_INSTALABLE.md` lo recoge con la tabla de medidas.
+
 ## Sesión 2026-12-07 — DEMO-01 · Etapa H: el repositorio que se enseña
 
 Cierra DEMO-01. El repositorio pasa de «carpeta de trabajo» a algo que se puede enseñar: README de verdad, licencia, caso práctico y un APK que no se pudo compilar y se cuenta como tal.
