@@ -1,51 +1,90 @@
-import { Fragment, useState } from 'react';
+import { useRouter } from 'expo-router';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { CoverCredit } from '@/components/cover-credit';
 import { NDivider, NSection, NTabs } from '@/components/nocturne/n-controls';
+import { NButton, NNotice } from '@/components/nocturne/n-forms';
 import { NScreen } from '@/components/nocturne/n-screen';
 import { NText } from '@/components/nocturne/n-text';
-import { NContinueRow, NEditorial, NWorkTile } from '@/components/nocturne/n-works';
-import { byId } from '@/domain/catalog';
-import { readingLogsOf } from '@/domain/library';
-import { exploreFeed } from '@/domain/social';
-import { SECTIONS, sectionOf, type SectionKey } from '@/domain/taxonomy';
+import { NContinueRow, NWorkTile } from '@/components/nocturne/n-works';
+import { createSupabaseCatalog } from '@/data/repositories/supabase';
+import { supabase } from '@/data/supabase/client';
+import { classifyError, type DataErrorKind } from '@/data/supabase/errors';
+import type { Work } from '@/domain/catalog';
+import { DEFAULT_SECTIONS, sectionOfIn, type CatalogSection } from '@/domain/taxonomy';
 import { strings } from '@/i18n/es';
-import { useDemoSession } from '@/state/demo-session';
+import { useAuth } from '@/state/auth';
+import { useMyReadings } from '@/state/my-readings';
 import { useLayout } from '@/theme/layout';
 import { gutterFor } from '@/theme/nocturne';
-import { CONTENT_MAX_WIDTH, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
-const SECTION_OPTIONS = SECTIONS.map((value) => ({ value, label: strings.section[value] }));
+interface Loaded {
+  works: Work[];
+  sections: CatalogSection[];
+}
 
 /**
- * Inicio · piloto «Biblioteca nocturna»: continuar leyendo, novedades de ejemplo por sección y
- * una selección editorial fija. Ningún bloque finge un recomendador ni novedades reales.
+ * Inicio sobre datos reales: lo que estás leyendo en tu cuenta y una estantería del
+ * catálogo publicado, por sección.
+ *
+ * No hay bloque de novedades: no hay ninguna fuente de novedades conectada, y una
+ * estantería de ejemplo llamada «Novedades» sería mentira. Tampoco hay selección
+ * editorial ni recomendador: cuando los haya, se dirá de dónde salen.
  */
 export default function HomeScreen() {
-  const { data, viewerId } = useDemoSession();
+  const router = useRouter();
+  const { status } = useAuth();
+  const readings = useMyReadings();
   const { width, shelfCover } = useLayout();
-  const [section, setSection] = useState<SectionKey>('comics');
-  const works = byId(data.works);
-  const current = readingLogsOf(data, viewerId).filter((entry) => entry.status === 'reading');
-  // Nunca la lista propia: una selección editorial viene de fuera.
-  const editorial = exploreFeed(data).lists.find((list) => list.ownerId !== viewerId);
-  const editorialWorks = (editorial?.workIds ?? []).flatMap((id) => works.get(id) ?? []);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [error, setError] = useState<DataErrorKind | null>(null);
+  const [section, setSection] = useState<string | null>(null);
+
+  const load = useCallback(async (): Promise<Loaded | DataErrorKind> => {
+    try {
+      const catalog = createSupabaseCatalog(supabase());
+      const [works, sections] = await Promise.all([catalog.listWorks(), catalog.listSections()]);
+      return { works, sections: sections.length > 0 ? sections : [...DEFAULT_SECTIONS] };
+    } catch (caught) {
+      return classifyError(caught).kind;
+    }
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    void load().then((result) => {
+      if (!alive) return;
+      if (typeof result === 'string') setError(result);
+      else {
+        setLoaded(result);
+        setSection((previous) => previous ?? result.sections[0]?.id ?? null);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [load]);
+
+  const reading = readings.logs.filter((log) => log.status === 'reading');
   const gutter = gutterFor(width);
-  const content = Math.min(width, CONTENT_MAX_WIDTH) - gutter * 2;
-  const editorialCover = Math.floor((content - space[3] - 2 - space[2] * 2) / 3);
-  const shelf = data.works.filter((work) => sectionOf(work) === section);
+  const options = (loaded?.sections ?? []).map((item) => ({ value: item.id, label: item.label }));
+  const shelf = (loaded?.works ?? []).filter(
+    (work) => section !== null && sectionOfIn(work, loaded?.sections ?? [])?.id === section,
+  );
 
   return (
-    <NScreen>
-      {current.length > 0 ? (
+    <NScreen demo={false}>
+      {status === 'signedIn' && reading.length > 0 ? (
         <NSection title={strings.home.continueReading}>
           <View>
-            {current.map((entry, index) => {
-              const work = works.get(entry.workId);
+            {reading.map((log, index) => {
+              const work = readings.works.get(log.workId);
               return work ? (
-                <Fragment key={entry.id}>
+                <Fragment key={log.id}>
                   {index > 0 ? <NDivider /> : null}
-                  <NContinueRow log={entry} work={work} />
+                  <NContinueRow log={log} work={work} />
                 </Fragment>
               ) : null;
             })}
@@ -53,30 +92,41 @@ export default function HomeScreen() {
         </NSection>
       ) : null}
 
-      <NSection
-        title={strings.home.newReleases}
-        caption={strings.home.newReleasesCaption}
-        trailing={<NTabs options={SECTION_OPTIONS} value={section} onChange={setSection} layout="wrap" compact />}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ marginHorizontal: -gutter }}
-          contentContainerStyle={[styles.shelf, { paddingHorizontal: gutter }]}>
-          {shelf.map((work) => (
-            <NWorkTile key={work.id} work={work} width={shelfCover} />
-          ))}
-        </ScrollView>
-      </NSection>
+      {status !== 'signedIn' ? (
+        <View style={styles.invite}>
+          <NNotice tone="info">{strings.home.signInPrompt}</NNotice>
+          <NButton label={strings.home.signInAction} variant="secondary" onPress={() => router.push('/cuenta')} />
+        </View>
+      ) : null}
 
-      {editorial ? (
-        <NSection title={strings.home.discover}>
-          <NEditorial list={editorial} works={editorialWorks} coverWidth={editorialCover} />
+      {error ? <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice> : null}
+      {!loaded && !error ? <NNotice tone="loading">{strings.explore.loading}</NNotice> : null}
+
+      {loaded && section !== null ? (
+        <NSection
+          title={strings.home.fromCatalog}
+          caption={strings.home.fromCatalogCaption(loaded.works.length)}
+          trailing={<NTabs options={options} value={section} onChange={setSection} layout="wrap" compact />}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ marginHorizontal: -gutter }}
+            contentContainerStyle={[styles.shelf, { paddingHorizontal: gutter }]}>
+            {shelf.map((work) => (
+              <NWorkTile key={work.id} work={work} width={shelfCover} />
+            ))}
+          </ScrollView>
+          <NButton
+            label={strings.home.exploreAll}
+            variant="secondary"
+            onPress={() => router.push('/explorar')}
+          />
         </NSection>
       ) : null}
 
       <View style={styles.notes}>
-        <NText variant="meta">{strings.demo}</NText>
-        <NText variant="meta">{strings.home.coverNote}</NText>
+        <NText variant="meta">{strings.home.noFeedNote}</NText>
+        <CoverCredit works={shelf} />
       </View>
     </NScreen>
   );
@@ -84,5 +134,6 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   shelf: { gap: space[3], alignItems: 'flex-start' },
-  notes: { gap: space[1] },
+  invite: { gap: space[3] },
+  notes: { gap: space[2] },
 });

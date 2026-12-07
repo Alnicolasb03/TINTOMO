@@ -3,6 +3,7 @@ import type { Copy, ReadingLog, ReadingStatus, WishlistEntry } from '@/domain/li
 import type { ReadingList, Review, UserProfile } from '@/domain/social';
 import type { CatalogSection, SectionKey } from '@/domain/taxonomy';
 import type { Visibility } from '@/domain/visibility';
+import type { InkName } from '@/theme/tokens';
 
 /**
  * Contratos de acceso a datos. Las pantallas dependerán de estas interfaces, no de dónde
@@ -54,6 +55,41 @@ export interface LibraryRepository {
   removeWishlistEntry(id: string): Promise<void>;
   /** Lo que otra persona permite ver; el servidor filtra. */
   visibleCopiesOf(userId: string): Promise<Copy[]>;
+}
+
+/** Lo que la persona puede cambiar de su propio perfil. Todo opcional: se cambia lo que se manda. */
+export interface ProfileInput {
+  handle?: string;
+  displayName?: string;
+  bio?: string;
+  ink?: InkName;
+  showHeader?: boolean;
+  favoritesVisibility?: Visibility;
+  collectionVisibility?: Visibility;
+  isPublic?: boolean;
+}
+
+/** Cifras de lectura de una cuenta, contadas por el servidor, no estimadas aquí. */
+export interface ProfileStats {
+  finished: number;
+  reading: number;
+  reviews: number;
+  /** Media de las propias reseñas puntuadas; null si no hay ninguna. */
+  averageRating: number | null;
+}
+
+/**
+ * El perfil propio: leerlo, cambiarlo y elegir las cinco favoritas.
+ *
+ * Las favoritas se guardan con `set_favorite_works`, que borra y reescribe la lista
+ * entera dentro de una transacción: así no hay un instante con tres favoritas a medias
+ * ni dos obras peleando por la misma posición.
+ */
+export interface ProfileRepository {
+  myProfile(): Promise<UserProfile>;
+  saveProfile(input: ProfileInput): Promise<UserProfile>;
+  setFavorites(workIds: readonly string[]): Promise<string[]>;
+  myStats(): Promise<ProfileStats>;
 }
 
 export interface SocialRepository {

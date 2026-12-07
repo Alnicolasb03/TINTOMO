@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { AuthProvider } from '@/state/auth';
 import { DemoSessionProvider } from '@/state/demo-session';
 import { MyCollectionProvider } from '@/state/my-collection';
+import { MyProfileProvider } from '@/state/my-profile';
 import { MyReadingsProvider } from '@/state/my-readings';
 import { fontAssets } from '@/theme/fonts';
 import { useMetricsLog } from '@/theme/layout';
@@ -33,13 +34,15 @@ export default function RootLayout() {
     <AuthProvider>
       <MyReadingsProvider>
         <MyCollectionProvider>
-    <DemoSessionProvider>
-      <StatusBar style="light" />
-      {/* Fichas de detalle a pantalla completa, sin barra inferior: obra, lista, perfil ajeno, colección y edición. */}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg.base } }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
-    </DemoSessionProvider>
+          <MyProfileProvider>
+            <DemoSessionProvider>
+              <StatusBar style="light" />
+              {/* Fichas de detalle a pantalla completa, sin barra inferior: obra, lista, perfil ajeno, colección y edición. */}
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg.base } }}>
+                <Stack.Screen name="(tabs)" />
+              </Stack>
+            </DemoSessionProvider>
+          </MyProfileProvider>
         </MyCollectionProvider>
       </MyReadingsProvider>
     </AuthProvider>

@@ -33,6 +33,7 @@ export function NButton({
   busy = false,
   disabled = false,
   icon,
+  accessibilityLabel,
 }: {
   label: string;
   onPress: () => void;
@@ -40,6 +41,8 @@ export function NButton({
   busy?: boolean;
   disabled?: boolean;
   icon?: ComponentProps<typeof Ionicons>['name'];
+  /** Para botones cuyo rótulo es un símbolo: «↑» no dice nada en voz alta. */
+  accessibilityLabel?: string;
 }) {
   const { fontScale } = useWindowDimensions();
   const primary = variant === 'primary';
@@ -47,7 +50,7 @@ export function NButton({
   return (
     <NPress
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}

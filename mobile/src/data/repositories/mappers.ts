@@ -1,6 +1,7 @@
 import type { Binding, Edition, LinkedCover, Work } from '@/domain/catalog';
 import type { CatalogSection } from '@/domain/taxonomy';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
+import type { UserProfile } from '@/domain/social';
 import type { Visibility } from '@/domain/visibility';
 import type { InkName } from '@/theme/tokens';
 
@@ -211,4 +212,44 @@ export function sectionsFromRows(rows: readonly SectionRow[], language = 'es'): 
       item.taxonomy_terms ? [item.taxonomy_terms.slug] : [],
     ),
   }));
+}
+
+/** Fila de `profiles` con las columnas que la app muestra o cambia. */
+export interface ProfileRow {
+  id: string;
+  handle: string;
+  display_name: string;
+  bio: string;
+  ink: string;
+  show_header: boolean;
+  favorites_visibility: string;
+  collection_visibility: string;
+  is_public: boolean;
+}
+
+const PROFILE_INKS: readonly InkName[] = ['cyan', 'magenta', 'yellow'];
+const VISIBILITIES: readonly Visibility[] = ['public', 'followers', 'private'];
+
+/**
+ * Fila de `profiles` → perfil de la interfaz. Las favoritas llegan aparte, de
+ * `favorite_works`, porque son otra tabla con su propia visibilidad.
+ *
+ * Ante un valor que no se reconoce se elige lo más discreto: tinta por omisión y
+ * visibilidad privada. Un perfil nunca se enseña de más por un dato raro.
+ */
+export function profileFromRow(row: ProfileRow, favoriteWorkIds: readonly string[] = []): UserProfile {
+  const visibility = (value: string): Visibility =>
+    VISIBILITIES.includes(value as Visibility) ? (value as Visibility) : 'private';
+  return {
+    id: row.id,
+    handle: row.handle,
+    displayName: row.display_name,
+    bio: row.bio,
+    ink: PROFILE_INKS.includes(row.ink as InkName) ? (row.ink as InkName) : 'cyan',
+    showHeader: row.show_header,
+    favoriteWorkIds,
+    collectionVisibility: visibility(row.collection_visibility),
+    favoritesVisibility: visibility(row.favorites_visibility),
+    isPublic: row.is_public,
+  };
 }

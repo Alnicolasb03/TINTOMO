@@ -13,6 +13,8 @@ export const demoProfiles: readonly UserProfile[] = [
     showHeader: true,
     favoriteWorkIds: ['d1', 'd3', 'd9', 'd2', 'd7'],
     collectionVisibility: 'public',
+    favoritesVisibility: 'public',
+    isPublic: true,
   },
   {
     id: 'u2',
@@ -23,6 +25,8 @@ export const demoProfiles: readonly UserProfile[] = [
     showHeader: true,
     favoriteWorkIds: ['d5', 'd1', 'd8', 'd4', 'd3'],
     collectionVisibility: 'public',
+    favoritesVisibility: 'public',
+    isPublic: true,
   },
   {
     id: 'u3',
@@ -33,6 +37,8 @@ export const demoProfiles: readonly UserProfile[] = [
     showHeader: false,
     favoriteWorkIds: ['d6', 'd3', 'd10'],
     collectionVisibility: 'private',
+    favoritesVisibility: 'public',
+    isPublic: true,
   },
   {
     id: 'u4',
@@ -43,6 +49,8 @@ export const demoProfiles: readonly UserProfile[] = [
     showHeader: true,
     favoriteWorkIds: ['d7', 'd9', 'd1', 'd5', 'd11'],
     collectionVisibility: 'private',
+    favoritesVisibility: 'public',
+    isPublic: true,
   },
   {
     id: 'u5',
@@ -53,6 +61,8 @@ export const demoProfiles: readonly UserProfile[] = [
     showHeader: false,
     favoriteWorkIds: ['d4', 'd12'],
     collectionVisibility: 'private',
+    favoritesVisibility: 'public',
+    isPublic: true,
   },
 ];
 

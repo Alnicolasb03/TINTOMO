@@ -16,6 +16,14 @@ export interface UserProfile {
   /** Obras, no ediciones, en el orden que elige la persona. */
   favoriteWorkIds: readonly string[];
   collectionVisibility: Visibility;
+  /** El escaparate que la persona elige enseñar: público por omisión. */
+  favoritesVisibility: Visibility;
+  /**
+   * Un perfil privado no lo ve quien no ha entrado, y lo marcado como «público»
+   * dentro de él solo lo ven sus seguidores autorizados. Lo decide `private.can_view`
+   * en el servidor; aquí solo se enseña y se cambia.
+   */
+  isPublic: boolean;
 }
 
 /** Seguir es unilateral: no hay solicitudes de amistad recíprocas. */

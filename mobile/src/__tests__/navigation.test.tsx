@@ -68,26 +68,20 @@ describe('navegación principal', () => {
     expect(screen).toHavePathname('/comunidad');
   });
 
-  it('abre la edición del perfil propio y refleja la biografía', async () => {
+  it('sin sesión, Perfil pide entrar y no ofrece editar', async () => {
     await renderRouter('./src/app', { initialUrl: '/perfil' });
-    await fireEvent.press(screen.getByRole('button', { name: strings.profile.edit }));
-    expect(screen).toHavePathname('/editar-perfil');
+    expect(screen.getByText(strings.profile.signInPrompt)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: strings.profile.edit })).toBeNull();
 
-    await fireEvent.changeText(screen.getByLabelText(strings.editProfile.bio), 'Biografía de prueba');
-    await fireEvent.press(screen.getByRole('button', { name: strings.common.back }));
-
-    expect(screen).toHavePathname('/perfil');
-    expect(screen.getByText('Biografía de prueba')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: strings.profile.signInAction }));
+    expect(screen).toHavePathname('/cuenta');
   });
 
-  it('abre una lista desde Inicio y vuelve', async () => {
-    const router = await renderRouter('./src/app', { initialUrl: '/' });
-    await fireEvent.press(screen.getByRole('button', { name: /^Selección editorial de demostración/ }));
-    expect(router.getPathname()).toMatch(/^\/lista\//);
-    expect(screen.getByRole('button', { name: strings.common.back })).toBeTruthy();
-
-    await fireEvent.press(screen.getByRole('button', { name: strings.common.back }));
-    expect(screen).toHavePathname('/');
+  it('desde Inicio se va a Explorar, que es donde está el catálogo', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(tab(strings.tabs.explore));
+    expect(screen).toHavePathname('/explorar');
+    expect(screen.getByRole('header', { name: strings.explore.title })).toBeTruthy();
   });
 
   it('un enlace directo no abre una lista privada ajena ni una colección cerrada', async () => {

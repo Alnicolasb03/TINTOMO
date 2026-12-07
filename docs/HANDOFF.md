@@ -2,6 +2,47 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-12-07 — DEMO-01 · Etapa E: Inicio y Perfil
+
+Inicio y Perfil dejan de ser demostración. Con esto **las cinco pestañas leen datos auténticos**, que era la entrega de la etapa E. Escritura de perfil comprobada de extremo a extremo en `tintomo-dev`.
+
+### Aplicado en la nube el 2026-12-07
+
+Producto lanzó `npx supabase db push --remote --yes` (el clasificador me lo bloquea). Aplicó `20261205000200_demo01_perfil_editable.sql`: un `grant update` columna a columna sobre `public.profiles` para `authenticated`. Para deshacerlo, `revoke update ... on public.profiles from authenticated`.
+
+- **15 migraciones** en el historial; la última, `20261205000200`.
+- Columnas con permiso de escritura: `bio`, `collection_visibility`, `display_name`, `favorites_visibility`, `handle`, `ink`, `is_public`, `locale`, `show_header`. **Fuera**: `id`, `created_at` y `updated_at`.
+- Comprobado desde Android: biografía guardada, `updated_at > created_at` (disparador `profiles_touch`), y `favorite_works` con Akira en 1 y Arrugas en 2.
+
+### Hecho
+- **El fallo que apareció al empezar:** `profiles` tenía la política `update_own` desde noviembre, pero sin GRANT de columna. Una política sin GRANT no permite escribir: **nadie podía cambiar ni su nombre**. De ahí la migración.
+- **Inicio reescrito:** «Continúa leyendo» de `useMyReadings` con sesión, estantería «Del catálogo» por sección con `listWorks()` + `listSections()`, y «Ver todo en Explorar». Sin sesión, invitación a entrar. **Se quitan «Novedades», la selección editorial y el aviso de cubiertas provisionales**: no hay fuente de novedades ni recomendador, y el aviso al pie lo dice.
+- **Perfil reescrito** sobre `createSupabaseProfile`: identidad, biografía, cinco favoritas con portada, cifras contadas por el servidor (leídas, leyendo, reseñas, media) y privacidad. Sin sesión pide entrar; un fallo se cuenta y nunca cae a la demo.
+- **Editar perfil reescrito:** manda solo las columnas cambiadas, valida identificador (`^[a-z0-9_]{3,30}$`) y nombre, traduce el choque de clave única a «ese identificador ya lo usa otra cuenta», y guarda las favoritas aparte con `set_favorite_works`, con reordenar, quitar y buscador del catálogo real.
+- **`mobile/src/state/my-profile.tsx`**, nuevo, con el mismo criterio que Mis lecturas y Mi colección: carga con el id de su dueño, nada de demo ante un fallo.
+- **El botón de favoritas pasa a llamarse «Guardar favoritas»**: había dos «Guardar cambios» en la misma pantalla, indistinguibles en voz alta.
+- **Perfil y editar perfil pasan al sistema visual B.** Solo queda Comunidad con el antiguo.
+
+### Pruebas ejecutadas
+
+| Comando | Resultado |
+| --- | --- |
+| `npx tsc --noEmit` | Sin errores |
+| `npx expo lint` | 0 errores, 0 avisos |
+| `npx jest` | 214 de 214 (15 nuevas en `demo01e.test.tsx`) |
+| `npm --prefix tools/db-check test` | 91 de 91, con 15 migraciones y la lista de columnas del GRANT |
+
+Se reescribieron las pruebas que describían el Inicio y el Perfil de demostración: ya no existen esos bloques, y mantenerlas habría sido describir una pantalla que no está.
+
+### Limitaciones
+- Tras guardar las favoritas la pantalla se recarga y vuelve arriba: el aviso de confirmación queda fuera de la vista. Se ve el resultado en Perfil, pero conviene arreglarlo.
+- Las reseñas de la ficha de obra siguen saliendo de los datos demo; listas y seguimiento no existen. Etapa F.
+- TalkBack sigue sin escucharse a mano. Durante esta sesión estuvo activado en el emulador por error y se desactivó con `adb settings`.
+- Sin fotografía de perfil: el avatar es una inicial con color.
+
+### Siguiente paso sugerido
+Etapa F: la parte social (listas, reseñas y seguimiento) sobre datos reales, y con ella Comunidad al sistema visual B.
+
 ## Sesión 2026-12-05 — DEMO-01 · Etapa D: Explorar y ficha de obra
 
 Explorar y la ficha de obra van ya contra el catálogo real, con búsqueda, filtro por sección y acciones que escriben en la cuenta. La sección «Manhwa y manhua» se aplicó en `tintomo-dev` el mismo día y se comprobó en Android: **etapa D completa**.

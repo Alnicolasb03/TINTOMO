@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { renderRouter, screen as routerScreen, fireEvent as routerEvent } from 'expo-router/testing-library';
+import { renderRouter, screen as routerScreen } from 'expo-router/testing-library';
 import { StyleSheet } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
@@ -98,13 +98,19 @@ describe('sistema B · Biblioteca nocturna', () => {
   });
 
   it('las pantallas sin migrar no importan el sistema B', () => {
-    for (const source of ['src/app/(tabs)/comunidad.tsx', 'src/app/(tabs)/perfil.tsx', 'src/components/screen.tsx']) {
+    for (const source of ['src/app/(tabs)/comunidad.tsx', 'src/components/screen.tsx']) {
       expect(readFileSync(source, 'utf8')).not.toMatch(/nocturne/);
     }
   });
 
   it('Explorar y la ficha de obra usan el sistema B, no el antiguo', () => {
-    for (const source of ['src/app/(tabs)/explorar.tsx', 'src/app/obra/[id].tsx']) {
+    for (const source of [
+      'src/app/(tabs)/explorar.tsx',
+      'src/app/obra/[id].tsx',
+      'src/app/(tabs)/index.tsx',
+      'src/app/(tabs)/perfil.tsx',
+      'src/app/editar-perfil.tsx',
+    ]) {
       const code = readFileSync(source, 'utf8');
       expect(code).toMatch(/nocturne/);
       expect(code).not.toMatch(/from '@\/components\/screen'/);
@@ -336,28 +342,22 @@ describe('Portadas enlazadas', () => {
 });
 
 describe('Inicio', () => {
-  it('abre la obra desde Sigues leyendo', async () => {
+  it('sin sesión invita a entrar y no finge una selección editorial', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
-    await routerEvent.press(routerScreen.getByRole('button', { name: /^El último tranvía de Kōfu\. Aoi Hanamura · Manga/ }));
-    expect(routerScreen).toHavePathname('/obra/d3');
+    expect(routerScreen.getByText(strings.home.signInPrompt)).toBeTruthy();
+    expect(routerScreen.getByRole('button', { name: strings.home.signInAction })).toBeTruthy();
+    expect(routerScreen.queryByText(strings.home.editorialNote)).toBeNull();
   });
 
-  it('abre la obra desde Novedades', async () => {
+  it('dice que no hay novedades ni recomendador en vez de rellenarlo', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
-    await routerEvent.press(routerScreen.getByRole('button', { name: 'Mareas de óxido. Iván Lorca' }));
-    expect(routerScreen).toHavePathname('/obra/d2');
+    expect(routerScreen.getByText(strings.home.noFeedNote)).toBeTruthy();
   });
 
-  it('la selección editorial se declara de demostración y abre su lista', async () => {
+  it('ya no se declara de demostración: lo que enseña sale del catálogo', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
-    expect(routerScreen.getByText(strings.home.editorialNote)).toBeTruthy();
-    await routerEvent.press(routerScreen.getByRole('button', { name: new RegExp(strings.home.editorialKicker) }));
-    expect(routerScreen).toHavePathname('/lista/l3');
-  });
-
-  it('avisa de que las cubiertas son provisionales', async () => {
-    await renderRouter('./src/app', { initialUrl: '/' });
-    expect(routerScreen.getByText(strings.home.coverNote)).toBeTruthy();
+    expect(routerScreen.queryByText(strings.demo)).toBeNull();
+    expect(routerScreen.queryByText(strings.home.coverNote)).toBeNull();
   });
 });
 

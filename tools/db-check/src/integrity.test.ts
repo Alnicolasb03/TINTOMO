@@ -25,12 +25,33 @@ const rejects = async (sql: string, params: unknown[] = []) => {
 describe('migraciones', () => {
   it('siguen el formato de Supabase y se aplican en orden sobre una base vacía', async () => {
     const files = migrationFiles();
-    assert.equal(files.length, 14);
+    assert.equal(files.length, 15);
     assert.deepEqual(files, [...files].sort());
     const fresh = await createDb({ seed: false });
     const { works } = (await fresh.query<{ works: number }>('select count(*)::int works from works')).rows[0]!;
     assert.equal(works, 0, 'sin seed no hay ninguna obra: las migraciones no traen catálogo inventado');
     await fresh.close();
+  });
+
+  it('cada cual puede cambiar las columnas de su propio perfil, y solo esas', async () => {
+    // Una política sin GRANT no permite escribir: `update_own` ya existía, el permiso de
+    // columna llegó en 20261205000200.
+    const rows = (await db.query<{ column_name: string }>(
+      `select column_name from information_schema.column_privileges
+       where grantee = 'authenticated' and table_schema = 'public' and table_name = 'profiles'
+         and privilege_type = 'UPDATE' order by column_name`,
+    )).rows;
+    assert.deepEqual(rows.map((row) => row.column_name), [
+      'bio',
+      'collection_visibility',
+      'display_name',
+      'favorites_visibility',
+      'handle',
+      'ink',
+      'is_public',
+      'locale',
+      'show_header',
+    ], 'id, created_at y updated_at quedan fuera a propósito');
   });
 
   it('todas las tablas de public tienen RLS activado', async () => {

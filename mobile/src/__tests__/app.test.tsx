@@ -3,7 +3,6 @@ import type { ReactElement } from 'react';
 
 import LibraryScreen from '@/app/(tabs)/biblioteca';
 import CommunityScreen from '@/app/(tabs)/comunidad';
-import HomeScreen from '@/app/(tabs)/index';
 import { ProfileView } from '@/components/profile/profile-view';
 import { dotSize } from '@/components/generated-cover';
 import { demoDataset, IS_DEMO_DATA } from '@/data/demo';
@@ -21,9 +20,9 @@ function ProfileByHandle({ handle }: { handle: string }) {
 const chip = (label: string, count: number) => screen.getByRole('button', { name: `${label}: ${count}` });
 
 describe('datos de demostración', () => {
-  it('están marcados como demo y se muestran como tales', async () => {
+  it('están marcados como demo y la pantalla que aún los usa lo dice', async () => {
     expect(IS_DEMO_DATA).toBe(true);
-    await inSession(<HomeScreen />);
+    await inSession(<CommunityScreen />);
     expect(screen.getByText(strings.demo)).toBeTruthy();
   });
 

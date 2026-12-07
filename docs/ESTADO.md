@@ -1,6 +1,6 @@
 # Estado verificable
 
-Actualizado: 2026-12-05.
+Actualizado: 2026-12-07.
 
 - [x] Decisiones de mercado, público, estética y política freemium registradas.
 - [x] Stack de arranque definido.
@@ -42,6 +42,7 @@ Actualizado: 2026-12-05.
 - [x] **DEMO-01 · Etapa B:** catálogo real de **34 obras** en `tintomo-dev`, en cuatro lotes, todas con edición española, ISBN y año. Siete tradiciones. API pública 10 de 10, importación idempotente y las 34 vistas en la app. Detalle en `docs/DEMO_01_CATALOGO.md`.
 - [x] **DEMO-01 · Etapa C:** veintiuna portadas reales enlazadas desde Open Library, ninguna imagen guardada en el repositorio ni en el APK. Derechos investigados y escritos en `docs/COVER_RIGHTS.md`.
 - [x] **DEMO-01 · Etapa D:** Explorar sobre el catálogo real con búsqueda y filtro por sección, y ficha de obra con sus ediciones y acciones reales. Migración `20261205000100` **aplicada en `tintomo-dev` el 2026-12-05**: 14 migraciones, las tres secciones visibles y las 34 obras repartidas 19 · 12 · 3, ninguna en «Otros». Probado en Android. Detalle en `docs/DEMO_01_EXPLORAR.md`.
+- [x] **DEMO-01 · Etapa E:** Inicio y Perfil sobre datos reales. Inicio con «Continúa leyendo» de la cuenta y el catálogo por sección, sin novedades ni selección editorial inventadas. Perfil con identidad, cinco favoritas, cifras contadas por el servidor y privacidad. Migración `20261205000200` **aplicada en `tintomo-dev` el 2026-12-07**: 15 migraciones y las nueve columnas de `profiles` con permiso de escritura, sin `id`, `created_at` ni `updated_at`. Biografía y favoritas (Akira 1, Arrugas 2) guardadas desde Android y leídas de vuelta en la base. **Las cinco pestañas leen datos auténticos.** Detalle en `docs/DEMO_01_PERFIL.md`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.

@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import { sectionOf } from '@/domain/taxonomy';
 import type { LinkedCover } from '@/domain/catalog';
+import type { UserProfile } from '@/domain/social';
 import {
   copyFromRow,
   coversFromRows,
@@ -18,8 +19,18 @@ import {
   type ReadingLogRow,
   type WishlistRow,
   type WorkRow,
+  profileFromRow,
+  type ProfileRow,
 } from '@/data/repositories/mappers';
-import type { CatalogRepository, CopyInput, LibraryRepository, ReadingLogInput } from '@/data/repositories/types';
+import type {
+  CatalogRepository,
+  CopyInput,
+  LibraryRepository,
+  ProfileInput,
+  ProfileRepository,
+  ProfileStats,
+  ReadingLogInput,
+} from '@/data/repositories/types';
 import { classifyError, DataError } from '@/data/supabase/errors';
 import { SHOW_LINKED_COVERS } from '@/visual/covers';
 
@@ -33,6 +44,10 @@ import { SHOW_LINKED_COVERS } from '@/visual/covers';
  */
 const WORK_SELECT =
   'id, canonical_title, work_titles(title, language_code, is_primary), credits(role_id, position, people(display_name)), work_terms(taxonomy_terms(scheme_id, slug))';
+
+/** Columnas del perfil propio. El correo no está aquí: vive en `auth.users`, no en `profiles`. */
+const PROFILE_SELECT =
+  'id, handle, display_name, bio, ink, show_header, favorites_visibility, collection_visibility, is_public';
 
 const READING_SELECT = 'id, user_id, work_id, status, progress_unit, progress_current, progress_total, visibility, read_number';
 
@@ -343,6 +358,106 @@ export function createSupabaseReadings(client: SupabaseClient): Pick<LibraryRepo
       // Sin filas devueltas no se borró nada: o no existía, o RLS lo filtró.
       if (deleted.length === 0) throw new DataError('permission', 'No se quitó ninguna lectura');
       return deleted.length;
+    },
+  };
+}
+
+/**
+ * El perfil propio y sus cinco favoritas.
+ *
+ * `profiles` tiene política `update_own` desde el principio, pero hasta la migración
+ * `20261205000200` no tenía permiso de columna: una política sin GRANT no deja escribir.
+ * Aquí se mandan solo las columnas que la persona cambia; `id`, `created_at` y
+ * `updated_at` no se tocan nunca desde la app.
+ */
+export function createSupabaseProfile(client: SupabaseClient): ProfileRepository {
+  const favorites = async (userId: string): Promise<string[]> => {
+    const rows = await run<{ work_id: string }[]>(
+      client.from('favorite_works').select('work_id, position').eq('user_id', userId).order('position'),
+    );
+    return rows.map((row) => row.work_id);
+  };
+
+  const read = async (userId: string): Promise<UserProfile> => {
+    const rows = await run<ProfileRow[]>(client.from('profiles').select(PROFILE_SELECT).eq('id', userId).limit(1));
+    const row = rows[0];
+    if (!row) throw new DataError('permission', 'No se pudo leer el perfil');
+    return profileFromRow(row, await favorites(userId));
+  };
+
+  return {
+    async myProfile(): Promise<UserProfile> {
+      const userId = await currentUserId(client);
+      // Quien entró antes de que existiera el perfil no se queda sin él.
+      await ensureOwnProfile(client, userId);
+      return read(userId);
+    },
+
+    async saveProfile(input: ProfileInput): Promise<UserProfile> {
+      const userId = await currentUserId(client);
+      const columns: Record<string, unknown> = {};
+      if (input.handle !== undefined) columns.handle = input.handle;
+      if (input.displayName !== undefined) columns.display_name = input.displayName;
+      if (input.bio !== undefined) columns.bio = input.bio;
+      if (input.ink !== undefined) columns.ink = input.ink;
+      if (input.showHeader !== undefined) columns.show_header = input.showHeader;
+      if (input.favoritesVisibility !== undefined) columns.favorites_visibility = input.favoritesVisibility;
+      if (input.collectionVisibility !== undefined) columns.collection_visibility = input.collectionVisibility;
+      if (input.isPublic !== undefined) columns.is_public = input.isPublic;
+      if (Object.keys(columns).length === 0) return read(userId);
+
+      const saved = await run<ProfileRow[]>(
+        client.from('profiles').update(columns).eq('id', userId).select(PROFILE_SELECT),
+      );
+      const row = saved[0];
+      // Sin fila devuelta no se guardó nada: RLS lo filtró. Nunca se informa de un éxito.
+      if (!row) throw new DataError('permission', 'El perfil no se guardó');
+      return profileFromRow(row, await favorites(userId));
+    },
+
+    /**
+     * Las cinco favoritas, en orden. La función del servidor borra y reescribe la lista
+     * entera en una transacción, y comprueba el máximo y que no haya repetidas: aquí no
+     * se reproduce esa regla, se lee de vuelta lo que quedó guardado.
+     */
+    async setFavorites(workIds: readonly string[]): Promise<string[]> {
+      const userId = await currentUserId(client);
+      await ensureOwnProfile(client, userId);
+      const { error } = await client.rpc('set_favorite_works', { work_ids: [...workIds] });
+      if (error) throw classifyError(error);
+      return favorites(userId);
+    },
+
+    /**
+     * Las cifras del perfil, contadas por el servidor con `head: true`: pide el recuento
+     * sin traerse las filas. La media sí necesita las puntuaciones, que son pocas.
+     */
+    async myStats(): Promise<ProfileStats> {
+      const userId = await currentUserId(client);
+      const countReadings = async (status: string): Promise<number> => {
+        const { count, error } = await client
+          .from('reading_logs')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', userId)
+          .eq('status', status);
+        if (error) throw classifyError(error);
+        return count ?? 0;
+      };
+      const [finished, reading, ratings] = await Promise.all([
+        countReadings('finished'),
+        countReadings('reading'),
+        run<{ rating: number | null }[]>(client.from('reviews').select('rating').eq('author_id', userId)),
+      ]);
+      const scored = ratings.flatMap((row) => (row.rating === null ? [] : [Number(row.rating)]));
+      return {
+        finished,
+        reading,
+        reviews: ratings.length,
+        averageRating:
+          scored.length === 0
+            ? null
+            : Math.round((scored.reduce((sum, value) => sum + value, 0) / scored.length) * 10) / 10,
+      };
     },
   };
 }

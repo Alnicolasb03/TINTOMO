@@ -262,3 +262,26 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
   guardado que no existe.
 - **«No existe» no es «cargando».** Un identificador que no está ni en el catálogo ni en
   los datos demo lo dice; no deja la pantalla girando.
+
+## DEMO-01 · Etapa E: Inicio y Perfil
+
+- **Inicio no finge un feed.** Se quitan «Novedades» y la selección editorial: no hay
+  ninguna fuente de novedades conectada ni recomendador, y una estantería rellenada con
+  lo que hubiera a mano sería mentira. En su lugar, una línea dice qué no hay y de dónde
+  sale lo que se ve.
+- **Una política sin GRANT no permite escribir.** `profiles` tenía `update_own` desde
+  `20261109000700`, pero el permiso de columna nunca se concedió: nadie podía cambiar ni
+  su nombre. `20261205000200` lo concede columna a columna y deja fuera `id`,
+  `created_at` y `updated_at`, que pone el disparador. Una prueba de `db-check` fija esa
+  lista para que nadie conceda de más.
+- **Las cifras del perfil las cuenta el servidor**, con `count: 'exact'` sobre las tablas
+  de la cuenta. No se estiman en la app ni se guardan desnormalizadas.
+- **Las cinco favoritas se guardan enteras**, con `set_favorite_works` en una
+  transacción: no hay un instante con la lista a medias ni dos obras en la misma
+  posición. Es `security invoker`: manda la RLS de quien llama.
+- **Dos botones no pueden llamarse igual.** El de la sección de favoritas pasa a
+  «Guardar favoritas»: con TalkBack, dos «Guardar cambios» en la misma pantalla no se
+  distinguen.
+- **Sin sesión no se dibuja un perfil cualquiera.** Perfil pide entrar, y un fallo de
+  carga se cuenta tal cual; nunca se cae a los datos de demostración.
+
