@@ -13,6 +13,36 @@ Al empezar la etapa F comprobé el esquema para lo social y descubrí que **el h
 - Lo que sí vale es la prueba de `db-check` que fija qué columnas puede escribir `authenticated`: avisa si alguien concede de más.
 - Lo demás de la etapa E no cambia: Inicio y Perfil sobre datos reales, y la escritura comprobada de vuelta en la base, siguen siendo ciertos.
 
+## Sesión 2026-12-07 — DEMO-01 · Etapa G: calidad y accesibilidad
+
+Una carga que falla se puede reintentar en toda la app, y la accesibilidad pasa a comprobarse leyendo el árbol del emulador en los seis tamaños.
+
+### Cambios reales
+
+- `mobile/src/components/load-error.tsx`: el aviso y el botón de reintentar, en un solo sitio. Usado por Inicio, Comunidad, Perfil, ficha de obra, lista, reseña y perfil ajeno.
+- Anuncios corregidos: cifras del perfil («Leídas: 0»), ajustes de privacidad («Perfil público: No») y la visibilidad en la fila de una lista.
+- `strings.profile.socialPending` decía que listas y reseñas llegarían «en una etapa posterior»: dejó de ser cierto en la etapa F.
+- Instrumento nuevo `tools/android-check/` (Node + TypeScript, por `adb`): `npm run check`, `npm run narrate`, `npm test`.
+- `mobile/src/__tests__/demo01g.test.tsx`: 5 pruebas del camino de reintento.
+- `.gitignore`: las capturas que genera el instrumento no entran en el repositorio.
+
+### Pruebas ejecutadas
+
+- `npx jest` en `mobile/`: 232 de 232. `npx tsc --noEmit` y `npx expo lint`: limpios.
+- `npm test` en `tools/db-check`: 91 de 91. En `tools/android-check`: 15 de 15.
+- `npm run check` en el emulador: **30 pantallas, 0 fallos**. Los 9 casos dudosos son recortes de borde; el único con pinta de fallo se midió a mano: 48 dp.
+- Red apagada: Explorar y Comunidad avisan y ofrecen reintentar; al volver la red, se recuperan.
+
+### Lo que no se ha hecho
+
+- **Escuchar TalkBack**: sigue pendiente, y no se puede hacer de oído desde aquí. Lo que hay es la secuencia escrita de lo que anunciaría.
+- El rótulo de un campo se anuncia y el campo lo repite: no se pudo callar en este React Native (dos intentos, los dos deshechos).
+- El correo de la cuenta se ve en Biblioteca: conviene decidir qué hacer antes de enseñar la demo.
+
+### Siguiente paso sugerido
+
+Etapa H: APK, README, capturas y caso práctico. Antes de hacer público el repositorio: README de verdad, LICENSE y quitar el correo personal de este documento.
+
 ## Sesión 2026-12-07 — DEMO-01 · Etapa F: listas y reseñas
 
 Comunidad deja de ser un muro inventado. Listas y reseñas escriben y leen de `tintomo-dev`; el seguimiento entre personas no está y la pantalla lo dice.

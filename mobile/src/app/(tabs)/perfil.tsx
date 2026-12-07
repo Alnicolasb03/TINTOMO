@@ -3,6 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
 import { CoverCredit } from '@/components/cover-credit';
+import { LoadError } from '@/components/load-error';
 import { NDivider, NSection } from '@/components/nocturne/n-controls';
 import { NButton, NNotice } from '@/components/nocturne/n-forms';
 import { NPress, NScreen } from '@/components/nocturne/n-screen';
@@ -29,7 +30,7 @@ const text = strings.profile;
 export default function ProfileScreen() {
   const router = useRouter();
   const { status } = useAuth();
-  const { phase, error, profile, stats, works } = useMyProfile();
+  const { phase, error, profile, stats, works, reload } = useMyProfile();
   const { width } = useWindowDimensions();
 
   if (status !== 'signedIn') {
@@ -44,7 +45,7 @@ export default function ProfileScreen() {
   if (error) {
     return (
       <NScreen title={text.title} demo={false}>
-        <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice>
+        <LoadError kind={error} onRetry={() => void reload()} />
       </NScreen>
     );
   }
@@ -130,20 +131,37 @@ export default function ProfileScreen() {
   );
 }
 
+/**
+ * Una cifra con su rótulo, anunciada como una sola cosa.
+ *
+ * Suelta, la columna se anunciaba primero con los cuatro números y después con los cuatro
+ * rótulos: «0, 1, 1, 4, Leídas, Leyendo, Reseñas, Media». Visto en el árbol, etapa G.
+ */
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <View style={styles.stat} accessibilityLabel={`${value} ${label}`}>
-      <NText variant="screenTitle">{value}</NText>
-      <NText variant="meta">{label}</NText>
+    <View
+      style={styles.stat}
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={`${label}: ${value}`}>
+      <NText variant="screenTitle" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {value}
+      </NText>
+      <NText variant="meta" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {label}
+      </NText>
     </View>
   );
 }
 
+/** Un ajuste y su valor, anunciados juntos: «Perfil público: No», no «Perfil público», «No». */
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <View style={styles.row}>
-      <NText variant="label">{label}</NText>
-      <NText>{value}</NText>
+    <View style={styles.row} accessible accessibilityRole="text" accessibilityLabel={`${label}: ${value}`}>
+      <NText variant="label" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {label}
+      </NText>
+      <NText accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{value}</NText>
     </View>
   );
 }

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
+import { LoadError } from '@/components/load-error';
 import { CoverCredit } from '@/components/cover-credit';
 import { NChips, NDivider, NSection } from '@/components/nocturne/n-controls';
 import { NButton, NField, NNotice } from '@/components/nocturne/n-forms';
@@ -46,6 +47,7 @@ export default function ListScreen() {
   const { userId, status } = useAuth();
   const [loaded, setLoaded] = useState<Loaded | 'notFound' | null>(null);
   const [error, setError] = useState<DataErrorKind | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [draft, setDraft] = useState<{ title: string; description: string; visibility: Visibility } | null>(null);
   const [drafted, setDrafted] = useState<ReadingList | null>(null);
   const [busy, setBusy] = useState(false);
@@ -87,7 +89,7 @@ export default function ListScreen() {
     return () => {
       alive = false;
     };
-  }, [load, apply]);
+  }, [load, apply, attempt]);
 
   useEffect(() => {
     if (!picking || catalog) return;
@@ -111,7 +113,14 @@ export default function ListScreen() {
   if (error) {
     return (
       <NScreen back demo={false}>
-        <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice>
+        <LoadError
+          kind={error}
+          onRetry={() => {
+            setError(null);
+            setLoaded(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
       </NScreen>
     );
   }

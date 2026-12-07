@@ -1,0 +1,21 @@
+{
+  "name": "android-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Revisión de accesibilidad y tamaños sobre el emulador Android, a través de adb y del árbol de accesibilidad. No modifica la app ni la base de datos.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "check": "node --import tsx src/check.ts",
+    "narrate": "node --import tsx src/narrate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

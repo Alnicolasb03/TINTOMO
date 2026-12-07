@@ -16,6 +16,8 @@ coverage/
 *.pem
 research/cache/
 tools/catalog-audit/cache/
+# Capturas que genera android-check en cada pasada: son de usar y tirar.
+tools/android-check/capturas/
 # Supabase CLI
 supabase/.temp/
 supabase/.branches/

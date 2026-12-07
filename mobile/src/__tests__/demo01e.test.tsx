@@ -164,9 +164,13 @@ describe('Perfil propio sobre datos reales', () => {
     expect(screen.getByText(PROFILE.bio)).toBeTruthy();
     expect(screen.getByRole('button', { name: '1. Persépolis' })).toBeTruthy();
     expect(screen.getByRole('button', { name: '2. Monster' })).toBeTruthy();
-    expect(screen.getByText('7')).toBeTruthy();
-    expect(screen.getByText('4,25')).toBeTruthy();
-    expect(screen.getByText(strings.profile.visibility.followers)).toBeTruthy();
+    // Cada cifra se anuncia con su rótulo: sueltas, los números no dicen nada (etapa G).
+    expect(screen.getByLabelText(`${strings.profile.finished}: 7`)).toBeTruthy();
+    expect(screen.getByLabelText(`${strings.profile.average}: 4,25`)).toBeTruthy();
+    // El ajuste se anuncia junto a su valor, no suelto (etapa G).
+    expect(
+      screen.getByLabelText(`${strings.profile.collectionVisibility}: ${strings.profile.visibility.followers}`),
+    ).toBeTruthy();
     expect(screen.getByText(strings.profile.socialPending)).toBeTruthy();
   });
 

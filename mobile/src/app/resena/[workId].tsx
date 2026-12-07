@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 
+import { LoadError } from '@/components/load-error';
 import { NChips, NSection } from '@/components/nocturne/n-controls';
 import { NButton, NField, NNotice } from '@/components/nocturne/n-forms';
 import { NPress, NScreen } from '@/components/nocturne/n-screen';
@@ -45,6 +46,7 @@ export default function ReviewScreen() {
   const { status } = useAuth();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState<DataErrorKind | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [rating, setRating] = useState<number | null>(null);
   const [body, setBody] = useState('');
   const [spoilers, setSpoilers] = useState(false);
@@ -82,7 +84,7 @@ export default function ReviewScreen() {
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [load, attempt]);
 
   if (status !== 'signedIn') {
     return (
@@ -96,7 +98,14 @@ export default function ReviewScreen() {
   if (error) {
     return (
       <NScreen back title={text.title} demo={false}>
-        <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice>
+        <LoadError
+          kind={error}
+          onRetry={() => {
+            setError(null);
+            setLoaded(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
       </NScreen>
     );
   }

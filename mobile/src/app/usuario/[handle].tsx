@@ -4,6 +4,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
 import { CoverCredit } from '@/components/cover-credit';
+import { LoadError } from '@/components/load-error';
 import { NDivider, NSection } from '@/components/nocturne/n-controls';
 import { NNotice } from '@/components/nocturne/n-forms';
 import { NPress, NScreen } from '@/components/nocturne/n-screen';
@@ -40,6 +41,7 @@ export default function UserProfileScreen() {
   const { width } = useWindowDimensions();
   const [loaded, setLoaded] = useState<Loaded | 'notFound' | null>(null);
   const [error, setError] = useState<DataErrorKind | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const load = useCallback(async (): Promise<Loaded | 'notFound' | DataErrorKind> => {
     try {
@@ -67,12 +69,19 @@ export default function UserProfileScreen() {
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [load, attempt]);
 
   if (error) {
     return (
       <NScreen back demo={false}>
-        <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice>
+        <LoadError
+          kind={error}
+          onRetry={() => {
+            setError(null);
+            setLoaded(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
       </NScreen>
     );
   }

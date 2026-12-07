@@ -44,6 +44,7 @@ Actualizado: 2026-12-07.
 - [x] **DEMO-01 · Etapa D:** Explorar sobre el catálogo real con búsqueda y filtro por sección, y ficha de obra con sus ediciones y acciones reales. Migración `20261205000100` **aplicada en `tintomo-dev` el 2026-12-05**: 14 migraciones, las tres secciones visibles y las 34 obras repartidas 19 · 12 · 3, ninguna en «Otros». Probado en Android. Detalle en `docs/DEMO_01_EXPLORAR.md`.
 - [x] **DEMO-01 · Etapa E:** Inicio y Perfil sobre datos reales. Inicio con «Continúa leyendo» de la cuenta y el catálogo por sección, sin novedades ni selección editorial inventadas. Perfil con identidad, cinco favoritas, cifras contadas por el servidor y privacidad. Migración `20261205000200` aplicada en `tintomo-dev` el 2026-12-07: 15 migraciones y las nueve columnas de `profiles` con permiso de escritura, sin `id`, `created_at` ni `updated_at`. **Esa migración no arregló nada**: el permiso ya estaba concedido desde `20261109000700`, y el diagnóstico contrario fue un error mío, corregido el 2026-12-07 (ver `docs/DEMO_01_PERFIL.md` §4). Biografía y favoritas (Akira 1, Arrugas 2) guardadas desde Android y leídas de vuelta en la base. **Las cinco pestañas leen datos auténticos.** Detalle en `docs/DEMO_01_PERFIL.md`.
 - [x] **DEMO-01 · Etapa F:** listas y reseñas sobre datos reales. Comunidad enseña las listas y reseñas públicas de la base y tus propias listas; pantallas nuevas de lista (`/lista/[id]`) y de reseña (`/resena/[workId]`), y las reseñas en la ficha de obra. **Sin migración**: los `GRANT` de `lists`, `list_items` y `reviews` ya estaban desde `20261109000700`, comprobado antes de escribir código. Seguir a otras personas **no está** y la pantalla lo dice: la base tiene una sola cuenta y no se podría comprobar; reordenar listas tampoco, por `unique (list_id, position)`. Probado en Android con la cuenta real: lista «Novela grafica espanola» pública con 2 obras y reseña de Arrugas 4,0 pública, ambas leídas de vuelta en `tintomo-dev`. Detalle en `docs/DEMO_01_SOCIAL.md`.
+- [x] **DEMO-01 · Etapa G:** calidad y accesibilidad. Una carga que falla se puede reintentar en toda la app, con un bloque único (`components/load-error.tsx`); con la sesión caducada no se ofrece. Instrumento nuevo `tools/android-check`: lee el árbol de accesibilidad del emulador y comprueba las cinco pestañas en los seis tamaños (360 y 411 dp × 100, 130 y 200 %): **30 pantallas, 0 fallos**. `npm run narrate` dejó por escrito lo que anunciaría un lector de pantalla y destapó tres fallos reales, corregidos: las cifras del perfil separadas de sus rótulos, un ajuste separado de su valor y la visibilidad de una lista que no se anunciaba. Comprobado sin conexión y al volver la red. **Escuchar TalkBack sigue pendiente**: no se puede hacer de oído desde aquí. Detalle en `docs/DEMO_01_CALIDAD.md`.
 - [ ] DATA-02B2: sin empezar; necesita autorización.
 - [ ] UI-02B4: sin empezar; necesita autorización.
 - [ ] Prueba manual con TalkBack: aplazada desde UI-02B2, pendiente.
@@ -159,6 +160,13 @@ Actualizado: 2026-12-07.
 | Android | Reseña de Arrugas | 4 de 5 estrellas, texto propio, pública |
 | `tintomo-dev` | La reseña, leída de vuelta | `rating 4.0`, `visibility public`, `has_spoilers false`, 2026-12-07 11:27:24+00 |
 | Android | Comunidad tras escribir | Lista y reseña visibles, también tras cerrar y abrir la app |
+| `mobile/` | `npx jest` tras la etapa G | **232 de 232**, con 5 pruebas de reintento |
+| `tools/android-check/` | `npm test` | 15 de 15, sin emulador |
+| Emulador | `npm run check` en los seis tamaños | **30 pantallas, 0 fallos**; 9 casos dudosos, todos recortes de borde |
+| Emulador | Chip a 360 dp y 200 %, medido a mano | 144 px = **48 dp**: el objetivo táctil es el que dice el código |
+| Emulador | `npm run narrate` | Secuencia escrita de las cinco pestañas; tres fallos de anuncio encontrados y corregidos |
+| Emulador | Red apagada | Explorar y Comunidad dicen «Sin conexión» y ofrecen «Reintentar»; Inicio y Perfil mantienen lo cargado |
+| Emulador | Red de vuelta y «Reintentar» | Comunidad se recupera entera |
 
 ## Versiones
 

@@ -404,7 +404,7 @@ export const es = {
     collectionVisibility: 'Quién ve tu colección',
     numbers: 'Tus cifras',
     statsNote: 'Salen de tus lecturas y tus reseñas, contadas en el servidor.',
-    socialPending: 'Listas, reseñas y seguimiento llegan en una etapa posterior. De momento el perfil enseña lo que ya es real.',
+    socialPending: 'Tus listas están en Comunidad y tus reseñas, en la ficha de cada obra. Seguir a otras personas todavía no está.',
     visibility: { public: 'Cualquiera', followers: 'Quien te sigue', private: 'Solo tú' },
     avatarOf: (name: string) => `Avatar de ${name}`,
     reviewOf: (title: string) => `reseña de ${title}`,

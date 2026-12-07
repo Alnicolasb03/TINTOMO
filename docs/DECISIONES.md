@@ -311,3 +311,25 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 - **Lo que se enseña se vuelve a pedir al servidor cuando algo cambia.**
   `src/state/social-revision.ts` es un contador compartido, no una caché: quien escribe
   avisa, quien muestra recarga. Nació de un fallo visto en Android, no de una sospecha.
+
+## DEMO-01 · Etapa G (2026-12-07)
+
+- **Una carga que falla siempre ofrece reintentar, y siempre igual.** El aviso y el botón
+  viven en `components/load-error.tsx`. Con la sesión caducada no se ofrece: reintentar
+  volvería a fallar y lo que toca es volver a entrar.
+- **La accesibilidad se comprueba leyendo el árbol, no mirando capturas.**
+  `tools/android-check` pregunta al emulador qué hay en pantalla y qué nombre tiene cada
+  cosa. Lo que no se puede comprobar así —si el recorrido se entiende de oído— se dice que
+  falta, en vez de darlo por bueno.
+- **Lo cortado por el borde no se cuenta como fallo.** `uiautomator` recorta los límites al
+  marco: una fila que asoma se mediría como un botón diminuto. Esos casos se listan aparte
+  para mirarlos a mano. Un aviso falso repetido enseña a ignorar los avisos.
+- **Una cifra se anuncia con su rótulo.** «Leídas: 0», no «0» por un lado y «Leídas» por
+  otro. Lo mismo para un ajuste y su valor.
+- **Una propiedad que no hace nada no se queda en el código.** El rótulo de un campo se
+  anuncia y el campo lo repite; se intentó callarlo de dos maneras y en este React Native
+  ninguna llega a la vista nativa. Se deshizo el intento y la redundancia queda escrita en
+  `docs/DEMO_01_CALIDAD.md`.
+- **Un instrumento que se equivoca se arregla antes de arreglar la app.** El primer volcado
+  parecía mostrar que cada fila se anunciaba dos veces; era el lector del árbol, que no
+  seguía el anidamiento. El arreglo de la app se deshizo y se corrigió el instrumento.

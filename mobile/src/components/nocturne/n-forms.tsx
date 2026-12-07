@@ -11,6 +11,10 @@ import { radius, space, TOUCH_TARGET } from '@/theme/tokens';
 export function NField({ label, hint, ...props }: TextInputProps & { label: string; hint?: string }) {
   return (
     <View style={styles.field}>
+      {/* El rótulo se anuncia y después el campo lo repite. Se intentó callarlo con
+          `importantForAccessibility`, en el Text y en un View que lo envuelve: en este React
+          Native ninguna de las dos llega a la vista nativa, y el nodo sigue en el volcado.
+          Se deja como está, con la redundancia escrita en docs/DEMO_01_CALIDAD.md. */}
       <NText variant="metaStrong">{label}</NText>
       <TextInput
         accessibilityLabel={label}

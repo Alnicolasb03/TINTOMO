@@ -3,6 +3,7 @@ import { Fragment, useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { CoverCredit } from '@/components/cover-credit';
+import { LoadError } from '@/components/load-error';
 import { NDivider, NSection, NTabs } from '@/components/nocturne/n-controls';
 import { NButton, NNotice } from '@/components/nocturne/n-forms';
 import { NScreen } from '@/components/nocturne/n-screen';
@@ -67,6 +68,16 @@ export default function HomeScreen() {
     };
   }, [load]);
 
+  const retry = () => {
+    setError(null);
+    setLoaded(null);
+    void load().then((result) => {
+      if (typeof result === 'string') return setError(result);
+      setLoaded(result);
+      setSection((previous) => previous ?? result.sections[0]?.id ?? null);
+    });
+  };
+
   const reading = readings.logs.filter((log) => log.status === 'reading');
   const gutter = gutterFor(width);
   const options = (loaded?.sections ?? []).map((item) => ({ value: item.id, label: item.label }));
@@ -99,7 +110,7 @@ export default function HomeScreen() {
         </View>
       ) : null}
 
-      {error ? <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice> : null}
+      {error ? <LoadError kind={error} onRetry={retry} /> : null}
       {!loaded && !error ? <NNotice tone="loading">{strings.explore.loading}</NNotice> : null}
 
       {loaded && section !== null ? (

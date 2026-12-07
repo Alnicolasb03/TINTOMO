@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { CoverArt } from '@/components/cover-art';
+import { LoadError } from '@/components/load-error';
 import { CoverCredit } from '@/components/cover-credit';
 import { progressText } from '@/components/library/library-cards';
 import { NDivider, NSection } from '@/components/nocturne/n-controls';
@@ -65,6 +66,7 @@ export default function WorkScreen() {
   // 'notFound' no es lo mismo que «todavía cargando»: la obra no existe en ninguna parte.
   const [loaded, setLoaded] = useState<Loaded | 'notFound' | null>(null);
   const [loadError, setLoadError] = useState<DataErrorKind | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [pending, setPending] = useState<Pending | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<DataErrorKind | null>(null);
@@ -113,12 +115,19 @@ export default function WorkScreen() {
       alive = false;
     };
     // `revision` cambia al guardar una reseña: al volver, la ficha debe enseñarla.
-  }, [load, revision]);
+  }, [load, revision, attempt]);
 
   if (loadError) {
     return (
       <NScreen demo={false} back>
-        <NNotice tone="error">{strings.errors[loadError] ?? strings.errors.unknown}</NNotice>
+        <LoadError
+          kind={loadError}
+          onRetry={() => {
+            setLoadError(null);
+            setLoaded(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
       </NScreen>
     );
   }

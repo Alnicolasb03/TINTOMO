@@ -7,6 +7,7 @@ import { NButton, NField, NNotice } from '@/components/nocturne/n-forms';
 import { NPress, NScreen } from '@/components/nocturne/n-screen';
 import { NText } from '@/components/nocturne/n-text';
 import { Avatar } from '@/components/ui/avatar';
+import { LoadError } from '@/components/load-error';
 import { createSupabaseCatalog, createSupabaseSocial } from '@/data/repositories/supabase';
 import type { ReviewWithAuthor } from '@/data/repositories/types';
 import { supabase } from '@/data/supabase/client';
@@ -121,7 +122,16 @@ export default function CommunityScreen() {
         onChange={setView}
       />
 
-      {error ? <NNotice tone="error">{strings.errors[error] ?? strings.errors.unknown}</NNotice> : null}
+      {error ? (
+        <LoadError
+          kind={error}
+          onRetry={() => {
+            setError(null);
+            setLoaded(null);
+            void refresh();
+          }}
+        />
+      ) : null}
       {!loaded && !error ? <NNotice tone="loading">{text.loading}</NNotice> : null}
 
       {loaded && view === 'public' ? (
@@ -203,7 +213,7 @@ function ListRow({ list, onPress }: { list: ReadingList; onPress(): void }) {
   return (
     <NPress
       accessibilityRole="button"
-      accessibilityLabel={`${list.title}. ${strings.list.works(list.workIds.length)}`}
+      accessibilityLabel={`${list.title}. ${strings.list.works(list.workIds.length)}. ${strings.profile.visibility[list.visibility]}`}
       onPress={onPress}
       style={styles.row}>
       <View style={styles.grow}>
