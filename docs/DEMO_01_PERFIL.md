@@ -50,19 +50,26 @@ lecturas y Mi colección.
 Lo social —listas, reseñas y seguimiento— todavía no está, y el aviso lo dice en vez de
 rellenar la pantalla con la demostración. Es la etapa F.
 
-## 4. Una política sin GRANT no permite escribir
+## 4. La migración del permiso: un error mío, corregido
 
-Al preparar la edición apareció un fallo real del esquema. `profiles` tenía desde
-`20261109000700` la política `update_own`, que dice lo correcto: solo el dueño cambia su
-fila. Pero el permiso de columna nunca se concedió: esa migración dio `select, insert`, y
-`20261110000900` añadió `update (is_public)` y nada más. Con política y sin GRANT,
-PostgreSQL no deja escribir. **Nadie podía cambiar ni su nombre.**
+**Corregido el 2026-12-07.** Al preparar la edición di por hecho que `profiles` no tenía
+permiso de escritura: encontré `update (is_public)` en `20261110000900` y nada más, así
+que escribí `20261205000200_demo01_perfil_editable.sql` para concederlo, y lo conté como
+un fallo real del esquema.
 
-`20261205000200_demo01_perfil_editable.sql` concede el `update` columna a columna. Quedan
-fuera a propósito `id`, que ata el perfil a la cuenta; `created_at`, que es historia; y
-`updated_at`, que lo pone el disparador `profiles_touch`.
+No lo era. `20261109000700_security.sql` ya concedía esas ocho columnas desde el
+2026-11-09; el `grant` ocupa dos líneas, con `on public.profiles` en la segunda, y la
+búsqueda que hice no lo encontró. Nunca vi fallar un guardado: la pantalla de edición no
+escribía todavía en ningún sitio, así que no había nada que probar. Afirmé un diagnóstico
+sin comprobarlo.
 
-Una prueba de `db-check` fija esa lista: si alguien concede de más, falla.
+La migración se queda, con el aviso escrito dentro: ya está aplicada en `tintomo-dev` y
+anotada en el historial, y borrarla separaría el repositorio de la base. Un `grant`
+repetido concede lo que ya estaba concedido y no cambia nada.
+
+Lo que sí vale es la prueba de `db-check` que fija qué columnas puede escribir
+`authenticated` —las nueve, con `id`, `created_at` y `updated_at` fuera— porque avisa si
+alguien concede de más.
 
 ## 5. Las cinco favoritas
 
@@ -94,7 +101,7 @@ desconocido».
 | `mobile/` | `npx jest` | 214 de 214, 15 nuevas en `demo01e.test.tsx` |
 | `tools/db-check/` | `npm test` | 91 de 91, con 15 migraciones y la lista de columnas del GRANT |
 | `tintomo-dev` | `db push --remote` (lanzado por producto el 2026-12-07) | 15 migraciones, la última `20261205000200` |
-| `tintomo-dev` | Columnas con `update` para `authenticated` | Las nueve previstas; `id`, `created_at` y `updated_at` fuera |
+| `tintomo-dev` | Columnas con `update` para `authenticated` | Las nueve previstas; `id`, `created_at` y `updated_at` fuera. Ya estaban concedidas desde `20261109000700`: ver §4 |
 | Android | Inicio | «Continúa leyendo» con Berserk, tomo 3 de 42, y las 34 obras por sección |
 | Android | Perfil sin biografía | Dice que falta, no la inventa |
 | Android | Editar perfil, biografía | «Guardado en tu cuenta» y el botón se apaga: ya no hay nada que guardar |

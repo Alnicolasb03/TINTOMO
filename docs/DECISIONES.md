@@ -269,11 +269,16 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
   ninguna fuente de novedades conectada ni recomendador, y una estantería rellenada con
   lo que hubiera a mano sería mentira. En su lugar, una línea dice qué no hay y de dónde
   sale lo que se ve.
-- **Una política sin GRANT no permite escribir.** `profiles` tenía `update_own` desde
-  `20261109000700`, pero el permiso de columna nunca se concedió: nadie podía cambiar ni
-  su nombre. `20261205000200` lo concede columna a columna y deja fuera `id`,
-  `created_at` y `updated_at`, que pone el disparador. Una prueba de `db-check` fija esa
-  lista para que nadie conceda de más.
+- **La migración `20261205000200` no arregló nada: corregido el 2026-12-07.** Se escribió
+  creyendo que `profiles` no tenía permiso de escritura de columna, pero
+  `20261109000700_security.sql` ya lo concedía desde el principio. El diagnóstico se dio
+  por bueno sin comprobarlo y sin haber visto fallar un guardado. La migración se queda
+  —está aplicada y anotada en el historial, y un `grant` repetido no cambia nada— con el
+  aviso escrito dentro. Lo que sí se conserva por útil es la prueba de `db-check` que
+  fija qué columnas puede escribir `authenticated`, con `id`, `created_at` y `updated_at`
+  fuera: avisa si alguien concede de más.
+- **Un diagnóstico no comprobado no se cuenta como hallazgo.** Si no se ha visto fallar,
+  se dice que es una sospecha, y se comprueba antes de escribir una migración.
 - **Las cifras del perfil las cuenta el servidor**, con `count: 'exact'` sobre las tablas
   de la cuenta. No se estiman en la app ni se guardan desnormalizadas.
 - **Las cinco favoritas se guardan enteras**, con `set_favorite_works` en una

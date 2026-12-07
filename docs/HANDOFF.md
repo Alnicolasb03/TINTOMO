@@ -2,6 +2,17 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Corrección 2026-12-07 — la migración del permiso no arreglaba nada
+
+Al empezar la etapa F comprobé el esquema para lo social y descubrí que **el hallazgo de la etapa E era falso**. Lo dejo escrito antes que nada, porque está en el commit `e9708b8`, en DECISIONES y en el mensaje que le di a producto.
+
+- Conté que `profiles` tenía la política `update_own` pero no el permiso de columna, y que por eso «nadie podía cambiar ni su nombre».
+- **No era cierto.** `20261109000700_security.sql` concede desde el 2026-11-09 el `update` de `handle`, `display_name`, `bio`, `ink`, `show_header`, `favorites_visibility`, `collection_visibility` y `locale`; `20261110000900` añadió `is_public`. El `grant` ocupa dos líneas, con `on public.profiles` en la segunda, y la búsqueda que hice no lo encontró.
+- **Nunca vi fallar un guardado.** La pantalla de edición no escribía todavía, así que no había nada que probar: afirmé el diagnóstico sin comprobarlo, y sobre esa base pedí aplicar una migración en la nube.
+- `20261205000200` es, por tanto, un `grant` repetido: concede lo que ya estaba concedido. **Se queda** —aplicada y anotada en el historial; borrarla separaría el repositorio de la base— con el aviso escrito dentro del propio archivo.
+- Lo que sí vale es la prueba de `db-check` que fija qué columnas puede escribir `authenticated`: avisa si alguien concede de más.
+- Lo demás de la etapa E no cambia: Inicio y Perfil sobre datos reales, y la escritura comprobada de vuelta en la base, siguen siendo ciertos.
+
 ## Sesión 2026-12-07 — DEMO-01 · Etapa E: Inicio y Perfil
 
 Inicio y Perfil dejan de ser demostración. Con esto **las cinco pestañas leen datos auténticos**, que era la entrega de la etapa E. Escritura de perfil comprobada de extremo a extremo en `tintomo-dev`.
