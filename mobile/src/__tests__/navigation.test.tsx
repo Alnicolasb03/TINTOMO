@@ -57,15 +57,11 @@ describe('navegación principal', () => {
     }
   });
 
-  it('abre un perfil ajeno desde Comunidad y vuelve', async () => {
+  it('Comunidad dice que el seguimiento no está, en vez de fingirlo', async () => {
     await renderRouter('./src/app', { initialUrl: '/comunidad' });
-    const [person] = screen.getAllByRole('button', { name: /@bruno_demo/ });
-    await fireEvent.press(person as NonNullable<typeof person>);
-    expect(screen).toHavePathname('/usuario/bruno_demo');
-    expect(screen.getByRole('button', { name: strings.profile.followingAction })).toBeTruthy();
-
-    await fireEvent.press(screen.getByRole('button', { name: strings.common.back }));
-    expect(screen).toHavePathname('/comunidad');
+    expect(screen.getByRole('header', { name: strings.community.title })).toBeTruthy();
+    expect(screen.getByText(strings.community.followPending)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: strings.profile.follow })).toBeNull();
   });
 
   it('sin sesión, Perfil pide entrar y no ofrece editar', async () => {
@@ -84,10 +80,13 @@ describe('navegación principal', () => {
     expect(screen.getByRole('header', { name: strings.explore.title })).toBeTruthy();
   });
 
-  it('un enlace directo no abre una lista privada ajena ni una colección cerrada', async () => {
+  it('un enlace directo no enseña el contenido de una lista ajena ni de una colección cerrada', async () => {
+    // Sin servidor la lista no llega; lo que importa es que nunca salga lo de dentro.
     await renderRouter('./src/app', { initialUrl: '/lista/l4' });
-    expect(screen.getByText(strings.list.unavailable)).toBeTruthy();
     expect(screen.queryByText('Devoluciones pendientes')).toBeNull();
+
+    await renderRouter('./src/app', { initialUrl: '/coleccion/leo_demo' });
+    expect(screen.getByText(strings.collection.unavailable)).toBeTruthy();
   });
 
   it('Volver desde un enlace directo lleva a Inicio', async () => {

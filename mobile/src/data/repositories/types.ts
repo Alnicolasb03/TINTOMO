@@ -92,16 +92,72 @@ export interface ProfileRepository {
   myStats(): Promise<ProfileStats>;
 }
 
+/** Lo que se escribe de una reseña. Puntuación, texto, o las dos: el esquema exige una. */
+export interface ReviewInput {
+  workId: string;
+  rating: number | null;
+  body: string;
+  hasSpoilers: boolean;
+  visibility: Visibility;
+}
+
+/** Portada y título de quien firma, para no pedir el perfil entero por cada reseña. */
+export interface Author {
+  id: string;
+  handle: string;
+  displayName: string;
+  ink: InkName;
+}
+
+export interface ReviewWithAuthor {
+  review: Review;
+  author: Author | null;
+}
+
+export interface ListInput {
+  title: string;
+  description: string;
+  visibility: Visibility;
+}
+
+/**
+ * Lo social: perfiles ajenos, reseñas y listas. Todo lo que se puede ver lo decide RLS en
+ * el servidor; aquí no se filtra por permisos.
+ *
+ * El seguimiento entre personas no está: véase `docs/DEMO_01_SOCIAL.md`.
+ */
 export interface SocialRepository {
   profileByHandle(handle: string): Promise<UserProfile | null>;
-  publicReviewsOfWork(workId: string): Promise<Review[]>;
+  /** Reseñas de una obra que el servidor deja ver, con quien las firma. */
+  reviewsOfWork(workId: string): Promise<ReviewWithAuthor[]>;
+  /** La propia, sea cual sea su visibilidad; null si no hay. */
+  myReviewOfWork(workId: string): Promise<Review | null>;
+  saveReview(input: ReviewInput): Promise<Review>;
+  removeReview(workId: string): Promise<void>;
+  /** Listas de una persona que el servidor deja ver, sin sus obras. */
+  listsOf(userId: string): Promise<ReadingList[]>;
+  myLists(): Promise<ReadingList[]>;
   listById(id: string): Promise<ReadingList | null>;
-  follow(userId: string): Promise<void>;
-  unfollow(userId: string): Promise<void>;
+  createList(input: ListInput): Promise<ReadingList>;
+  saveList(id: string, input: ListInput): Promise<ReadingList>;
+  removeList(id: string): Promise<void>;
+  /** Añade al final. Si la obra ya está, la lista no cambia. */
+  addToList(listId: string, workId: string): Promise<ReadingList>;
+  removeFromList(listId: string, workId: string): Promise<ReadingList>;
+  /** Lo que se puede enseñar en Comunidad: lo público, lo más reciente primero. */
+  publicLists(limit?: number): Promise<ReadingList[]>;
+  publicReviews(limit?: number): Promise<ReviewWithAuthor[]>;
 }
+
+/**
+ * Lo social que la implementación en memoria de los datos demo sabe hacer: leer. Escribir
+ * reseñas y listas vive solo contra el servidor, y una copia en memoria que fingiera
+ * guardarlas no probaría nada.
+ */
+export type DemoSocialRepository = Pick<SocialRepository, 'profileByHandle' | 'reviewsOfWork' | 'listById'>;
 
 export interface Repositories {
   catalog: CatalogRepository;
   library: LibraryRepository;
-  social: SocialRepository;
+  social: DemoSocialRepository;
 }

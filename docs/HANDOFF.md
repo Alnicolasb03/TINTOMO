@@ -13,6 +13,46 @@ Al empezar la etapa F comprobé el esquema para lo social y descubrí que **el h
 - Lo que sí vale es la prueba de `db-check` que fija qué columnas puede escribir `authenticated`: avisa si alguien concede de más.
 - Lo demás de la etapa E no cambia: Inicio y Perfil sobre datos reales, y la escritura comprobada de vuelta en la base, siguen siendo ciertos.
 
+## Sesión 2026-12-07 — DEMO-01 · Etapa F: listas y reseñas
+
+Comunidad deja de ser un muro inventado. Listas y reseñas escriben y leen de `tintomo-dev`; el seguimiento entre personas no está y la pantalla lo dice.
+
+### Cambios reales
+
+- Pantallas nuevas: `src/app/lista/[id].tsx` y `src/app/resena/[workId].tsx`. Reescritas: `src/app/(tabs)/comunidad.tsx`, `src/app/obra/[id].tsx` (bloque de reseñas) y `src/app/usuario/[handle].tsx`.
+- `createSupabaseSocial` en `src/data/repositories/supabase.ts`, con mapeadores `reviewFromRow` y `listFromRow`.
+- `src/state/social-revision.ts`: contador compartido para recargar tras escribir.
+- `src/__tests__/demo01f.test.tsx`: 18 pruebas.
+
+### Sin migración, y comprobado antes
+
+Los `GRANT` de `lists`, `list_items` y `reviews` para `authenticated` ya estaban desde `20261109000700_security.sql`: las cuatro operaciones. Se consultó la nube antes de escribir una línea. No se tocó el esquema.
+
+### Pruebas ejecutadas
+
+- `npx jest`: 227 de 227, 11 suites.
+- `npx tsc --noEmit`: sin errores. `npx expo lint`: sin avisos.
+- `npm test` en `tools/db-check`: 91 de 91.
+- Android (Pixel 7, Expo Go, cuenta real): lista «Novela grafica espanola» pública con Arrugas y El sulfato atómico; reseña de Arrugas 4 de 5, pública. Las dos leídas de vuelta con `supabase db query --remote`.
+
+### Un fallo encontrado al comprobarlo
+
+Al volver de la lista, Comunidad seguía enseñando «0 obras · Solo tú» para una lista que ya era pública y tenía dos obras: se cargaba una sola vez. Corregido con `social-revision.ts` y cubierto por una prueba con ese caso exacto.
+
+### Limitaciones declaradas
+
+- Seguir a otras personas: no está. Una sola cuenta en la base.
+- Reordenar las obras de una lista: no está, por `unique (list_id, position)`.
+- `src/components/profile/profile-view.tsx` ya solo lo usan las pruebas: código muerto, a la espera de autorización para borrarlo.
+
+### Decisión pendiente
+
+¿Se crea una segunda cuenta en `tintomo-dev` para que Comunidad tenga contenido de otra persona? Necesita tu autorización.
+
+### Siguiente paso sugerido
+
+Etapa G: calidad y accesibilidad, con la prueba manual de TalkBack que lleva aplazada desde UI-02B2.
+
 ## Sesión 2026-12-07 — DEMO-01 · Etapa E: Inicio y Perfil
 
 Inicio y Perfil dejan de ser demostración. Con esto **las cinco pestañas leen datos auténticos**, que era la entrega de la etapa E. Escritura de perfil comprobada de extremo a extremo en `tintomo-dev`.

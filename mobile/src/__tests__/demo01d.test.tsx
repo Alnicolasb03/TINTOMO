@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 
 import ExploreScreen from '@/app/(tabs)/explorar';
 import WorkScreen from '@/app/obra/[id]';
-import { createSupabaseCatalog } from '@/data/repositories/supabase';
+import { createSupabaseCatalog, createSupabaseSocial } from '@/data/repositories/supabase';
 import type { Edition, Work } from '@/domain/catalog';
 import type { Copy, ReadingLog, WishlistEntry } from '@/domain/library';
 import { strings } from '@/i18n/es';
@@ -12,6 +12,7 @@ import { DemoSessionProvider } from '@/state/demo-session';
 jest.mock('@/data/repositories/supabase', () => ({
   ...jest.requireActual('@/data/repositories/supabase'),
   createSupabaseCatalog: jest.fn(),
+  createSupabaseSocial: jest.fn(),
 }));
 jest.mock('@/data/supabase/client', () => ({ supabase: () => ({}) }));
 
@@ -72,8 +73,18 @@ const catalog = (overrides: Partial<Record<string, unknown>> = {}) => {
 /** La ficha enlaza todavía con las obras demo, así que necesita su proveedor. */
 const renderWork = () => render(<DemoSessionProvider><WorkScreen /></DemoSessionProvider>);
 
+/** Lo social de la ficha: por omisión, una obra sin reseñas y sin reseña propia. */
+const social = (overrides: Partial<Record<string, unknown>> = {}) => {
+  (createSupabaseSocial as jest.Mock).mockReturnValue({
+    reviewsOfWork: jest.fn().mockResolvedValue([]),
+    myReviewOfWork: jest.fn().mockResolvedValue(null),
+    ...overrides,
+  });
+};
+
 beforeEach(() => {
   jest.clearAllMocks();
+  social();
   Object.assign(mockAuth, { status: 'signedIn' });
   Object.assign(mockReadings, { logs: [] });
   Object.assign(mockCollection, { copies: [], wishlist: [] });

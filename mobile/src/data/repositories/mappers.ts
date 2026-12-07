@@ -1,7 +1,7 @@
 import type { Binding, Edition, LinkedCover, Work } from '@/domain/catalog';
 import type { CatalogSection } from '@/domain/taxonomy';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
-import type { UserProfile } from '@/domain/social';
+import type { ReadingList, Review, UserProfile } from '@/domain/social';
 import type { Visibility } from '@/domain/visibility';
 import type { InkName } from '@/theme/tokens';
 
@@ -253,3 +253,67 @@ export function profileFromRow(row: ProfileRow, favoriteWorkIds: readonly string
     isPublic: row.is_public,
   };
 }
+
+/** Fila de `reviews` con su autoría, tal como la devuelve el select de abajo. */
+export interface ReviewRow {
+  id: string;
+  author_id: string;
+  work_id: string;
+  rating: number | string | null;
+  body: string | null;
+  has_spoilers: boolean;
+  visibility: string;
+  created_at: string;
+}
+
+/**
+ * Fila de `reviews` → reseña de la interfaz.
+ *
+ * `numeric` llega como cadena en PostgREST, así que la puntuación se convierte aquí y no
+ * en la pantalla. Una reseña sin texto es válida: el esquema solo exige puntuación o
+ * texto, y una puntuación a secas es una opinión legítima.
+ */
+export function reviewFromRow(row: ReviewRow): Review {
+  const visibility = VISIBILITIES.includes(row.visibility as Visibility)
+    ? (row.visibility as Visibility)
+    : 'private';
+  return {
+    id: row.id,
+    authorId: row.author_id,
+    workId: row.work_id,
+    rating: row.rating === null ? null : Number(row.rating),
+    body: row.body ?? '',
+    hasSpoilers: row.has_spoilers,
+    visibility,
+    createdOn: row.created_at.slice(0, 10),
+  };
+}
+
+/** Fila de `lists`, con sus obras cuando se piden. */
+export interface ListRow {
+  id: string;
+  owner_id: string;
+  title: string;
+  description: string;
+  visibility: string;
+  created_at: string;
+  list_items?: { work_id: string; position: number }[];
+}
+
+/**
+ * Fila de `lists` → lista de lectura. Las obras vienen ordenadas por posición; si la
+ * consulta no las pidió, la lista llega vacía y quien la use lo sabe por el contexto.
+ */
+export function listFromRow(row: ListRow): ReadingList {
+  const items = [...(row.list_items ?? [])].sort((a, b) => a.position - b.position);
+  return {
+    id: row.id,
+    ownerId: row.owner_id,
+    title: row.title,
+    description: row.description,
+    workIds: items.map((item) => item.work_id),
+    visibility: VISIBILITIES.includes(row.visibility as Visibility) ? (row.visibility as Visibility) : 'private',
+    createdOn: row.created_at.slice(0, 10),
+  };
+}
+

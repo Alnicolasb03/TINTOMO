@@ -124,7 +124,7 @@ export function ReviewCard({ review, showAuthor = true, footer }: ReviewCardProp
     <View style={styles.card}>
       {showAuthor && author ? <PersonLine profile={author} meta={shortDate(review.createdOn)} /> : null}
       <WorkLink workId={review.workId}>
-        <RatingStars rating={review.rating} />
+        {review.rating === null ? null : <RatingStars rating={review.rating} />}
       </WorkLink>
       {review.hasSpoilers ? (
         <SpoilerGate>

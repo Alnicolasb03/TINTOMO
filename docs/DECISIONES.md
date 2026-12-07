@@ -290,3 +290,24 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 - **Sin sesión no se dibuja un perfil cualquiera.** Perfil pide entrar, y un fallo de
   carga se cuenta tal cual; nunca se cae a los datos de demostración.
 
+
+## DEMO-01 · Etapa F (2026-12-07)
+
+- **Seguir a otras personas no entra en DEMO-01, y se dice en la pantalla.** La base de la
+  demostración tiene una sola cuenta: un botón de seguir no se podría comprobar, y un
+  contador de seguidores sería inventado. Comunidad lo explica en una línea. Lo que no
+  entra se declara como limitación, no se simula.
+- **Comunidad no es un muro de actividad.** Enseña dos cosas comprobables: lo que alguien
+  ha hecho público y lo que es tuyo.
+- **Las listas nacen privadas.** Publicarlas es una decisión aparte, dentro de la lista.
+  Igual que en el resto de la app: elegir no guarda; solo escribe el botón de confirmar.
+- **Las obras de una lista van en el orden en que se añadieron.** `list_items` tiene
+  `unique (list_id, position)`, así que intercambiar posiciones desde el cliente choca con
+  la restricción a mitad de camino. Reordenar pide una función en el servidor, como
+  `set_favorite_works`. Mientras no esté, la pantalla dice cómo se ordenan.
+- **Antes de escribir código se comprobaron los permisos.** `lists`, `list_items` y
+  `reviews` ya tenían las cuatro operaciones concedidas desde `20261109000700`: ninguna
+  migración nueva. Es la lección de la etapa E aplicada en la etapa siguiente.
+- **Lo que se enseña se vuelve a pedir al servidor cuando algo cambia.**
+  `src/state/social-revision.ts` es un contador compartido, no una caché: quien escribe
+  avisa, quien muestra recarga. Nació de un fallo visto en Android, no de una sospecha.

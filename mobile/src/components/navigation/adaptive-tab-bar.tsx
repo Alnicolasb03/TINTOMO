@@ -25,7 +25,9 @@ const ICON_SIZE = 24;
  * Empezó como piloto (DESIGN-03A) en Inicio y Biblioteca; Explorar se suma en
  * DEMO-01 etapa D. Quedan Comunidad y Perfil.
  */
-const MIGRATED_ROUTES = new Set(['index', 'biblioteca', 'explorar']);
+// Las cinco pestañas usan ya el sistema B. La paleta antigua se queda para una ruta sin
+// nombre, que es la que aparece antes de que el navegador sepa dónde está.
+const MIGRATED_ROUTES = new Set(['index', 'biblioteca', 'explorar', 'comunidad', 'perfil']);
 const LEGACY = { bg: color.bg.base, line: color.line.subtle, active: color.accent.primary, idle: color.text.secondary };
 const NOCTURNE = { bg: nocturne.bg.canvas, line: nocturne.line.subtle, active: nocturne.accent.primary, idle: nocturne.text.secondary };
 

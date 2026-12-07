@@ -36,8 +36,8 @@ export interface Review {
   id: string;
   authorId: string;
   workId: string;
-  /** De 0,5 a 5 en medios puntos. */
-  rating: number;
+  /** De 0,5 a 5 en medios puntos. Null si solo hay texto: el esquema admite una reseña sin nota. */
+  rating: number | null;
   body: string;
   hasSpoilers: boolean;
   visibility: Visibility;
@@ -160,11 +160,14 @@ export function readerStats(source: SocialSource, viewerId: string, ownerId: str
     finished: logs.filter((log) => log.status === 'finished').length,
     reading: logs.filter((log) => log.status === 'reading').length,
     reviews: reviews.length,
-    averageRating:
-      reviews.length === 0
-        ? null
-        : Math.round((reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length) * 10) / 10,
+    averageRating: average(reviews.flatMap((item) => (item.rating === null ? [] : [item.rating]))),
   };
+}
+
+/** Media de las puntuaciones dadas, a un decimal; null si nadie puntuó. */
+export function average(values: readonly number[]): number | null {
+  if (values.length === 0) return null;
+  return Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10;
 }
 
 export function canViewCollection(profile: UserProfile, viewerId: string): boolean {

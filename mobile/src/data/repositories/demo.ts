@@ -1,7 +1,7 @@
 import { byId } from '@/domain/catalog';
 import { copiesOf, readingLogsOf, wishlistOf } from '@/domain/library';
 import { canView, type Visibility } from '@/domain/visibility';
-import { isFollowing, type SocialSource } from '@/domain/social';
+import type { SocialSource } from '@/domain/social';
 import { DEFAULT_SECTIONS, sectionOf } from '@/domain/taxonomy';
 import type { ReadingLogInput, Repositories } from '@/data/repositories/types';
 
@@ -97,22 +97,22 @@ export function createDemoRepositories(initial: SocialSource, viewerId: string):
       async profileByHandle(handle) {
         return data.profiles.find((profile) => profile.handle === handle) ?? null;
       },
-      async publicReviewsOfWork(workId) {
-        return data.reviews.filter((review) => review.workId === workId && visible(review.authorId, review.visibility));
+      async reviewsOfWork(workId) {
+        return data.reviews
+          .filter((review) => review.workId === workId && visible(review.authorId, review.visibility))
+          .map((review) => {
+            const author = data.profiles.find((profile) => profile.id === review.authorId);
+            return {
+              review,
+              author: author
+                ? { id: author.id, handle: author.handle, displayName: author.displayName, ink: author.ink }
+                : null,
+            };
+          });
       },
       async listById(id) {
         const list = data.lists.find((item) => item.id === id);
         return list && visible(list.ownerId, list.visibility) ? list : null;
-      },
-      async follow(userId) {
-        if (userId === viewerId || isFollowing(data, viewerId, userId)) return;
-        data = { ...data, follows: [...data.follows, { followerId: viewerId, followeeId: userId }] };
-      },
-      async unfollow(userId) {
-        data = {
-          ...data,
-          follows: data.follows.filter((item) => !(item.followerId === viewerId && item.followeeId === userId)),
-        };
       },
     },
   };

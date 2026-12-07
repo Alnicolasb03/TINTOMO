@@ -92,13 +92,16 @@ describe('sistema B · Biblioteca nocturna', () => {
     expect(contrast(nocturne.line.subtle, nocturne.bg.canvas)).toBeLessThan(3);
   });
 
-  it('la barra solo adopta la paleta B en las pestañas migradas', () => {
-    for (const route of ['index', 'biblioteca', 'explorar']) expect(tabBarPalette(route).bg).toBe(nocturne.bg.canvas);
-    for (const route of ['comunidad', 'perfil', undefined]) expect(tabBarPalette(route).bg).toBe(color.bg.base);
+  it('la barra usa la paleta B en las cinco pestañas, ya todas migradas', () => {
+    for (const route of ['index', 'biblioteca', 'explorar', 'comunidad', 'perfil']) {
+      expect(tabBarPalette(route).bg).toBe(nocturne.bg.canvas);
+    }
+    // Antes de saber en qué pestaña está, la barra no inventa: se queda en la antigua.
+    expect(tabBarPalette(undefined).bg).toBe(color.bg.base);
   });
 
   it('las pantallas sin migrar no importan el sistema B', () => {
-    for (const source of ['src/app/(tabs)/comunidad.tsx', 'src/components/screen.tsx']) {
+    for (const source of ['src/components/screen.tsx']) {
       expect(readFileSync(source, 'utf8')).not.toMatch(/nocturne/);
     }
   });
@@ -110,6 +113,10 @@ describe('sistema B · Biblioteca nocturna', () => {
       'src/app/(tabs)/index.tsx',
       'src/app/(tabs)/perfil.tsx',
       'src/app/editar-perfil.tsx',
+      'src/app/(tabs)/comunidad.tsx',
+      'src/app/lista/[id].tsx',
+      'src/app/usuario/[handle].tsx',
+      'src/app/resena/[workId].tsx',
     ]) {
       const code = readFileSync(source, 'utf8');
       expect(code).toMatch(/nocturne/);

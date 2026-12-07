@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import type { ReactElement } from 'react';
 
 import LibraryScreen from '@/app/(tabs)/biblioteca';
-import CommunityScreen from '@/app/(tabs)/comunidad';
 import { ProfileView } from '@/components/profile/profile-view';
 import { dotSize } from '@/components/generated-cover';
 import { demoDataset, IS_DEMO_DATA } from '@/data/demo';
@@ -20,10 +19,10 @@ function ProfileByHandle({ handle }: { handle: string }) {
 const chip = (label: string, count: number) => screen.getByRole('button', { name: `${label}: ${count}` });
 
 describe('datos de demostración', () => {
-  it('están marcados como demo y la pantalla que aún los usa lo dice', async () => {
+  // Con Supabase configurado ninguna pestaña se declara ya de demostración: los datos
+  // demo solo quedan como respaldo de las obras d1…d12, que la ficha avisa que lo son.
+  it('siguen marcados como demo en el propio dato', () => {
     expect(IS_DEMO_DATA).toBe(true);
-    await inSession(<CommunityScreen />);
-    expect(screen.getByText(strings.demo)).toBeTruthy();
   });
 
   it('no inventan ISBN', () => {
@@ -135,49 +134,6 @@ describe('Biblioteca', () => {
   });
 });
 
-describe('Comunidad', () => {
-  const goToExplore = () => fireEvent.press(screen.getByRole('tab', { name: 'Explorar' }));
-
-  it('Siguiendo muestra solo a quien se sigue', async () => {
-    await inSession(<CommunityScreen />);
-    expect(screen.getAllByText('Bruno Salas').length).toBeGreaterThan(0);
-    expect(screen.queryByText('Noa Iturbe')).toBeNull();
-  });
-
-  it('Explorar muestra reseñas y listas públicas de toda la comunidad', async () => {
-    await inSession(<CommunityScreen />);
-    await goToExplore();
-    expect(screen.getAllByText('Noa Iturbe').length).toBeGreaterThan(0);
-    expect(screen.getByText(strings.community.lists)).toBeTruthy();
-    expect(screen.getByText('Memorias dibujadas')).toBeTruthy();
-  });
-
-  it('nunca muestra contenido privado ni de seguidores autorizados', async () => {
-    await inSession(<CommunityScreen />);
-    const hidden = [/Borrador privado de Bruno/, /seguidores autorizados de Leo/, 'Devoluciones pendientes', 'Solo para mi club', 'Regalos de Reyes'];
-    for (const text of hidden) expect(screen.queryByText(text)).toBeNull();
-    await goToExplore();
-    for (const text of hidden) expect(screen.queryByText(text)).toBeNull();
-  });
-
-  it('oculta los spoilers hasta que se piden', async () => {
-    await inSession(<CommunityScreen />);
-    expect(screen.queryByText(/El faro nunca existió/)).toBeNull();
-
-    const [reveal] = screen.getAllByRole('button', { name: strings.spoiler.reveal });
-    await fireEvent.press(reveal as NonNullable<typeof reveal>);
-
-    expect(screen.getByText(/El faro nunca existió/)).toBeTruthy();
-  });
-
-  it('muestra indicadores de visibilidad y spoilers', async () => {
-    await inSession(<CommunityScreen />);
-    await goToExplore();
-    expect(screen.getAllByText(strings.visibility.public).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(strings.spoiler.badge).length).toBeGreaterThan(0);
-  });
-});
-
 describe('Perfil', () => {
   it('presenta los cinco favoritos en orden', async () => {
     await inSession(<ProfileByHandle handle="ines_demo" />);
@@ -229,26 +185,16 @@ describe('Perfil', () => {
     expect(screen.getByText('2 Seguidores')).toBeTruthy();
   });
 
-  it('cambiar a Solo yo retira la reseña de Explorar', async () => {
-    function Both() {
-      return (
-        <>
-          <ProfileByHandle handle="ines_demo" />
-          <CommunityScreen />
-        </>
-      );
-    }
-    await inSession(<Both />);
-    await fireEvent.press(screen.getByRole('tab', { name: 'Explorar' }));
+  it('cambiar a Solo yo marca la reseña como privada en el perfil', async () => {
+    await inSession(<ProfileByHandle handle="ines_demo" />);
     const text = /Cada mapa cuenta algo/;
-    expect(screen.getAllByText(text)).toHaveLength(2);
-
-    await fireEvent.press(screen.getByRole('radio', { name: 'Solo yo: reseña de La cartógrafa de tinta' }));
-
     expect(screen.getAllByText(text)).toHaveLength(1);
-    expect(within(screen.getByRole('radio', { name: 'Solo yo: reseña de La cartógrafa de tinta' })).getByText('Solo yo')).toBeTruthy();
-  });
 
+    const option = 'Solo yo: reseña de La cartógrafa de tinta';
+    await fireEvent.press(screen.getByRole('radio', { name: option }));
+
+    expect(within(screen.getByRole('radio', { name: option })).getByText('Solo yo')).toBeTruthy();
+  });
 });
 
 describe('cubierta generada', () => {

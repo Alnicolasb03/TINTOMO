@@ -2,7 +2,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { ReviewCard } from '@/components/community/social-cards';
 import { CoverArt } from '@/components/cover-art';
 import { CoverCredit } from '@/components/cover-credit';
 import { progressText } from '@/components/library/library-cards';
@@ -11,19 +10,22 @@ import { NButton, NNotice } from '@/components/nocturne/n-forms';
 import { NScreen } from '@/components/nocturne/n-screen';
 import { NText } from '@/components/nocturne/n-text';
 import { ProgressBar } from '@/components/ui/primitives';
-import { createSupabaseCatalog } from '@/data/repositories/supabase';
+import { createSupabaseCatalog, createSupabaseSocial } from '@/data/repositories/supabase';
+import type { ReviewWithAuthor } from '@/data/repositories/types';
 import { supabase } from '@/data/supabase/client';
 import { classifyError, type DataErrorKind } from '@/data/supabase/errors';
 import { byId, type Edition, type Work } from '@/domain/catalog';
 import { copiesOf, progressRatio, readingOf, wantsWork as demoWantsWork } from '@/domain/library';
 import type { Copy } from '@/domain/library';
-import { exploreFeed } from '@/domain/social';
 import { sectionOfIn, type CatalogSection } from '@/domain/taxonomy';
+import type { Review } from '@/domain/social';
 import { strings } from '@/i18n/es';
+import { decimal } from '@/i18n/format';
 import { useAuth } from '@/state/auth';
 import { useDemoSession } from '@/state/demo-session';
 import { useMyCollection } from '@/state/my-collection';
 import { useMyReadings } from '@/state/my-readings';
+import { useSocialRevision } from '@/state/social-revision';
 import { space } from '@/theme/tokens';
 
 /** Qué está esperando confirmación. Elegir no guarda: solo escribe el botón de confirmar. */
@@ -38,6 +40,10 @@ interface Loaded {
   sections: CatalogSection[];
   /** Obra de los datos demo, no del catálogo: no se puede guardar en la cuenta. */
   demo: boolean;
+  /** Las que el servidor deja ver, con quien las firma. Vacío en una obra demo. */
+  reviews: ReviewWithAuthor[];
+  /** La propia, para saber si se escribe una nueva o se edita la que hay. */
+  mine: Review | null;
 }
 
 /**
@@ -51,6 +57,7 @@ export default function WorkScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { status } = useAuth();
+  const revision = useSocialRevision();
   const demoSession = useDemoSession();
   const readings = useMyReadings();
   const collection = useMyCollection();
@@ -65,13 +72,17 @@ export default function WorkScreen() {
 
   const load = useCallback(async (): Promise<Loaded | DataErrorKind | 'notFound'> => {
     try {
-      const catalog = createSupabaseCatalog(supabase());
-      const [work, sections, editions] = await Promise.all([
+      const client = supabase();
+      const catalog = createSupabaseCatalog(client);
+      const social = createSupabaseSocial(client);
+      const [work, sections, editions, reviews, mine] = await Promise.all([
         catalog.getWork(id),
         catalog.listSections(),
         catalog.editionsOfWork(id),
+        social.reviewsOfWork(id),
+        status === 'signedIn' ? social.myReviewOfWork(id) : Promise.resolve(null),
       ]);
-      if (work) return { work, editions, sections, demo: false };
+      if (work) return { work, editions, sections, demo: false, reviews, mine };
     } catch (caught) {
       // Sin catálogo todavía puede ser una obra demo; el error solo importa si tampoco lo es.
       const kind = classifyError(caught).kind;
@@ -85,8 +96,10 @@ export default function WorkScreen() {
       editions: demoSession.data.editions.filter((edition) => edition.workIds.includes(demoWork.id)),
       sections: [],
       demo: true,
+      reviews: [],
+      mine: null,
     };
-  }, [id, demoSession.data]);
+  }, [id, demoSession.data, status]);
 
   useEffect(() => {
     let alive = true;
@@ -99,7 +112,8 @@ export default function WorkScreen() {
     return () => {
       alive = false;
     };
-  }, [load]);
+    // `revision` cambia al guardar una reseña: al volver, la ficha debe enseñarla.
+  }, [load, revision]);
 
   if (loadError) {
     return (
@@ -151,9 +165,8 @@ export default function WorkScreen() {
     ? demoWantsWork(demoSession.data, demoSession.viewerId, work.id)
     : collection.wishlist.some((entry) => entry.workId === work.id && entry.editionId === null);
   // Las reseñas siguen siendo de los datos demo: la parte social llega en la etapa F.
-  const reviews = demo
-    ? exploreFeed(demoSession.data).reviews.filter((review) => review.workId === work.id)
-    : [];
+  const reviews = loaded.reviews;
+  const myReview = loaded.mine;
   const canSave = status === 'signedIn' && !demo;
 
   const choose = (next: Pending) => {
@@ -314,11 +327,36 @@ export default function WorkScreen() {
         })}
       </NSection>
 
-      <NSection title={strings.work.reviews}>
-        {reviews.length === 0 ? <NText variant="meta">{strings.work.noReviews}</NText> : null}
-        {reviews.map((review) => (
-          <ReviewCard key={review.id} review={review} />
-        ))}
+      <NSection title={strings.review.others}>
+        {demo ? (
+          <NText variant="meta">{strings.review.demoNotice}</NText>
+        ) : (
+          <>
+            {reviews.length === 0 ? <NText variant="meta">{strings.review.none}</NText> : null}
+            {reviews.map(({ review, author }, index) => (
+              <View key={review.id}>
+                {index > 0 ? <NDivider /> : null}
+                <View style={styles.block}>
+                  <NText variant="label">{author?.displayName ?? '—'}</NText>
+                  {review.rating === null ? null : (
+                    <NText variant="meta">{strings.rating(decimal(review.rating))}</NText>
+                  )}
+                  {review.hasSpoilers ? <NText variant="meta">{strings.spoiler.warning}</NText> : null}
+                  {review.body.length > 0 && !review.hasSpoilers ? <NText>{review.body}</NText> : null}
+                </View>
+              </View>
+            ))}
+            {status === 'signedIn' ? (
+              <NButton
+                label={myReview ? strings.review.edit : strings.review.write}
+                variant="secondary"
+                onPress={() => router.push({ pathname: '/resena/[workId]', params: { workId: work.id } })}
+              />
+            ) : (
+              <NText variant="meta">{strings.review.signInPrompt}</NText>
+            )}
+          </>
+        )}
       </NSection>
 
       <CoverCredit works={[work]} />

@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Copy, ReadingLog, ReadingProgress, WishlistEntry } from '@/domain/library';
 import { sectionOf } from '@/domain/taxonomy';
 import type { LinkedCover } from '@/domain/catalog';
-import type { UserProfile } from '@/domain/social';
+import type { ReadingList, Review, UserProfile } from '@/domain/social';
 import {
   copyFromRow,
   coversFromRows,
@@ -21,6 +21,10 @@ import {
   type WorkRow,
   profileFromRow,
   type ProfileRow,
+  listFromRow,
+  type ListRow,
+  reviewFromRow,
+  type ReviewRow,
 } from '@/data/repositories/mappers';
 import type {
   CatalogRepository,
@@ -30,6 +34,11 @@ import type {
   ProfileRepository,
   ProfileStats,
   ReadingLogInput,
+  Author,
+  ListInput,
+  ReviewInput,
+  ReviewWithAuthor,
+  SocialRepository,
 } from '@/data/repositories/types';
 import { classifyError, DataError } from '@/data/supabase/errors';
 import { SHOW_LINKED_COVERS } from '@/visual/covers';
@@ -78,6 +87,12 @@ const SECTION_SELECT =
   'id, sort, catalog_section_labels(language_code, label), catalog_section_terms(taxonomy_terms(slug))';
 
 const COPY_SELECT = 'id, user_id, edition_id, medium, copy_notes(note)';
+
+const REVIEW_SELECT = 'id, author_id, work_id, rating, body, has_spoilers, visibility, created_at';
+/** La autoría viene en el mismo viaje: una reseña sin nombre no se puede enseñar. */
+const REVIEW_WITH_AUTHOR = `${REVIEW_SELECT}, profiles!reviews_author_id_fkey(id, handle, display_name, ink)`;
+const LIST_SELECT = 'id, owner_id, title, description, visibility, created_at';
+const LIST_WITH_ITEMS = `${LIST_SELECT}, list_items(work_id, position)`;
 
 const WISHLIST_SELECT = 'id, user_id, work_id, edition_id';
 
@@ -458,6 +473,206 @@ export function createSupabaseProfile(client: SupabaseClient): ProfileRepository
             ? null
             : Math.round((scored.reduce((sum, value) => sum + value, 0) / scored.length) * 10) / 10,
       };
+    },
+  };
+}
+
+/**
+ * Lo social sobre Supabase: perfiles ajenos, reseñas y listas.
+ *
+ * Quién ve qué lo decide `private.can_view` en el servidor. Aquí no se filtra por
+ * permisos: se pide, y lo que no se puede ver sencillamente no llega. Una escritura solo
+ * cuenta si vuelve la fila, porque un UPDATE o un DELETE que RLS filtra no da error.
+ *
+ * Las obras de una lista no se reordenan: añadir pone al final y quitar borra su fila.
+ * Reordenar exigiría mover varias posiciones a la vez, y `unique (list_id, position)` lo
+ * impide sin una transacción; haría falta una función como `set_favorite_works`. Está
+ * dicho en `docs/DEMO_01_SOCIAL.md` en vez de fingir que se puede.
+ */
+export function createSupabaseSocial(client: SupabaseClient): SocialRepository {
+  const authorOf = (row: ReviewRow & { profiles?: Author | null }): Author | null =>
+    row.profiles
+      ? {
+          id: row.profiles.id,
+          handle: row.profiles.handle,
+          displayName: row.profiles.displayName ?? (row.profiles as unknown as { display_name: string }).display_name,
+          ink: row.profiles.ink,
+        }
+      : null;
+
+  const withAuthors = (rows: (ReviewRow & { profiles?: Author | null })[]): ReviewWithAuthor[] =>
+    rows.map((row) => ({ review: reviewFromRow(row), author: authorOf(row) }));
+
+  const readList = async (id: string): Promise<ReadingList> => {
+    const rows = await run<ListRow[]>(client.from('lists').select(LIST_WITH_ITEMS).eq('id', id).limit(1));
+    const row = rows[0];
+    if (!row) throw new DataError('permission', 'La lista no está disponible');
+    return listFromRow(row);
+  };
+
+  const columnsOf = (input: ListInput) => ({
+    title: input.title,
+    description: input.description,
+    visibility: input.visibility,
+  });
+
+  return {
+    async profileByHandle(handle: string): Promise<UserProfile | null> {
+      const rows = await run<ProfileRow[]>(
+        client.from('profiles').select(PROFILE_SELECT).eq('handle', handle).limit(1),
+      );
+      const row = rows[0];
+      if (!row) return null;
+      // Las favoritas tienen su propia visibilidad: si RLS no las deja ver, no llegan.
+      const favorites = await run<{ work_id: string }[]>(
+        client.from('favorite_works').select('work_id, position').eq('user_id', row.id).order('position'),
+      );
+      return profileFromRow(row, favorites.map((item) => item.work_id));
+    },
+
+    async reviewsOfWork(workId: string): Promise<ReviewWithAuthor[]> {
+      const rows = await run<(ReviewRow & { profiles?: Author | null })[]>(
+        client.from('reviews').select(REVIEW_WITH_AUTHOR).eq('work_id', workId).order('created_at', { ascending: false }),
+      );
+      return withAuthors(rows);
+    },
+
+    async myReviewOfWork(workId: string): Promise<Review | null> {
+      const userId = await currentUserId(client);
+      const rows = await run<ReviewRow[]>(
+        client.from('reviews').select(REVIEW_SELECT).eq('work_id', workId).eq('author_id', userId).limit(1),
+      );
+      return rows[0] ? reviewFromRow(rows[0]) : null;
+    },
+
+    /**
+     * Una reseña por persona y obra, así que se escribe con `upsert` sobre esa pareja:
+     * dos envíos no crean dos reseñas.
+     */
+    async saveReview(input: ReviewInput): Promise<Review> {
+      const userId = await currentUserId(client);
+      await ensureOwnProfile(client, userId);
+      const saved = await run<ReviewRow[]>(
+        client
+          .from('reviews')
+          .upsert(
+            {
+              author_id: userId,
+              work_id: input.workId,
+              rating: input.rating,
+              body: input.body.trim().length === 0 ? null : input.body.trim(),
+              has_spoilers: input.hasSpoilers,
+              visibility: input.visibility,
+            },
+            { onConflict: 'author_id,work_id' },
+          )
+          .select(REVIEW_SELECT),
+      );
+      const row = saved[0];
+      if (!row) throw new DataError('permission', 'La reseña no se guardó');
+      return reviewFromRow(row);
+    },
+
+    async removeReview(workId: string): Promise<void> {
+      const userId = await currentUserId(client);
+      const removed = await run<{ id: string }[]>(
+        client.from('reviews').delete().eq('work_id', workId).eq('author_id', userId).select('id'),
+      );
+      if (removed.length === 0) throw new DataError('permission', 'La reseña no se borró');
+    },
+
+    async listsOf(userId: string): Promise<ReadingList[]> {
+      const rows = await run<ListRow[]>(
+        client.from('lists').select(LIST_WITH_ITEMS).eq('owner_id', userId).order('created_at', { ascending: false }),
+      );
+      return rows.map(listFromRow);
+    },
+
+    async myLists(): Promise<ReadingList[]> {
+      const userId = await currentUserId(client);
+      return this.listsOf(userId);
+    },
+
+    async listById(id: string): Promise<ReadingList | null> {
+      const rows = await run<ListRow[]>(client.from('lists').select(LIST_WITH_ITEMS).eq('id', id).limit(1));
+      return rows[0] ? listFromRow(rows[0]) : null;
+    },
+
+    async createList(input: ListInput): Promise<ReadingList> {
+      const userId = await currentUserId(client);
+      await ensureOwnProfile(client, userId);
+      const created = await run<ListRow[]>(
+        client.from('lists').insert({ owner_id: userId, ...columnsOf(input) }).select(LIST_SELECT),
+      );
+      const row = created[0];
+      if (!row) throw new DataError('permission', 'La lista no se creó');
+      return listFromRow(row);
+    },
+
+    async saveList(id: string, input: ListInput): Promise<ReadingList> {
+      const saved = await run<ListRow[]>(
+        client.from('lists').update(columnsOf(input)).eq('id', id).select(LIST_SELECT),
+      );
+      if (!saved[0]) throw new DataError('permission', 'La lista no se guardó');
+      return readList(id);
+    },
+
+    async removeList(id: string): Promise<void> {
+      const removed = await run<{ id: string }[]>(client.from('lists').delete().eq('id', id).select('id'));
+      if (removed.length === 0) throw new DataError('permission', 'La lista no se borró');
+    },
+
+    /**
+     * Al final de la lista. La posición se calcula leyendo la última: con una sola
+     * persona escribiendo en su lista no hay carrera, y si la hubiera el índice único
+     * `(list_id, position)` lo rechazaría en vez de colar dos obras en el mismo puesto.
+     */
+    async addToList(listId: string, workId: string): Promise<ReadingList> {
+      const current = await readList(listId);
+      if (current.workIds.includes(workId)) return current;
+      const last = await run<{ position: number }[]>(
+        client.from('list_items').select('position').eq('list_id', listId).order('position', { ascending: false }).limit(1),
+      );
+      const added = await run<{ work_id: string }[]>(
+        client
+          .from('list_items')
+          .insert({ list_id: listId, work_id: workId, position: (last[0]?.position ?? 0) + 1 })
+          .select('work_id'),
+      );
+      if (added.length === 0) throw new DataError('permission', 'La obra no se añadió');
+      return readList(listId);
+    },
+
+    async removeFromList(listId: string, workId: string): Promise<ReadingList> {
+      const removed = await run<{ work_id: string }[]>(
+        client.from('list_items').delete().eq('list_id', listId).eq('work_id', workId).select('work_id'),
+      );
+      if (removed.length === 0) throw new DataError('permission', 'La obra no se quitó');
+      return readList(listId);
+    },
+
+    async publicLists(limit = 20): Promise<ReadingList[]> {
+      const rows = await run<ListRow[]>(
+        client
+          .from('lists')
+          .select(LIST_WITH_ITEMS)
+          .eq('visibility', 'public')
+          .order('created_at', { ascending: false })
+          .limit(limit),
+      );
+      return rows.map(listFromRow);
+    },
+
+    async publicReviews(limit = 20): Promise<ReviewWithAuthor[]> {
+      const rows = await run<(ReviewRow & { profiles?: Author | null })[]>(
+        client
+          .from('reviews')
+          .select(REVIEW_WITH_AUTHOR)
+          .eq('visibility', 'public')
+          .order('created_at', { ascending: false })
+          .limit(limit),
+      );
+      return withAuthors(rows);
     },
   };
 }
