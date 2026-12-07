@@ -2,7 +2,37 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
-## Corrección 2026-12-07 — la ruta corta no arregla el APK
+## Sesión 2026-12-07 — el APK, en el sexto intento
+
+El APK existe y está comprobado. Lo que había escrito antes —que la ruta corta bastaría, y luego que no había salida local— era incompleto las dos veces.
+
+### Qué hizo falta
+
+Tres cosas a la vez; ninguna basta sola:
+
+1. **`ninja` 1.13.2** en lugar del 1.10.2 que trae el SDK. El del SDK no declara `longPathAware` en su ejecutable, así que el límite de 260 caracteres le aplica aunque el registro de Windows diga lo contrario. Se le pasa a CMake con `-DCMAKE_MAKE_PROGRAM=…` y el complemento de Android lo hereda.
+2. **El proyecto copiado a `C:\t`**, no por la ruta absoluta sino porque **ninja comprueba la ruta relativa** al directorio de compilación y la rechaza en seco a partir de 260, haya o no rutas largas. Esa relativa pasa de 284 a 253.
+3. **La carpeta de compilación nativa en `C:\c\<clave>`**, aplicada **tanto a `com.android.library` como a `com.android.application`**. El primer intento solo cubría las librerías y falló en el módulo de la app, que también compila código nativo.
+
+### Comprobado
+
+| Qué | Resultado |
+|---|---|
+| `gradlew assembleRelease` en `C:\t\android` | **BUILD SUCCESSFUL** en 3 min 19 s |
+| El archivo | `app-release.apk`, 55 MB, `arm64-v8a` y `x86_64`, versión 1.0.0 |
+| `adb install -r` en el emulador | Success |
+| Abierto sin Expo Go y sin servidor de desarrollo | Arranca, lee las 34 obras de `tintomo-dev` con sus portadas y pide entrar. Captura 34 |
+
+### Cuidado
+
+- **Está firmado con la clave de depuración** que genera Expo. Vale para instalar a mano; no vale para Play Store. Para eso hace falta un almacén de claves propio, y guardarlo donde no se pierda.
+- **El APK no está en el repositorio**: `.gitignore` excluye `*.apk`. La copia local es `tintomo-demo.apk`, en la raíz. Publicarlo es otra decisión.
+- **Fuera de la carpeta de trabajo quedan `C:\t` y `C:\c`**, el taller donde se compiló. Se pueden borrar sin perder nada.
+- El ajuste de Gradle vive solo en el proyecto generado de `C:\t`, que no está bajo control de versiones. La receta entera está en `docs/DEMO_01_INSTALABLE.md`.
+
+## Corrección 2026-12-07 — la ruta corta, por sí sola, no arreglaba el APK
+
+*(Escrito antes del intento que sí funcionó; se queda porque las medidas son correctas y explican por qué hizo falta lo demás.)*
 
 En la etapa H escribí que copiar el proyecto a `C:\t\` permitiría compilar el APK. **No es cierto, y no lo había comprobado.**
 

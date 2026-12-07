@@ -354,4 +354,10 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 - **Un sitio, un nombre: Comunidad.** La pestaña decía «Social» y la pantalla que abría se
   titulaba «Comunidad». Dos nombres para el mismo sitio obligan al lector a deducir que son
   lo mismo. Se queda «Comunidad», que es como lo llaman el resto de los textos de la app.
+- **El APK se compiló aquí, con el taller fuera del repositorio.** El límite de rutas de
+  Windows obliga a compilar desde `C:	` con un `ninja` más moderno. La copia y las carpetas
+  de compilación viven fuera de la carpeta de trabajo y se pueden tirar; lo que se guarda es
+  la receta, escrita en `docs/DEMO_01_INSTALABLE.md`.
+- **El APK no entra en el control de versiones.** 55 MB que se regeneran en tres minutos no
+  son historia que merezca la pena guardar, y publicarlo es una decisión aparte.
 

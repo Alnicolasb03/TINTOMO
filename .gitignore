@@ -23,3 +23,6 @@ supabase/.temp/
 supabase/.branches/
 # Referencias con material protegido: nunca en Git
 docs/referencias/*.png
+
+# El APK compilado no va al repositorio
+*.apk

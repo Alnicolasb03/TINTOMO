@@ -7,7 +7,7 @@ Actualizado: 2026-12-07.
 - [x] Repositorio Git local en `main`. Primer hito en el commit `eab63ab`; UX-01 en `43a8564`.
 - [x] Copia de seguridad en GitHub, repositorio **privado** `Alnicolasb03/TINTOMO`, remoto `origin` por HTTPS. Subidas el 2026-11-13 `main` (`c63e273`) y `data-02b1-auth-lecturas` (`d6d1aea`), con rama remota asociada y sin reescribir el historial. Auditoría previa sin secretos; los `.env` reales y la imagen de referencia protegida siguen fuera del repositorio.
 - [x] Expo TypeScript creado y ejecutado en emulador Android mediante Expo Go.
-- [ ] Compilación nativa Android (APK o `expo run:android`): no probada, no hay JDK actual.
+- [x] **Compilación nativa Android:** APK de 55 MB (`arm64-v8a` y `x86_64`) compilado con el JDK 25 de Android Studio e instalado en el emulador. Hacen falta tres ajustes por el límite de rutas de Windows: `docs/DEMO_01_INSTALABLE.md`.
 - [ ] Prueba en dispositivo físico o en iOS: no realizada.
 - [x] Pruebas automáticas de scaffold ejecutadas.
 - [x] Investigación de APIs y licencias con fuentes citadas, con páginas bloqueadas señaladas en `CAT_01_FUENTES.md`.
@@ -174,7 +174,8 @@ Actualizado: 2026-12-07.
 | Emulador | Biblioteca tras el cambio | «Sesión iniciada como @lector_1e88817a732d»: el correo ya no se ve (captura 32) |
 | Emulador | Pantalla de carga de Expo Go | Dice **TINTOMO**: el nombre visible ya es el comercial |
 | Emulador | Barra inferior en 360 dp a 200 % y 411 dp a 130 % | «Comunidad» se escribe entera, sin recorte (captura 33) |
-| `mobile/` | `expo prebuild` + `gradlew assembleRelease`, cinco intentos | **Falla**: límite de 260 caracteres por ruta de Windows en `reanimated` y `gesture-handler`. Sin APK; detalle en `docs/DEMO_01_INSTALABLE.md` |
+| `C:	ndroid` | `gradlew assembleRelease`, sexto intento | **BUILD SUCCESSFUL** en 3 min 19 s: `app-release.apk`, 55 MB, `arm64-v8a` y `x86_64` |
+| Emulador | `adb install -r` y abierto sin Expo Go ni servidor | Arranca, lee las 34 obras de `tintomo-dev` con sus portadas y pide entrar (captura 34) |
 
 ## Versiones
 
@@ -186,7 +187,7 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `npm audit` en `tools/catalog-audit/`: 0 avisos.
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono y pantalla de inicio son provisionales. El nombre visible de la app ya es **TINTOMO** (`name` de `app.json`); carpetas, paquetes e identificadores conservan el nombre técnico.
-- **No hay APK.** La compilación nativa choca con el límite de 260 caracteres por ruta de Windows. Medido: la peor ruta de objeto son 363 caracteres aquí y **301 con el proyecto en `C:\t`**, así que mover el proyecto no basta. Queda probar un `ninja` más moderno que entienda rutas largas, o compilar en la nube con EAS. Detalle en `docs/DEMO_01_INSTALABLE.md`.
+- **El APK se compila en local, pero no con la configuración por defecto.** El límite de 260 caracteres por ruta de Windows obliga a tres ajustes a la vez: `ninja` 1.13.2 en vez del 1.10.2 del SDK, el proyecto copiado a `C:\t` y la carpeta de compilación nativa en `C:\c\<clave>`. Receta en `docs/DEMO_01_INSTALABLE.md`.
 - La pestaña y la pantalla se llaman las dos **Comunidad**. A 411 dp y 130 % el rótulo cabe con 0,4 dp de margen, menos que «Biblioteca»; a 200 % se sale de su celda sin tocar los iconos vecinos, igual que ya hacía antes.
 - La barra inferior ya no limita el texto: con 130 % en 360 dp o 200 % en cualquier ancho, solo la pestaña activa muestra su nombre. A 411 dp y 130 %, «Biblioteca» cabe con 2,3 dp de margen.
 - Resuelto en B3 para Biblioteca: sin contadores ni títulos limitados. Perfil aún limita los títulos de favoritos a 200 %.
