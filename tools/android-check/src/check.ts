@@ -31,7 +31,7 @@ import {
  * Uso: `npm run check` con el emulador abierto y la app en pantalla. Al terminar deja la
  * densidad y el tamaño de letra como estaban.
  */
-const TABS = ['Inicio', 'Explorar', 'Biblioteca', 'Social', 'Perfil'] as const;
+const TABS = ['Inicio', 'Explorar', 'Biblioteca', 'Comunidad', 'Perfil'] as const;
 const WIDTHS_DP = [360, 411] as const;
 const FONT_SCALES = [1, 1.3, 2] as const;
 const TOUCH_TARGET_DP = 44;

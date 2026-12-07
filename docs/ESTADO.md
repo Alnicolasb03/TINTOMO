@@ -173,6 +173,7 @@ Actualizado: 2026-12-07.
 | `tools/android-check/` | `npm test` | **15 de 15** |
 | Emulador | Biblioteca tras el cambio | «Sesión iniciada como @lector_1e88817a732d»: el correo ya no se ve (captura 32) |
 | Emulador | Pantalla de carga de Expo Go | Dice **TINTOMO**: el nombre visible ya es el comercial |
+| Emulador | Barra inferior en 360 dp a 200 % y 411 dp a 130 % | «Comunidad» se escribe entera, sin recorte (captura 33) |
 | `mobile/` | `expo prebuild` + `gradlew assembleRelease`, cinco intentos | **Falla**: límite de 260 caracteres por ruta de Windows en `reanimated` y `gesture-handler`. Sin APK; detalle en `docs/DEMO_01_INSTALABLE.md` |
 
 ## Versiones
@@ -186,7 +187,7 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
 - Icono y pantalla de inicio son provisionales. El nombre visible de la app ya es **TINTOMO** (`name` de `app.json`); carpetas, paquetes e identificadores conservan el nombre técnico.
 - **No hay APK.** La compilación nativa choca con el límite de 260 caracteres por ruta de Windows. Las dos salidas —compilar desde una ruta corta fuera de la carpeta de trabajo, o compilar en la nube con EAS— necesitan autorización.
-- La pestaña se llama **Social** y la pantalla se titula **Comunidad**. Son el mismo sitio con dos nombres: está sin decidir cuál se queda.
+- La pestaña y la pantalla se llaman las dos **Comunidad**. A 411 dp y 130 % el rótulo cabe con 0,4 dp de margen, menos que «Biblioteca»; a 200 % se sale de su celda sin tocar los iconos vecinos, igual que ya hacía antes.
 - La barra inferior ya no limita el texto: con 130 % en 360 dp o 200 % en cualquier ancho, solo la pestaña activa muestra su nombre. A 411 dp y 130 %, «Biblioteca» cabe con 2,3 dp de margen.
 - Resuelto en B3 para Biblioteca: sin contadores ni títulos limitados. Perfil aún limita los títulos de favoritos a 200 %.
 - Los bocetos de cubierta son de baja resolución, llevan títulos generados con erratas y no tienen derechos documentados: solo valen para la demo.

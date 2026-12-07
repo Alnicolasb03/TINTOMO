@@ -33,15 +33,22 @@ Cierra DEMO-01. El repositorio pasa de «carpeta de trabajo» a algo que se pued
 
 ### Decisiones pendientes
 
-- **La pestaña se llama «Social» y la pantalla, «Comunidad».** Dos nombres para el mismo sitio. Hay que elegir uno.
 - Subir los 15 commits de `demo-01` a GitHub: **no autorizado todavía**.
 - Hacer público el repositorio: **no autorizado**. El correo del autor seguirá visible en los commits.
 - Segunda cuenta de prueba en `tintomo-dev` para que Comunidad tenga contenido de otra persona.
 - Borrar `mobile/src/components/profile/profile-view.tsx`, que ya solo usan las pruebas.
 
+### Añadido después: la pestaña se llama «Comunidad»
+
+Producto eligió «Comunidad». La pestaña decía «Social» y la pantalla que abría se titulaba «Comunidad»: ahora las dos dicen lo mismo. Cambia `strings.tabs.social` por `strings.tabs.community`, y con ella `tab-items.ts`, `navigation.test.tsx` y las listas de pestañas de `tools/android-check`.
+
+Comprobado en el emulador a 411 dp con 130 % y a 360 dp con 200 %: el rótulo se escribe entero, sin recorte. El margen a 130 % es de 0,4 dp, menos que los 2,3 dp de «Biblioteca»; a 200 % el rótulo se sale de su celda sin tocar los iconos vecinos, que es lo que ya hacía con el nombre anterior. Captura 33.
+
+`npm run check` no pudo pasar los seis tamaños de una vez: tras el primero (360 dp, 100 %, cinco pantallas leídas) Expo Go se recarga al cambiar la densidad y la herramienta pierde la app. Los dos tamaños críticos se midieron a mano.
+
 ### Siguiente paso sugerido
 
-Decidir «Social» o «Comunidad», y luego si se sube a GitHub y con qué visibilidad.
+Decidir si se sube a GitHub y con qué visibilidad.
 
 ## Corrección 2026-12-07 — la migración del permiso no arreglaba nada
 

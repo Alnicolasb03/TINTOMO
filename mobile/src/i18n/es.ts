@@ -4,7 +4,7 @@ export const es = {
     home: 'Inicio',
     explore: 'Explorar',
     library: 'Biblioteca',
-    social: 'Social',
+    community: 'Comunidad',
     profile: 'Perfil',
   },
   brand: 'TINTOMO',

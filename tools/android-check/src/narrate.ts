@@ -19,7 +19,7 @@ import { centre, findByName, spokenName, talkbackStops, type Node } from './tree
  *
  * Uso: `npm run narrate` con el emulador abierto y la app en pantalla.
  */
-const TABS = ['Inicio', 'Explorar', 'Biblioteca', 'Social', 'Perfil'] as const;
+const TABS = ['Inicio', 'Explorar', 'Biblioteca', 'Comunidad', 'Perfil'] as const;
 
 const visible = (node: Node): boolean =>
   node.bounds.right > node.bounds.left && node.bounds.bottom > node.bounds.top;

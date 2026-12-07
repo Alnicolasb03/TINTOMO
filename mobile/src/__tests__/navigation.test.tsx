@@ -18,7 +18,7 @@ describe('navegación principal', () => {
     const targets = [
       [strings.tabs.explore, '/explorar'],
       [strings.tabs.library, '/biblioteca'],
-      [strings.tabs.social, '/comunidad'],
+      [strings.tabs.community, '/comunidad'],
       [strings.tabs.profile, '/perfil'],
       [strings.tabs.home, '/'],
     ] as const;
@@ -35,13 +35,13 @@ describe('navegación principal', () => {
   it('la barra tiene exactamente cinco destinos con nombre limpio', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     const names = barTabs().map((node) => node.props.accessibilityLabel);
-    expect(names).toEqual(['Inicio', 'Explorar', 'Biblioteca', 'Social', 'Perfil']);
+    expect(names).toEqual(['Inicio', 'Explorar', 'Biblioteca', 'Comunidad', 'Perfil']);
     expect(names.some((name) => /^[,\s]/.test(name))).toBe(false);
   });
 
   it('Social es la etiqueta inferior y Comunidad sigue siendo el encabezado', async () => {
     await renderRouter('./src/app', { initialUrl: '/comunidad' });
-    expect(tab('Social').props.accessibilityState.selected).toBe(true);
+    expect(tab('Comunidad').props.accessibilityState.selected).toBe(true);
     expect(screen.getByRole('header', { name: strings.community.title })).toBeTruthy();
   });
 

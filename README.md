@@ -16,7 +16,7 @@ todavía no existe se dice en la propia interfaz, no se simula.
 | **Inicio** | Lo que estás leyendo y el catálogo publicado, por sección |
 | **Explorar** | Las 34 obras del catálogo, con búsqueda sin tildes y filtro por sección |
 | **Biblioteca** | Tus lecturas, tus ejemplares y tus deseados, con progreso por tomos, capítulos o páginas |
-| **Social** | Listas y reseñas públicas, y tus propias listas. La pantalla se titula «Comunidad» |
+| **Comunidad** | Listas y reseñas públicas, y tus propias listas |
 | **Perfil** | Tu identidad, tus cinco favoritas, tus cifras contadas en el servidor y quién ve qué |
 
 Cuenta con correo y contraseña, confirmación por enlace, recuperación de contraseña y sesión

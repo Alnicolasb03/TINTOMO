@@ -351,4 +351,7 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 - **El caso práctico cuenta el error, no solo el resultado.** Lo que mejor enseña de esta
   fase es el instrumento de accesibilidad que inventó un defecto y las 25 pruebas que rompió
   el arreglo de un problema inexistente.
+- **Un sitio, un nombre: Comunidad.** La pestaña decía «Social» y la pantalla que abría se
+  titulaba «Comunidad». Dos nombres para el mismo sitio obligan al lector a deducir que son
+  lo mismo. Se queda «Comunidad», que es como lo llaman el resto de los textos de la app.
 

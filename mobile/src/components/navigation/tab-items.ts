@@ -18,7 +18,7 @@ export const TAB_ITEMS: readonly TabItem[] = [
   { name: 'index', label: strings.tabs.home, icon: 'moon-outline', iconActive: 'moon' },
   { name: 'explorar', label: strings.tabs.explore, icon: 'compass-outline', iconActive: 'compass' },
   { name: 'biblioteca', label: strings.tabs.library, icon: 'library-outline', iconActive: 'library' },
-  { name: 'comunidad', label: strings.tabs.social, icon: 'people-outline', iconActive: 'people' },
+  { name: 'comunidad', label: strings.tabs.community, icon: 'people-outline', iconActive: 'people' },
   { name: 'perfil', label: strings.tabs.profile, icon: 'person-outline', iconActive: 'person' },
 ];
 
