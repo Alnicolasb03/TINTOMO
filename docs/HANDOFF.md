@@ -2,6 +2,47 @@
 
 Lee `CLAUDE.md` y `docs/ESTADO.md`. Tras cada sesión escribe: cambios reales, comandos de pruebas y resultados, limitaciones, archivos editados, decisiones pendientes y siguiente paso sugerido. Nunca atribuyas a una prueba resultados que no ejecutaste.
 
+## Sesión 2026-12-07 — DEMO-01 · Etapa H: el repositorio que se enseña
+
+Cierra DEMO-01. El repositorio pasa de «carpeta de trabajo» a algo que se puede enseñar: README de verdad, licencia, caso práctico y un APK que no se pudo compilar y se cuenta como tal.
+
+### Lo que cambió
+
+- **Biblioteca dice el identificador, no el correo.** `account-readings.tsx` y `account-collection.tsx` leen `useMyProfile` y escriben «Sesión iniciada como @identificador»; sin perfil cargado, solo «Sesión iniciada». El correo sigue en «Tu cuenta», que es donde hace falta. Dos pruebas nuevas en `data02b1.test.tsx` lo fijan.
+- **El nombre visible es TINTOMO** (`name` de `app.json`). `slug`, `scheme`, carpetas y paquete conservan el nombre técnico.
+- **`README.md` reescrito entero.** El anterior era del primer día y decía que Supabase estaba «aún sin conectar».
+- **`LICENSE`**: todos los derechos reservados, con los materiales de terceros fuera de la licencia.
+- **`docs/CASO_PRACTICO.md`**: qué se construyó, el modelo de datos en diagrama, las ocho etapas, las tres reglas que se impusieron solas y el error del instrumento de accesibilidad.
+- **`docs/DEMO_01_INSTALABLE.md`**: los cinco intentos de APK y por qué ninguno sirve.
+- **El correo personal fuera de `docs/HANDOFF.md`.** Sigue en los metadatos de los commits.
+
+### Pruebas
+
+| Dónde | Orden | Resultado |
+|---|---|---|
+| `mobile/` | `npx jest` | **234 de 234** |
+| `mobile/` | `npm run typecheck`, `npm run lint` | Sin errores |
+| `tools/db-check/` | `npm test` | **91 de 91** |
+| `tools/android-check/` | `npm test` | **15 de 15** |
+| Emulador | Biblioteca recargada | «Sesión iniciada como @lector_1e88817a732d», captura 32 |
+
+### Lo que no se ha hecho
+
+- **No hay APK.** Cinco intentos, todos contra el límite de 260 caracteres por ruta de Windows. Las dos salidas que quedan —copiar el repositorio a una ruta corta fuera de la carpeta de trabajo, o compilar en la nube con EAS— **necesitan autorización**.
+- **Escuchar TalkBack** sigue pendiente, igual que tras la etapa G.
+
+### Decisiones pendientes
+
+- **La pestaña se llama «Social» y la pantalla, «Comunidad».** Dos nombres para el mismo sitio. Hay que elegir uno.
+- Subir los 15 commits de `demo-01` a GitHub: **no autorizado todavía**.
+- Hacer público el repositorio: **no autorizado**. El correo del autor seguirá visible en los commits.
+- Segunda cuenta de prueba en `tintomo-dev` para que Comunidad tenga contenido de otra persona.
+- Borrar `mobile/src/components/profile/profile-view.tsx`, que ya solo usan las pruebas.
+
+### Siguiente paso sugerido
+
+Decidir «Social» o «Comunidad», y luego si se sube a GitHub y con qué visibilidad.
+
 ## Corrección 2026-12-07 — la migración del permiso no arreglaba nada
 
 Al empezar la etapa F comprobé el esquema para lo social y descubrí que **el hallazgo de la etapa E era falso**. Lo dejo escrito antes que nada, porque está en el commit `e9708b8`, en DECISIONES y en el mensaje que le di a producto.
@@ -37,7 +78,7 @@ Una carga que falla se puede reintentar en toda la app, y la accesibilidad pasa 
 
 - **Escuchar TalkBack**: sigue pendiente, y no se puede hacer de oído desde aquí. Lo que hay es la secuencia escrita de lo que anunciaría.
 - El rótulo de un campo se anuncia y el campo lo repite: no se pudo callar en este React Native (dos intentos, los dos deshechos).
-- El correo de la cuenta se ve en Biblioteca: conviene decidir qué hacer antes de enseñar la demo.
+- El correo de la cuenta se ve en Biblioteca: conviene decidir qué hacer antes de enseñar la demo. (Resuelto en la etapa H.)
 
 ### Siguiente paso sugerido
 
@@ -239,9 +280,9 @@ Autorizada por producto. **Solo subida: sin fusionar, sin `--force` y sin reescr
 
 ### Cuidado
 - **`data-02b1-auth-lecturas` figura «13 por delante» de su rama remota.** No falta nada por guardar: `demo-01` contiene esos trece commits y ya están en GitHub. Es solo que el puntero antiguo de esa rama no se movió.
-- **Las capturas llevan el correo personal** en la cabecera de Biblioteca, y el HANDOFF lo nombra. Da igual mientras el repositorio sea privado; **hay que limpiarlo antes de hacerlo público**.
-- **El README es del primer día** y dice que Supabase está «aún sin conectar». Es falso desde hace semanas. Fase 6.
-- **No hay licencia.**
+- **Las capturas llevan el correo personal** en la cabecera de Biblioteca. Resuelto en la etapa H: Biblioteca dice `@identificador` y el correo solo aparece en «Tu cuenta». Ninguna captura guardada lo muestra. Lo que queda es el correo del autor en los metadatos de los commits.
+- **El README es del primer día** y dice que Supabase está «aún sin conectar». Resuelto en la etapa H.
+- **No hay licencia.** Resuelto en la etapa H: `LICENSE`, todos los derechos reservados.
 - Nada fusionado en `main`.
 
 ### Siguiente decisión
@@ -492,7 +533,7 @@ Primera subida del proyecto al repositorio **privado** `Alnicolasb03/TINTOMO`. S
 - **Integridad:** `git ls-remote --heads origin` devuelve exactamente los dos SHA locales; 0 commits pendientes en ambas ramas.
 
 ### Cuidado
-- El correo `alfonsonicolasbotia@gmail.com` figura como autor de los 17 commits y es visible para quien tenga acceso al repositorio.
+- El correo personal de la cuenta de Git figura como autor de los 17 commits y es visible para quien tenga acceso al repositorio. (La dirección ya no se escribe aquí; sigue estando en los metadatos de cada commit.)
 - Lo que se sube incluye 181 capturas de la app (datos ficticios, cuentas `@demo.invalid`) y los 6 bocetos de cubierta generados con IA, cuyos derechos siguen sin documentar: valen para la demo, no para distribución.
 - Un `git push` nuevo puede volver a abrir el navegador si caduca la credencial.
 

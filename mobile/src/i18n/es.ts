@@ -148,7 +148,9 @@ export const es = {
     sendReset: 'Enviar enlace',
     savePassword: 'Guardar contraseña',
     working: 'Un momento…',
-    signedInAs: (email: string) => `Sesión iniciada como ${email}`,
+    signedInAs: (who: string) => `Sesión iniciada como ${who}`,
+    /** Mientras no se sabe el identificador: el correo no se enseña aquí. */
+    signedIn: 'Sesión iniciada',
     signedOutNote: 'Puedes explorar sin cuenta. Para guardar tus lecturas, entra o crea una cuenta.',
     checkEmail: (email: string) =>
       `Te hemos enviado un enlace a ${email}. Ábrelo en este móvil para confirmar la cuenta y entrar.`,

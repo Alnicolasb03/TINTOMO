@@ -13,6 +13,7 @@ import { SECTIONS } from '@/domain/taxonomy';
 import { CoverCredit } from '@/components/cover-credit';
 import { strings } from '@/i18n/es';
 import { useAuth } from '@/state/auth';
+import { useMyProfile } from '@/state/my-profile';
 import { useMyReadings } from '@/state/my-readings';
 import { nocturne } from '@/theme/nocturne';
 import { space } from '@/theme/tokens';
@@ -45,6 +46,7 @@ export function AccountReadings({ format, onFormatChange, status, onStatusChange
 }) {
   const router = useRouter();
   const auth = useAuth();
+  const { profile } = useMyProfile();
   const { phase, error, logs, works, reload } = useMyReadings();
 
   if (auth.status === 'checking') return <NNotice tone="loading">{strings.account.working}</NNotice>;
@@ -67,7 +69,8 @@ export function AccountReadings({ format, onFormatChange, status, onStatusChange
   const account = (
     <View style={styles.account}>
       <NText variant="meta" style={styles.accountText}>
-        {strings.account.signedInAs(auth.email ?? '')}
+        {/* El identificador, no el correo: esta pantalla se enseña y se captura. */}
+        {profile ? strings.account.signedInAs(`@${profile.handle}`) : strings.account.signedIn}
       </NText>
       <NPress accessibilityRole="link" accessibilityLabel={strings.account.title} onPress={() => router.push('/cuenta')} style={styles.accountLink}>
         <NText variant="metaStrong" style={{ color: nocturne.accent.primary }}>

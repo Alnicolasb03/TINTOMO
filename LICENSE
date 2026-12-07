@@ -1,0 +1,24 @@
+TINTOMO — Todos los derechos reservados
+Copyright (c) 2026
+
+Este repositorio se publica únicamente para que pueda leerse y mostrarse: es una
+muestra de trabajo. No se concede ninguna licencia de uso.
+
+Sin autorización escrita del titular no está permitido:
+
+  - copiar, reproducir o distribuir el código o la documentación,
+  - modificarlo o crear obras derivadas,
+  - utilizarlo, total o parcialmente, en ningún producto o servicio,
+  - ni incorporarlo a un conjunto de datos de entrenamiento.
+
+Se permite leer el repositorio, clonarlo para examinarlo y ejecutarlo en local con
+fines de evaluación.
+
+Materiales de terceros
+----------------------
+Los nombres de obras, autores, editoriales y las portadas que la aplicación enlaza
+pertenecen a sus titulares y no forman parte de esta licencia. Ninguna imagen de
+portada se distribuye en este repositorio; la base de uso de cada una está
+documentada en docs/COVER_RIGHTS.md.
+
+Las dependencias de software conservan sus respectivas licencias.

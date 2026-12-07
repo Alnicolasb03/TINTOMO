@@ -167,6 +167,13 @@ Actualizado: 2026-12-07.
 | Emulador | `npm run narrate` | Secuencia escrita de las cinco pestañas; tres fallos de anuncio encontrados y corregidos |
 | Emulador | Red apagada | Explorar y Comunidad dicen «Sin conexión» y ofrecen «Reintentar»; Inicio y Perfil mantienen lo cargado |
 | Emulador | Red de vuelta y «Reintentar» | Comunidad se recupera entera |
+| `mobile/` | `npx jest` tras la etapa H | **234 de 234**, con 2 pruebas nuevas de privacidad en Biblioteca |
+| `mobile/` | `npm run typecheck` y `npm run lint` | Sin errores |
+| `tools/db-check/` | `npm test` | **91 de 91** |
+| `tools/android-check/` | `npm test` | **15 de 15** |
+| Emulador | Biblioteca tras el cambio | «Sesión iniciada como @lector_1e88817a732d»: el correo ya no se ve (captura 32) |
+| Emulador | Pantalla de carga de Expo Go | Dice **TINTOMO**: el nombre visible ya es el comercial |
+| `mobile/` | `expo prebuild` + `gradlew assembleRelease`, cinco intentos | **Falla**: límite de 260 caracteres por ruta de Windows en `reanimated` y `gesture-handler`. Sin APK; detalle en `docs/DEMO_01_INSTALABLE.md` |
 
 ## Versiones
 
@@ -177,7 +184,9 @@ Node 22.19.0, npm 10.9.3, Git 2.45.2. Expo SDK 58 (`expo` 58.0.23, CLI 58.1.19),
 - `npm audit --omit=dev` en `mobile/`: 22 avisos, 21 moderados y 1 bajo, ninguno alto ni crítico. Con desarrollo: 31 avisos, 30 moderados y 1 bajo. Causas: `glob`, `minimatch` y `deepmerge`, en la cadena de herramientas de Expo y Jest. npm propone bajar a `expo` 52 y `jest` 29; no se aplicó porque rompería el SDK. No se ha analizado si alguna llega al paquete final de la app.
 - `npm audit` en `tools/catalog-audit/`: 0 avisos.
 - `tools/catalog-audit/` no tiene ESLint: solo `tsc` estricto y pruebas.
-- Icono, pantalla de inicio y nombre de la app son provisionales. TINTOMO es el nombre comercial provisional: carpetas, paquetes e identificadores conservan el nombre técnico.
+- Icono y pantalla de inicio son provisionales. El nombre visible de la app ya es **TINTOMO** (`name` de `app.json`); carpetas, paquetes e identificadores conservan el nombre técnico.
+- **No hay APK.** La compilación nativa choca con el límite de 260 caracteres por ruta de Windows. Las dos salidas —compilar desde una ruta corta fuera de la carpeta de trabajo, o compilar en la nube con EAS— necesitan autorización.
+- La pestaña se llama **Social** y la pantalla se titula **Comunidad**. Son el mismo sitio con dos nombres: está sin decidir cuál se queda.
 - La barra inferior ya no limita el texto: con 130 % en 360 dp o 200 % en cualquier ancho, solo la pestaña activa muestra su nombre. A 411 dp y 130 %, «Biblioteca» cabe con 2,3 dp de margen.
 - Resuelto en B3 para Biblioteca: sin contadores ni títulos limitados. Perfil aún limita los títulos de favoritos a 200 %.
 - Los bocetos de cubierta son de baja resolución, llevan títulos generados con erratas y no tienen derechos documentados: solo valen para la demo.

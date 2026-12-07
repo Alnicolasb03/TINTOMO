@@ -26,6 +26,9 @@ jest.mock('@/state/auth', () => ({
   useAuth: () => mockAuth,
 }));
 jest.mock('@/state/my-readings', () => ({ useMyReadings: () => mockReadings }));
+// Biblioteca dice el identificador de la cuenta, no el correo: necesita el perfil.
+const mockMyProfile = { profile: { handle: 'ana_lectora' } };
+jest.mock('@/state/my-profile', () => ({ useMyProfile: () => mockMyProfile }));
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true };
 jest.mock('expo-router', () => ({
   ...jest.requireActual('expo-router'),
@@ -268,6 +271,22 @@ describe('Mis lecturas con cuenta: cada estado, sin demo de sustituto', () => {
     await renderReadings();
     expect(screen.getByText(strings.readings.empty)).toBeTruthy();
     expect(screen.getByRole('button', { name: strings.readings.add })).toBeTruthy();
+  });
+
+  it('dice el identificador de la cuenta, nunca el correo', async () => {
+    // Esta pantalla se enseña y se captura: el correo solo vive en Tu cuenta.
+    await renderReadings();
+    expect(screen.getByText(strings.account.signedInAs('@ana_lectora'))).toBeTruthy();
+    expect(screen.queryByText(new RegExp(mockAuth.email))).toBeNull();
+  });
+
+  it('sin perfil cargado no cuenta de quién es la sesión', async () => {
+    const previous = mockMyProfile.profile;
+    mockMyProfile.profile = null as unknown as { handle: string };
+    await renderReadings();
+    expect(screen.getByText(strings.account.signedIn)).toBeTruthy();
+    expect(screen.queryByText(new RegExp(mockAuth.email))).toBeNull();
+    mockMyProfile.profile = previous;
   });
 
   it('una lectura cuya obra ya no está publicada sigue visible y lo dice', async () => {

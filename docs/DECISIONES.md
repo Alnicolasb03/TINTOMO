@@ -333,3 +333,22 @@ Sin aprobar. Propuestas en `CAT_01_RECOMENDACIONES.md`.
 - **Un instrumento que se equivoca se arregla antes de arreglar la app.** El primer volcado
   parecía mostrar que cada fila se anunciaba dos veces; era el lector del árbol, que no
   seguía el anidamiento. El arreglo de la app se deshizo y se corrigió el instrumento.
+
+## DEMO-01 · Etapa H · El repositorio que se enseña
+
+- **Biblioteca dice el identificador, no el correo.** Es la pantalla que más se captura y
+  más se enseña. `@identificador` basta para saber de quién es la sesión; el correo solo
+  aparece en «Tu cuenta», donde hace falta.
+- **Sin licencia abierta.** `LICENSE` reserva todos los derechos: el repositorio se lee y se
+  enseña, no se reutiliza. Los materiales de terceros —nombres, portadas enlazadas— quedan
+  fuera de la licencia y con su procedencia documentada.
+- **TINTOMO solo en lo que se ve.** Cambia el `name` de `app.json`. Carpetas, paquete e
+  identificadores conservan el nombre técnico: renombrarlos rompería sesiones y enlaces de
+  retorno sin ganar nada.
+- **El APK no se dio por hecho.** Se intentó compilar aquí cinco veces y se documentó el
+  fallo con los números en vez de prometer un instalable. El límite de 260 caracteres de
+  Windows no se salva desde la configuración de este proyecto.
+- **El caso práctico cuenta el error, no solo el resultado.** Lo que mejor enseña de esta
+  fase es el instrumento de accesibilidad que inventó un defecto y las 25 pruebas que rompió
+  el arreglo de un problema inexistente.
+

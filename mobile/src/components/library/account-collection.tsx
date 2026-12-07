@@ -12,6 +12,7 @@ import { sectionOf, SECTIONS } from '@/domain/taxonomy';
 import type { CopyMedium, SectionFilter } from '@/domain/library';
 import { strings } from '@/i18n/es';
 import { useAuth } from '@/state/auth';
+import { useMyProfile } from '@/state/my-profile';
 import { useMyCollection } from '@/state/my-collection';
 import { useMyReadings } from '@/state/my-readings';
 import { nocturne } from '@/theme/nocturne';
@@ -48,11 +49,13 @@ function unavailableEdition(id: string): Edition {
 function useGate(): { blocked: ReactNode | null; account: ReactNode } {
   const router = useRouter();
   const auth = useAuth();
+  const { profile } = useMyProfile();
 
   const account = (
     <View style={styles.account}>
       <NText variant="meta" style={styles.accountText}>
-        {strings.account.signedInAs(auth.email ?? '')}
+        {/* El identificador, no el correo: esta pantalla se enseña y se captura. */}
+        {profile ? strings.account.signedInAs(`@${profile.handle}`) : strings.account.signedIn}
       </NText>
       <NPress
         accessibilityRole="link"
